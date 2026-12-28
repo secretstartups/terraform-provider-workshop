@@ -8,10 +8,14 @@ A [Pulumi](https://www.pulumi.com/) provider is generated from this same
 codebase via [pulumi-terraform-bridge](https://github.com/pulumi/pulumi-terraform-bridge)
 (see [Pulumi support](#pulumi-support) below).
 
-Status: **v1, early** — organization, project and environment resources only.
-See [Roadmap](#roadmap).
+Status: **v1** — organizations, projects, environments, services, domains,
+API tokens, teams, roles and cluster registration, plus organization/project/
+secret data sources. See [Roadmap](#roadmap).
 
 ## Using the provider
+
+An end-to-end example: an organization, a project, a production environment,
+a service deployed into it, and a domain pointed at the whole thing.
 
 ```terraform
 terraform {
@@ -42,6 +46,52 @@ resource "workshop_environment" "production" {
   name       = "production"
   type       = "production"
 }
+
+resource "workshop_service" "api" {
+  project_id        = workshop_project.web.id
+  name              = "api"
+  type              = "api"
+  repository_url    = "https://github.com/acme/api"
+  repository_branch = "main"
+
+  # Deployment-config shorthand. Each field is independently optional, but
+  # setting any one of the four resource_* fields sends the whole resources
+  # object to the API, replacing its default (100m/128Mi request,
+  # 500m/512Mi limit) — set them together.
+  port                    = 8080
+  health_check_path       = "/health"
+  resource_request_cpu    = "100m"
+  resource_request_memory = "128Mi"
+  resource_limit_cpu      = "500m"
+  resource_limit_memory   = "512Mi"
+}
+
+# Deploy the service into the production environment, auto-deploying on
+# every push to main.
+resource "workshop_service_environment" "api_production" {
+  service_id          = workshop_service.api.id
+  environment_id      = workshop_environment.production.id
+  auto_deploy_on_push = true
+  auto_deploy_branch  = "main"
+}
+
+# Connect an existing domain (verified by TXT record) — the safe default; see
+# docs/resources/domain.md and the Open Items below before ever using
+# source = "register", which spends real money.
+resource "workshop_domain" "acme" {
+  organization_id = workshop_organization.acme.id
+  name            = "acme.example.com"
+  source          = "connect"
+}
+
+resource "workshop_domain_dns_record" "api" {
+  organization_id = workshop_organization.acme.id
+  domain_id       = workshop_domain.acme.id
+  type            = "A"
+  host            = "api"
+  value           = "203.0.113.10"
+  ttl             = 300
+}
 ```
 
 Create a Workshop API token at **Settings → API Tokens** in the Workshop UI.
@@ -57,10 +107,54 @@ provider schema with [tfplugindocs](https://github.com/hashicorp/terraform-plugi
 
 ## Pulumi support
 
-Not yet wired up (tracked in the Roadmap below). Once it is, Pulumi SDKs for
-TypeScript, Python, Go and .NET will be generated from this provider via
-pulumi-terraform-bridge rather than hand-written, so both ecosystems stay in
-sync from one codebase.
+[`provider/`](provider/) bridges this same Terraform provider implementation
+into a Pulumi provider via [pulumi-terraform-bridge](https://github.com/pulumi/pulumi-terraform-bridge)'s
+`pkg/pf` package (for Plugin-Framework-based providers), so Pulumi gets the
+same resources/data sources without a separate hand-written implementation.
+It's a separate Go module (its own `go.mod`, with a `replace` back to this
+repo) so that the bridge's large dependency tree doesn't weigh down the core
+Terraform provider's build — it is **not** part of `go build ./...` or
+`make default`/CI here.
+
+**Status: locally generated and smoke-tested, not published anywhere.**
+Only the TypeScript/Node.js SDK has been generated and exercised so far.
+Python, Go and .NET SDK generation is the same `pulumi-tfgen-workshop`
+codegen step repeated per language (`go run ./provider/cmd/pulumi-tfgen-workshop
+<python|go|dotnet>`, run from the repo root) — left for release time per the
+roadmap, since none of this is wired into CI or published to any registry yet
+(see [Open items](#open-items)).
+
+```shell
+make pulumi-build        # builds provider/bin/{pulumi-resource,pulumi-tfgen}-workshop
+make pulumi-schema       # regenerates provider/cmd/pulumi-resource-workshop/schema.json
+make pulumi-sdk-nodejs   # regenerates sdk/nodejs/ from that schema
+```
+
+To try the generated SDK locally without installing anything to a real
+Pulumi backend or account:
+
+```shell
+# Build the SDK and the provider plugin binary once:
+make pulumi-sdk-nodejs
+cd sdk/nodejs && npm install && npm run build
+
+# A minimal program, e.g. index.ts in a new directory with a `"@pulumi/workshop":
+# "file:../path/to/sdk/nodejs"` dependency and a Pulumi.yaml:
+#   import * as workshop from "@pulumi/workshop";
+#   new workshop.Organization("acme", { name: "Acme Corp" });
+
+# Use a local, no-account Pulumi backend and put the built plugin on PATH:
+pulumi login "file:///tmp/pulumi-local-backend"
+pulumi stack init smoke
+pulumi config set workshop:endpoint "http://localhost:3000/api/v1"
+pulumi config set --secret workshop:apiToken "dummy"
+PATH="$PWD/../../provider/bin:$PATH" pulumi preview
+```
+
+This has been verified to produce a clean plan (`+ 2 to create`, including a
+`workshop:index:Organization`) with no panics or schema errors — the
+bridge/schema/SDK chain works structurally end to end locally. It was not
+run against a real Workshop backend or with `pulumi up`.
 
 ## Development
 
@@ -101,6 +195,24 @@ every response it returns — see `projects.controller.ts` /
 `environments.controller.ts` / `organizations.controller.ts` for the pattern.
 Adding a new resource to this provider usually means checking that its
 controller does this first.
+
+### API compatibility
+
+workshop-be does not publish a versioning scheme for its API: the OpenAPI
+document's own `info.version` field is a static `"1.0"` that does not change
+as the API evolves, so it can't be used to pin compatibility. The only
+reliable reference point is the workshop-be git commit the OpenAPI document
+was exported from.
+
+| terraform-provider-workshop | generated from workshop-be commit | date |
+| --- | --- | --- |
+| unreleased (main) | `e934bea39dc7f0f5ae6a7338cbef1877451908d6` | 2026-12-28 |
+
+To keep this current: whenever workshop-be's API surface changes for a
+resource this provider models, re-run the `npm run openapi:export` /
+`make generate` steps above against workshop-be's new HEAD, and update this
+table with the new commit hash and date (and a new provider version row,
+once releases exist).
 
 ### Acceptance tests
 
@@ -152,6 +264,8 @@ Done:
 - Data sources: `workshop_organization`, `workshop_project`, `workshop_secret`
   (metadata/reference only — `workshop_secret` has no `value` attribute and
   never will)
+- Pulumi provider via pulumi-terraform-bridge (see [Pulumi support](#pulumi-support))
+  — generated and smoke-tested locally for TypeScript only; not published
 
 Planned, roughly in order:
 
@@ -160,9 +274,10 @@ Planned, roughly in order:
   their backend response types are proper DTO classes (see Open items);
   `POST clusters` (real cloud/self-managed provisioning, a genuinely async
   runner-job pipeline) as a separate, bigger effort
-- Pulumi provider via pulumi-terraform-bridge, with generated
-  TypeScript/Python/Go/.NET SDKs
-- Terraform Registry and Pulumi Registry publication
+- Generated Python/Go/.NET Pulumi SDKs (same codegen step as TypeScript,
+  repeated per language — deferred to release time)
+- Terraform Registry and Pulumi Registry publication, plus CI for all of the
+  above (release signing key, CI wiring for both registries)
 
 Helm charts, Ansible roles, library packages, runbooks and workflows are
 explicitly out of scope until the above is stable.
@@ -174,6 +289,12 @@ explicitly out of scope until the above is stable.
 - **A GPG key** for signing releases must be generated and its public key
   uploaded to the Terraform Registry's `secretstartups` namespace before
   `goreleaser`-driven releases can publish there.
+- **Publishing the Pulumi package** needs its own decision/setup, deferred
+  alongside the above: an npm account + token (TypeScript), PyPI/NuGet/Go
+  module publishing for the other languages, and a Pulumi Registry
+  submission — none of which exist yet. `provider/` and `sdk/nodejs/` are
+  local-only today (see [Pulumi support](#pulumi-support)); nothing has been
+  published to any package registry.
 - **Whether `POST /organizations` is meant for general self-service use**
   (vs. an admin/internal-only path) is unconfirmed — this affects whether
   `workshop_organization` ships with full create/delete in its current form.

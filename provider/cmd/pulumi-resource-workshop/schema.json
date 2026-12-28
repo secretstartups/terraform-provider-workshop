@@ -1,0 +1,1933 @@
+{
+    "name": "workshop",
+    "description": "A Pulumi package for managing Workshop resources, bridged from terraform-provider-workshop.",
+    "keywords": [
+        "pulumi",
+        "workshop"
+    ],
+    "license": "MPL-2.0",
+    "attribution": "This Pulumi package is based on the [`workshop` Terraform Provider](https://github.com/terraform-providers/terraform-provider-workshop).",
+    "repository": "https://github.com/secretstartups/terraform-provider-workshop",
+    "meta": {
+        "moduleFormat": "(.*)(?:/[^/]*)"
+    },
+    "language": {
+        "nodejs": {
+            "packageDescription": "A Pulumi package for managing Workshop resources, bridged from terraform-provider-workshop.",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/terraform-providers/terraform-provider-workshop)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e please consult the source [`terraform-provider-workshop` repo](https://github.com/terraform-providers/terraform-provider-workshop/issues).",
+            "dependencies": {
+                "@pulumi/pulumi": "^3.0.0"
+            },
+            "compatibility": "tfbridge20",
+            "disableUnionOutputTypes": true
+        },
+        "python": {
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/terraform-providers/terraform-provider-workshop)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e please consult the source [`terraform-provider-workshop` repo](https://github.com/terraform-providers/terraform-provider-workshop/issues).",
+            "compatibility": "tfbridge20",
+            "pyproject": {}
+        }
+    },
+    "config": {
+        "variables": {
+            "apiToken": {
+                "type": "string",
+                "description": "A Workshop personal API token (Settings → API Tokens in the Workshop UI). May also be set with the `WORKSHOP_API_TOKEN` environment variable.",
+                "secret": true
+            },
+            "endpoint": {
+                "type": "string",
+                "description": "Base URL of the Workshop deployment (e.g. `https://api.workshop.example.com`), without the `/api/v1` version prefix — the provider's generated client already includes it on every request, and strips a trailing `/api/v1` from this value if given one. Defaults to `https://api.workshop.secretstartups.org`. May also be set with the `WORKSHOP_API_URL` environment variable."
+            },
+            "organizationId": {
+                "type": "string",
+                "description": "The default organization ID sent as the `x-organization-id` header. Required by most resources unless they accept their own \u003cspan pulumi-lang-nodejs=\"`organizationId`\" pulumi-lang-dotnet=\"`OrganizationId`\" pulumi-lang-go=\"`organizationId`\" pulumi-lang-python=\"`organization_id`\" pulumi-lang-yaml=\"`organizationId`\" pulumi-lang-java=\"`organizationId`\" pulumi-lang-hcl=\"`organization_id`\"\u003e`organizationId`\u003c/span\u003e attribute. May also be set with the `WORKSHOP_ORGANIZATION_ID` environment variable."
+            }
+        }
+    },
+    "provider": {
+        "description": "The provider type for the workshop package. By default, resources use package-wide configuration\nsettings, however an explicit `Provider` instance may be created and passed during resource\nconstruction to achieve fine-grained programmatic control over provider settings. See the\n[documentation](https://www.pulumi.com/docs/reference/programming-model/#providers) for more information.\n",
+        "properties": {
+            "apiToken": {
+                "type": "string",
+                "description": "A Workshop personal API token (Settings → API Tokens in the Workshop UI). May also be set with the `WORKSHOP_API_TOKEN` environment variable.",
+                "secret": true
+            },
+            "endpoint": {
+                "type": "string",
+                "description": "Base URL of the Workshop deployment (e.g. `https://api.workshop.example.com`), without the `/api/v1` version prefix — the provider's generated client already includes it on every request, and strips a trailing `/api/v1` from this value if given one. Defaults to `https://api.workshop.secretstartups.org`. May also be set with the `WORKSHOP_API_URL` environment variable."
+            },
+            "organizationId": {
+                "type": "string",
+                "description": "The default organization ID sent as the `x-organization-id` header. Required by most resources unless they accept their own \u003cspan pulumi-lang-nodejs=\"`organizationId`\" pulumi-lang-dotnet=\"`OrganizationId`\" pulumi-lang-go=\"`organizationId`\" pulumi-lang-python=\"`organization_id`\" pulumi-lang-yaml=\"`organizationId`\" pulumi-lang-java=\"`organizationId`\" pulumi-lang-hcl=\"`organization_id`\"\u003e`organizationId`\u003c/span\u003e attribute. May also be set with the `WORKSHOP_ORGANIZATION_ID` environment variable."
+            }
+        },
+        "inputProperties": {
+            "apiToken": {
+                "type": "string",
+                "description": "A Workshop personal API token (Settings → API Tokens in the Workshop UI). May also be set with the `WORKSHOP_API_TOKEN` environment variable.",
+                "secret": true
+            },
+            "endpoint": {
+                "type": "string",
+                "description": "Base URL of the Workshop deployment (e.g. `https://api.workshop.example.com`), without the `/api/v1` version prefix — the provider's generated client already includes it on every request, and strips a trailing `/api/v1` from this value if given one. Defaults to `https://api.workshop.secretstartups.org`. May also be set with the `WORKSHOP_API_URL` environment variable."
+            },
+            "organizationId": {
+                "type": "string",
+                "description": "The default organization ID sent as the `x-organization-id` header. Required by most resources unless they accept their own \u003cspan pulumi-lang-nodejs=\"`organizationId`\" pulumi-lang-dotnet=\"`OrganizationId`\" pulumi-lang-go=\"`organizationId`\" pulumi-lang-python=\"`organization_id`\" pulumi-lang-yaml=\"`organizationId`\" pulumi-lang-java=\"`organizationId`\" pulumi-lang-hcl=\"`organization_id`\"\u003e`organizationId`\u003c/span\u003e attribute. May also be set with the `WORKSHOP_ORGANIZATION_ID` environment variable."
+            }
+        },
+        "methods": {
+            "terraformConfig": "pulumi:providers:workshop/terraformConfig"
+        }
+    },
+    "resources": {
+        "workshop:index/apiToken:ApiToken": {
+            "properties": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "When the token was created."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "What the token is for."
+                },
+                "expiresAt": {
+                    "type": "string",
+                    "description": "When the token expires."
+                },
+                "expiresInDays": {
+                    "type": "integer",
+                    "description": "Days until the token expires, 1-90."
+                },
+                "lastUsedAt": {
+                    "type": "string",
+                    "description": "When the token was last used, if ever."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Token name."
+                },
+                "prefix": {
+                    "type": "string",
+                    "description": "First 8 characters of the token, safe to display."
+                },
+                "scopes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Permission scopes granted to the token, e.g. `[\"projects.view\", \"services.view\"]`. See `GET /users/me/api-tokens/scopes` for the available list."
+                },
+                "secret": {
+                    "type": "string",
+                    "description": "⚠️ The full token value. Known only right after `terraform apply` creates it — never refreshed afterwards, and never recoverable by `terraform import`.",
+                    "secret": true
+                }
+            },
+            "required": [
+                "createdAt",
+                "expiresAt",
+                "expiresInDays",
+                "lastUsedAt",
+                "name",
+                "prefix",
+                "scopes",
+                "secret"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "What the token is for."
+                },
+                "expiresInDays": {
+                    "type": "integer",
+                    "description": "Days until the token expires, 1-90."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Token name."
+                },
+                "scopes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Permission scopes granted to the token, e.g. `[\"projects.view\", \"services.view\"]`. See `GET /users/me/api-tokens/scopes` for the available list."
+                }
+            },
+            "requiredInputs": [
+                "expiresInDays",
+                "name",
+                "scopes"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ApiToken resources.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "string",
+                        "description": "When the token was created."
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "What the token is for."
+                    },
+                    "expiresAt": {
+                        "type": "string",
+                        "description": "When the token expires."
+                    },
+                    "expiresInDays": {
+                        "type": "integer",
+                        "description": "Days until the token expires, 1-90."
+                    },
+                    "lastUsedAt": {
+                        "type": "string",
+                        "description": "When the token was last used, if ever."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Token name."
+                    },
+                    "prefix": {
+                        "type": "string",
+                        "description": "First 8 characters of the token, safe to display."
+                    },
+                    "scopes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Permission scopes granted to the token, e.g. `[\"projects.view\", \"services.view\"]`. See `GET /users/me/api-tokens/scopes` for the available list."
+                    },
+                    "secret": {
+                        "type": "string",
+                        "description": "⚠️ The full token value. Known only right after `terraform apply` creates it — never refreshed afterwards, and never recoverable by `terraform import`.",
+                        "secret": true
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/cluster:Cluster": {
+            "properties": {
+                "apiServerEndpoint": {
+                    "type": "string",
+                    "description": "With `method = \"local\"`: the cluster's Kubernetes API server URL. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e, unused for \u003cspan pulumi-lang-nodejs=\"`private`\" pulumi-lang-dotnet=\"`Private`\" pulumi-lang-go=\"`private`\" pulumi-lang-python=\"`private`\" pulumi-lang-yaml=\"`private`\" pulumi-lang-java=\"`private`\" pulumi-lang-hcl=\"`private`\"\u003e`private`\u003c/span\u003e."
+                },
+                "certificateAuthorityData": {
+                    "type": "string",
+                    "description": "With `method = \"local\"`: base64 cluster CA certificate. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e.",
+                    "secret": true
+                },
+                "clientCertificateData": {
+                    "type": "string",
+                    "description": "With `method = \"local\"`: base64 client certificate. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e.",
+                    "secret": true
+                },
+                "clientKeyData": {
+                    "type": "string",
+                    "description": "With `method = \"local\"`: base64 client private key. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e.",
+                    "secret": true
+                },
+                "clusterLifecycle": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`persistent`\" pulumi-lang-dotnet=\"`Persistent`\" pulumi-lang-go=\"`persistent`\" pulumi-lang-python=\"`persistent`\" pulumi-lang-yaml=\"`persistent`\" pulumi-lang-java=\"`persistent`\" pulumi-lang-hcl=\"`persistent`\"\u003e`persistent`\u003c/span\u003e (default) or \u003cspan pulumi-lang-nodejs=\"`ephemeral`\" pulumi-lang-dotnet=\"`Ephemeral`\" pulumi-lang-go=\"`ephemeral`\" pulumi-lang-python=\"`ephemeral`\" pulumi-lang-yaml=\"`ephemeral`\" pulumi-lang-java=\"`ephemeral`\" pulumi-lang-hcl=\"`ephemeral`\"\u003e`ephemeral`\u003c/span\u003e. Updatable. Named \u003cspan pulumi-lang-nodejs=\"`clusterLifecycle`\" pulumi-lang-dotnet=\"`ClusterLifecycle`\" pulumi-lang-go=\"`clusterLifecycle`\" pulumi-lang-python=\"`cluster_lifecycle`\" pulumi-lang-yaml=\"`clusterLifecycle`\" pulumi-lang-java=\"`clusterLifecycle`\" pulumi-lang-hcl=\"`cluster_lifecycle`\"\u003e`clusterLifecycle`\u003c/span\u003e rather than \u003cspan pulumi-lang-nodejs=\"`lifecycle`\" pulumi-lang-dotnet=\"`Lifecycle`\" pulumi-lang-go=\"`lifecycle`\" pulumi-lang-python=\"`lifecycle`\" pulumi-lang-yaml=\"`lifecycle`\" pulumi-lang-java=\"`lifecycle`\" pulumi-lang-hcl=\"`lifecycle`\"\u003e`lifecycle`\u003c/span\u003e — the latter is a reserved meta-argument block name in Terraform resource syntax."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Free-text description."
+                },
+                "distribution": {
+                    "type": "string",
+                    "description": "With `method = \"private\"`: how the cluster was created, e.g. \u003cspan pulumi-lang-nodejs=\"`k3s`\" pulumi-lang-dotnet=\"`K3s`\" pulumi-lang-go=\"`k3s`\" pulumi-lang-python=\"`k3s`\" pulumi-lang-yaml=\"`k3s`\" pulumi-lang-java=\"`k3s`\" pulumi-lang-hcl=\"`k3s`\"\u003e`k3s`\u003c/span\u003e, `on-prem`. Ignored for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e."
+                },
+                "kindClusterName": {
+                    "type": "string",
+                    "description": "With `method = \"local\"`: the local \u003cspan pulumi-lang-nodejs=\"`kind`\" pulumi-lang-dotnet=\"`Kind`\" pulumi-lang-go=\"`kind`\" pulumi-lang-python=\"`kind`\" pulumi-lang-yaml=\"`kind`\" pulumi-lang-java=\"`kind`\" pulumi-lang-hcl=\"`kind`\"\u003e`kind`\u003c/span\u003e cluster's own name. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e."
+                },
+                "kubernetesVersion": {
+                    "type": "string",
+                    "description": "With `method = \"private\"`: the Kubernetes version reported by the CLI, e.g. `v1.31.2`. Ignored for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e, which is always stored as \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e."
+                },
+                "management": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`workshop`\" pulumi-lang-dotnet=\"`Workshop`\" pulumi-lang-go=\"`workshop`\" pulumi-lang-python=\"`workshop`\" pulumi-lang-yaml=\"`workshop`\" pulumi-lang-java=\"`workshop`\" pulumi-lang-hcl=\"`workshop`\"\u003e`workshop`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`external`\" pulumi-lang-dotnet=\"`External`\" pulumi-lang-go=\"`external`\" pulumi-lang-python=\"`external`\" pulumi-lang-yaml=\"`external`\" pulumi-lang-java=\"`external`\" pulumi-lang-hcl=\"`external`\"\u003e`external`\u003c/span\u003e — see the resource description; both v1 registration methods default to \u003cspan pulumi-lang-nodejs=\"`workshop`\" pulumi-lang-dotnet=\"`Workshop`\" pulumi-lang-go=\"`workshop`\" pulumi-lang-python=\"`workshop`\" pulumi-lang-yaml=\"`workshop`\" pulumi-lang-java=\"`workshop`\" pulumi-lang-hcl=\"`workshop`\"\u003e`workshop`\u003c/span\u003e, but `terraform destroy` never touches real infrastructure either way."
+                },
+                "method": {
+                    "type": "string",
+                    "description": "How the cluster is registered: \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e (a local \u003cspan pulumi-lang-nodejs=\"`kind`\" pulumi-lang-dotnet=\"`Kind`\" pulumi-lang-go=\"`kind`\" pulumi-lang-python=\"`kind`\" pulumi-lang-yaml=\"`kind`\" pulumi-lang-java=\"`kind`\" pulumi-lang-hcl=\"`kind`\"\u003e`kind`\u003c/span\u003e cluster — endpoint and credentials required) or \u003cspan pulumi-lang-nodejs=\"`private`\" pulumi-lang-dotnet=\"`Private`\" pulumi-lang-go=\"`private`\" pulumi-lang-python=\"`private`\" pulumi-lang-yaml=\"`private`\" pulumi-lang-java=\"`private`\" pulumi-lang-hcl=\"`private`\"\u003e`private`\u003c/span\u003e (a VPN-only cluster — no endpoint or credentials stored here; they arrive later over the tunnel)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Cluster name, unique within the organization."
+                },
+                "nodeCount": {
+                    "type": "integer",
+                    "description": "Node count. Defaults to 1. Updatable."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization this cluster belongs to. Sent on create only — see the resource description."
+                },
+                "runnerGroupId": {
+                    "type": "string",
+                    "description": "Runner group to run this cluster's Helm/IaC jobs on. Mainly relevant for `method = \"private\"`, which registers with none. Updatable."
+                },
+                "scheduledDeletionAt": {
+                    "type": "string",
+                    "description": "With \u003cspan pulumi-lang-nodejs=\"`clusterLifecycle \" pulumi-lang-dotnet=\"`ClusterLifecycle \" pulumi-lang-go=\"`clusterLifecycle \" pulumi-lang-python=\"`cluster_lifecycle \" pulumi-lang-yaml=\"`clusterLifecycle \" pulumi-lang-java=\"`clusterLifecycle \" pulumi-lang-hcl=\"`cluster_lifecycle \"\u003e`clusterLifecycle \u003c/span\u003e= \"ephemeral\"`: RFC3339 timestamp this cluster's record should be deleted at. Updatable."
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Provisioning status. Always \u003cspan pulumi-lang-nodejs=\"`running`\" pulumi-lang-dotnet=\"`Running`\" pulumi-lang-go=\"`running`\" pulumi-lang-python=\"`running`\" pulumi-lang-yaml=\"`running`\" pulumi-lang-java=\"`running`\" pulumi-lang-hcl=\"`running`\"\u003e`running`\u003c/span\u003e immediately after registration for both v1 methods."
+                },
+                "tags": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Free-form tags. Updatable."
+                }
+            },
+            "required": [
+                "apiServerEndpoint",
+                "clusterLifecycle",
+                "distribution",
+                "kubernetesVersion",
+                "management",
+                "method",
+                "name",
+                "nodeCount",
+                "organizationId",
+                "status"
+            ],
+            "inputProperties": {
+                "apiServerEndpoint": {
+                    "type": "string",
+                    "description": "With `method = \"local\"`: the cluster's Kubernetes API server URL. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e, unused for \u003cspan pulumi-lang-nodejs=\"`private`\" pulumi-lang-dotnet=\"`Private`\" pulumi-lang-go=\"`private`\" pulumi-lang-python=\"`private`\" pulumi-lang-yaml=\"`private`\" pulumi-lang-java=\"`private`\" pulumi-lang-hcl=\"`private`\"\u003e`private`\u003c/span\u003e."
+                },
+                "certificateAuthorityData": {
+                    "type": "string",
+                    "description": "With `method = \"local\"`: base64 cluster CA certificate. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e.",
+                    "secret": true
+                },
+                "clientCertificateData": {
+                    "type": "string",
+                    "description": "With `method = \"local\"`: base64 client certificate. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e.",
+                    "secret": true
+                },
+                "clientKeyData": {
+                    "type": "string",
+                    "description": "With `method = \"local\"`: base64 client private key. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e.",
+                    "secret": true
+                },
+                "clusterLifecycle": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`persistent`\" pulumi-lang-dotnet=\"`Persistent`\" pulumi-lang-go=\"`persistent`\" pulumi-lang-python=\"`persistent`\" pulumi-lang-yaml=\"`persistent`\" pulumi-lang-java=\"`persistent`\" pulumi-lang-hcl=\"`persistent`\"\u003e`persistent`\u003c/span\u003e (default) or \u003cspan pulumi-lang-nodejs=\"`ephemeral`\" pulumi-lang-dotnet=\"`Ephemeral`\" pulumi-lang-go=\"`ephemeral`\" pulumi-lang-python=\"`ephemeral`\" pulumi-lang-yaml=\"`ephemeral`\" pulumi-lang-java=\"`ephemeral`\" pulumi-lang-hcl=\"`ephemeral`\"\u003e`ephemeral`\u003c/span\u003e. Updatable. Named \u003cspan pulumi-lang-nodejs=\"`clusterLifecycle`\" pulumi-lang-dotnet=\"`ClusterLifecycle`\" pulumi-lang-go=\"`clusterLifecycle`\" pulumi-lang-python=\"`cluster_lifecycle`\" pulumi-lang-yaml=\"`clusterLifecycle`\" pulumi-lang-java=\"`clusterLifecycle`\" pulumi-lang-hcl=\"`cluster_lifecycle`\"\u003e`clusterLifecycle`\u003c/span\u003e rather than \u003cspan pulumi-lang-nodejs=\"`lifecycle`\" pulumi-lang-dotnet=\"`Lifecycle`\" pulumi-lang-go=\"`lifecycle`\" pulumi-lang-python=\"`lifecycle`\" pulumi-lang-yaml=\"`lifecycle`\" pulumi-lang-java=\"`lifecycle`\" pulumi-lang-hcl=\"`lifecycle`\"\u003e`lifecycle`\u003c/span\u003e — the latter is a reserved meta-argument block name in Terraform resource syntax."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Free-text description."
+                },
+                "distribution": {
+                    "type": "string",
+                    "description": "With `method = \"private\"`: how the cluster was created, e.g. \u003cspan pulumi-lang-nodejs=\"`k3s`\" pulumi-lang-dotnet=\"`K3s`\" pulumi-lang-go=\"`k3s`\" pulumi-lang-python=\"`k3s`\" pulumi-lang-yaml=\"`k3s`\" pulumi-lang-java=\"`k3s`\" pulumi-lang-hcl=\"`k3s`\"\u003e`k3s`\u003c/span\u003e, `on-prem`. Ignored for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e."
+                },
+                "kindClusterName": {
+                    "type": "string",
+                    "description": "With `method = \"local\"`: the local \u003cspan pulumi-lang-nodejs=\"`kind`\" pulumi-lang-dotnet=\"`Kind`\" pulumi-lang-go=\"`kind`\" pulumi-lang-python=\"`kind`\" pulumi-lang-yaml=\"`kind`\" pulumi-lang-java=\"`kind`\" pulumi-lang-hcl=\"`kind`\"\u003e`kind`\u003c/span\u003e cluster's own name. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e."
+                },
+                "kubernetesVersion": {
+                    "type": "string",
+                    "description": "With `method = \"private\"`: the Kubernetes version reported by the CLI, e.g. `v1.31.2`. Ignored for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e, which is always stored as \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e."
+                },
+                "method": {
+                    "type": "string",
+                    "description": "How the cluster is registered: \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e (a local \u003cspan pulumi-lang-nodejs=\"`kind`\" pulumi-lang-dotnet=\"`Kind`\" pulumi-lang-go=\"`kind`\" pulumi-lang-python=\"`kind`\" pulumi-lang-yaml=\"`kind`\" pulumi-lang-java=\"`kind`\" pulumi-lang-hcl=\"`kind`\"\u003e`kind`\u003c/span\u003e cluster — endpoint and credentials required) or \u003cspan pulumi-lang-nodejs=\"`private`\" pulumi-lang-dotnet=\"`Private`\" pulumi-lang-go=\"`private`\" pulumi-lang-python=\"`private`\" pulumi-lang-yaml=\"`private`\" pulumi-lang-java=\"`private`\" pulumi-lang-hcl=\"`private`\"\u003e`private`\u003c/span\u003e (a VPN-only cluster — no endpoint or credentials stored here; they arrive later over the tunnel)."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Cluster name, unique within the organization."
+                },
+                "nodeCount": {
+                    "type": "integer",
+                    "description": "Node count. Defaults to 1. Updatable."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization this cluster belongs to. Sent on create only — see the resource description."
+                },
+                "runnerGroupId": {
+                    "type": "string",
+                    "description": "Runner group to run this cluster's Helm/IaC jobs on. Mainly relevant for `method = \"private\"`, which registers with none. Updatable."
+                },
+                "scheduledDeletionAt": {
+                    "type": "string",
+                    "description": "With \u003cspan pulumi-lang-nodejs=\"`clusterLifecycle \" pulumi-lang-dotnet=\"`ClusterLifecycle \" pulumi-lang-go=\"`clusterLifecycle \" pulumi-lang-python=\"`cluster_lifecycle \" pulumi-lang-yaml=\"`clusterLifecycle \" pulumi-lang-java=\"`clusterLifecycle \" pulumi-lang-hcl=\"`cluster_lifecycle \"\u003e`clusterLifecycle \u003c/span\u003e= \"ephemeral\"`: RFC3339 timestamp this cluster's record should be deleted at. Updatable."
+                },
+                "tags": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Free-form tags. Updatable."
+                }
+            },
+            "requiredInputs": [
+                "method",
+                "name",
+                "organizationId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Cluster resources.\n",
+                "properties": {
+                    "apiServerEndpoint": {
+                        "type": "string",
+                        "description": "With `method = \"local\"`: the cluster's Kubernetes API server URL. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e, unused for \u003cspan pulumi-lang-nodejs=\"`private`\" pulumi-lang-dotnet=\"`Private`\" pulumi-lang-go=\"`private`\" pulumi-lang-python=\"`private`\" pulumi-lang-yaml=\"`private`\" pulumi-lang-java=\"`private`\" pulumi-lang-hcl=\"`private`\"\u003e`private`\u003c/span\u003e."
+                    },
+                    "certificateAuthorityData": {
+                        "type": "string",
+                        "description": "With `method = \"local\"`: base64 cluster CA certificate. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e.",
+                        "secret": true
+                    },
+                    "clientCertificateData": {
+                        "type": "string",
+                        "description": "With `method = \"local\"`: base64 client certificate. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e.",
+                        "secret": true
+                    },
+                    "clientKeyData": {
+                        "type": "string",
+                        "description": "With `method = \"local\"`: base64 client private key. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e.",
+                        "secret": true
+                    },
+                    "clusterLifecycle": {
+                        "type": "string",
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`persistent`\" pulumi-lang-dotnet=\"`Persistent`\" pulumi-lang-go=\"`persistent`\" pulumi-lang-python=\"`persistent`\" pulumi-lang-yaml=\"`persistent`\" pulumi-lang-java=\"`persistent`\" pulumi-lang-hcl=\"`persistent`\"\u003e`persistent`\u003c/span\u003e (default) or \u003cspan pulumi-lang-nodejs=\"`ephemeral`\" pulumi-lang-dotnet=\"`Ephemeral`\" pulumi-lang-go=\"`ephemeral`\" pulumi-lang-python=\"`ephemeral`\" pulumi-lang-yaml=\"`ephemeral`\" pulumi-lang-java=\"`ephemeral`\" pulumi-lang-hcl=\"`ephemeral`\"\u003e`ephemeral`\u003c/span\u003e. Updatable. Named \u003cspan pulumi-lang-nodejs=\"`clusterLifecycle`\" pulumi-lang-dotnet=\"`ClusterLifecycle`\" pulumi-lang-go=\"`clusterLifecycle`\" pulumi-lang-python=\"`cluster_lifecycle`\" pulumi-lang-yaml=\"`clusterLifecycle`\" pulumi-lang-java=\"`clusterLifecycle`\" pulumi-lang-hcl=\"`cluster_lifecycle`\"\u003e`clusterLifecycle`\u003c/span\u003e rather than \u003cspan pulumi-lang-nodejs=\"`lifecycle`\" pulumi-lang-dotnet=\"`Lifecycle`\" pulumi-lang-go=\"`lifecycle`\" pulumi-lang-python=\"`lifecycle`\" pulumi-lang-yaml=\"`lifecycle`\" pulumi-lang-java=\"`lifecycle`\" pulumi-lang-hcl=\"`lifecycle`\"\u003e`lifecycle`\u003c/span\u003e — the latter is a reserved meta-argument block name in Terraform resource syntax."
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Free-text description."
+                    },
+                    "distribution": {
+                        "type": "string",
+                        "description": "With `method = \"private\"`: how the cluster was created, e.g. \u003cspan pulumi-lang-nodejs=\"`k3s`\" pulumi-lang-dotnet=\"`K3s`\" pulumi-lang-go=\"`k3s`\" pulumi-lang-python=\"`k3s`\" pulumi-lang-yaml=\"`k3s`\" pulumi-lang-java=\"`k3s`\" pulumi-lang-hcl=\"`k3s`\"\u003e`k3s`\u003c/span\u003e, `on-prem`. Ignored for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e."
+                    },
+                    "kindClusterName": {
+                        "type": "string",
+                        "description": "With `method = \"local\"`: the local \u003cspan pulumi-lang-nodejs=\"`kind`\" pulumi-lang-dotnet=\"`Kind`\" pulumi-lang-go=\"`kind`\" pulumi-lang-python=\"`kind`\" pulumi-lang-yaml=\"`kind`\" pulumi-lang-java=\"`kind`\" pulumi-lang-hcl=\"`kind`\"\u003e`kind`\u003c/span\u003e cluster's own name. Required for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e."
+                    },
+                    "kubernetesVersion": {
+                        "type": "string",
+                        "description": "With `method = \"private\"`: the Kubernetes version reported by the CLI, e.g. `v1.31.2`. Ignored for \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e, which is always stored as \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e."
+                    },
+                    "management": {
+                        "type": "string",
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`workshop`\" pulumi-lang-dotnet=\"`Workshop`\" pulumi-lang-go=\"`workshop`\" pulumi-lang-python=\"`workshop`\" pulumi-lang-yaml=\"`workshop`\" pulumi-lang-java=\"`workshop`\" pulumi-lang-hcl=\"`workshop`\"\u003e`workshop`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`external`\" pulumi-lang-dotnet=\"`External`\" pulumi-lang-go=\"`external`\" pulumi-lang-python=\"`external`\" pulumi-lang-yaml=\"`external`\" pulumi-lang-java=\"`external`\" pulumi-lang-hcl=\"`external`\"\u003e`external`\u003c/span\u003e — see the resource description; both v1 registration methods default to \u003cspan pulumi-lang-nodejs=\"`workshop`\" pulumi-lang-dotnet=\"`Workshop`\" pulumi-lang-go=\"`workshop`\" pulumi-lang-python=\"`workshop`\" pulumi-lang-yaml=\"`workshop`\" pulumi-lang-java=\"`workshop`\" pulumi-lang-hcl=\"`workshop`\"\u003e`workshop`\u003c/span\u003e, but `terraform destroy` never touches real infrastructure either way."
+                    },
+                    "method": {
+                        "type": "string",
+                        "description": "How the cluster is registered: \u003cspan pulumi-lang-nodejs=\"`local`\" pulumi-lang-dotnet=\"`Local`\" pulumi-lang-go=\"`local`\" pulumi-lang-python=\"`local`\" pulumi-lang-yaml=\"`local`\" pulumi-lang-java=\"`local`\" pulumi-lang-hcl=\"`local`\"\u003e`local`\u003c/span\u003e (a local \u003cspan pulumi-lang-nodejs=\"`kind`\" pulumi-lang-dotnet=\"`Kind`\" pulumi-lang-go=\"`kind`\" pulumi-lang-python=\"`kind`\" pulumi-lang-yaml=\"`kind`\" pulumi-lang-java=\"`kind`\" pulumi-lang-hcl=\"`kind`\"\u003e`kind`\u003c/span\u003e cluster — endpoint and credentials required) or \u003cspan pulumi-lang-nodejs=\"`private`\" pulumi-lang-dotnet=\"`Private`\" pulumi-lang-go=\"`private`\" pulumi-lang-python=\"`private`\" pulumi-lang-yaml=\"`private`\" pulumi-lang-java=\"`private`\" pulumi-lang-hcl=\"`private`\"\u003e`private`\u003c/span\u003e (a VPN-only cluster — no endpoint or credentials stored here; they arrive later over the tunnel)."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Cluster name, unique within the organization."
+                    },
+                    "nodeCount": {
+                        "type": "integer",
+                        "description": "Node count. Defaults to 1. Updatable."
+                    },
+                    "organizationId": {
+                        "type": "string",
+                        "description": "The organization this cluster belongs to. Sent on create only — see the resource description."
+                    },
+                    "runnerGroupId": {
+                        "type": "string",
+                        "description": "Runner group to run this cluster's Helm/IaC jobs on. Mainly relevant for `method = \"private\"`, which registers with none. Updatable."
+                    },
+                    "scheduledDeletionAt": {
+                        "type": "string",
+                        "description": "With \u003cspan pulumi-lang-nodejs=\"`clusterLifecycle \" pulumi-lang-dotnet=\"`ClusterLifecycle \" pulumi-lang-go=\"`clusterLifecycle \" pulumi-lang-python=\"`cluster_lifecycle \" pulumi-lang-yaml=\"`clusterLifecycle \" pulumi-lang-java=\"`clusterLifecycle \" pulumi-lang-hcl=\"`cluster_lifecycle \"\u003e`clusterLifecycle \u003c/span\u003e= \"ephemeral\"`: RFC3339 timestamp this cluster's record should be deleted at. Updatable."
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "Provisioning status. Always \u003cspan pulumi-lang-nodejs=\"`running`\" pulumi-lang-dotnet=\"`Running`\" pulumi-lang-go=\"`running`\" pulumi-lang-python=\"`running`\" pulumi-lang-yaml=\"`running`\" pulumi-lang-java=\"`running`\" pulumi-lang-hcl=\"`running`\"\u003e`running`\u003c/span\u003e immediately after registration for both v1 methods."
+                    },
+                    "tags": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Free-form tags. Updatable."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/domain:Domain": {
+            "properties": {
+                "address": {
+                    "type": "string",
+                    "description": "Registrant street address. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "city": {
+                    "type": "string",
+                    "description": "Registrant city. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "confirm": {
+                    "type": "string",
+                    "description": "⚠️ Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"cloudflare\"`: the domain name again, confirming a purchase that is **non-refundable** once `terraform apply` runs. Setting this is a deliberate statement of intent to spend real money — do not set it in example code, test fixtures, or generated configuration you have not reviewed."
+                },
+                "country": {
+                    "type": "string",
+                    "description": "Registrant country code, e.g. `US`. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`."
+                },
+                "dnsProvider": {
+                    "type": "string",
+                    "description": "Where its DNS records live: \u003cspan pulumi-lang-nodejs=\"`namecheap`\" pulumi-lang-dotnet=\"`Namecheap`\" pulumi-lang-go=\"`namecheap`\" pulumi-lang-python=\"`namecheap`\" pulumi-lang-yaml=\"`namecheap`\" pulumi-lang-java=\"`namecheap`\" pulumi-lang-hcl=\"`namecheap`\"\u003e`namecheap`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`external`\" pulumi-lang-dotnet=\"`External`\" pulumi-lang-go=\"`external`\" pulumi-lang-python=\"`external`\" pulumi-lang-yaml=\"`external`\" pulumi-lang-java=\"`external`\" pulumi-lang-hcl=\"`external`\"\u003e`external`\u003c/span\u003e."
+                },
+                "email": {
+                    "type": "string",
+                    "description": "Registrant email. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "firstName": {
+                    "type": "string",
+                    "description": "Registrant first name. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "integrationId": {
+                    "type": "string",
+                    "description": "With `source = \"import\"`: the Cloudflare integration to import from; unset uses the organization's first."
+                },
+                "lastName": {
+                    "type": "string",
+                    "description": "Registrant last name. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The domain name (FQDN), e.g. `example.com`."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization this domain belongs to."
+                },
+                "phone": {
+                    "type": "string",
+                    "description": "Registrant phone, format `+CountryCode.Number` (e.g. `+1.2125551234`). Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "postalCode": {
+                    "type": "string",
+                    "description": "Registrant postal code. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "providerName": {
+                    "type": "string",
+                    "description": "With `source = \"register\"` only: \u003cspan pulumi-lang-nodejs=\"`namecheap`\" pulumi-lang-dotnet=\"`Namecheap`\" pulumi-lang-go=\"`namecheap`\" pulumi-lang-python=\"`namecheap`\" pulumi-lang-yaml=\"`namecheap`\" pulumi-lang-java=\"`namecheap`\" pulumi-lang-hcl=\"`namecheap`\"\u003e`namecheap`\u003c/span\u003e (default, needs the registrant fields below) or \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e (uses the organization's own Cloudflare account; needs \u003cspan pulumi-lang-nodejs=\"`confirm`\" pulumi-lang-dotnet=\"`Confirm`\" pulumi-lang-go=\"`confirm`\" pulumi-lang-python=\"`confirm`\" pulumi-lang-yaml=\"`confirm`\" pulumi-lang-java=\"`confirm`\" pulumi-lang-hcl=\"`confirm`\"\u003e`confirm`\u003c/span\u003e, and is ⚠️ **non-refundable**). Named \u003cspan pulumi-lang-nodejs=\"`providerName`\" pulumi-lang-dotnet=\"`ProviderName`\" pulumi-lang-go=\"`providerName`\" pulumi-lang-python=\"`provider_name`\" pulumi-lang-yaml=\"`providerName`\" pulumi-lang-java=\"`providerName`\" pulumi-lang-hcl=\"`provider_name`\"\u003e`providerName`\u003c/span\u003e rather than \u003cspan pulumi-lang-nodejs=\"`provider`\" pulumi-lang-dotnet=\"`Provider`\" pulumi-lang-go=\"`provider`\" pulumi-lang-python=\"`provider`\" pulumi-lang-yaml=\"`provider`\" pulumi-lang-java=\"`provider`\" pulumi-lang-hcl=\"`provider`\"\u003e`provider`\u003c/span\u003e — the latter is a reserved resource meta-argument in Terraform."
+                },
+                "registrar": {
+                    "type": "string",
+                    "description": "Who it was bought through: \u003cspan pulumi-lang-nodejs=\"`namecheap`\" pulumi-lang-dotnet=\"`Namecheap`\" pulumi-lang-go=\"`namecheap`\" pulumi-lang-python=\"`namecheap`\" pulumi-lang-yaml=\"`namecheap`\" pulumi-lang-java=\"`namecheap`\" pulumi-lang-hcl=\"`namecheap`\"\u003e`namecheap`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`external`\" pulumi-lang-dotnet=\"`External`\" pulumi-lang-go=\"`external`\" pulumi-lang-python=\"`external`\" pulumi-lang-yaml=\"`external`\" pulumi-lang-java=\"`external`\" pulumi-lang-hcl=\"`external`\"\u003e`external`\u003c/span\u003e."
+                },
+                "source": {
+                    "type": "string",
+                    "description": "How the domain is acquired: \u003cspan pulumi-lang-nodejs=\"`register`\" pulumi-lang-dotnet=\"`Register`\" pulumi-lang-go=\"`register`\" pulumi-lang-python=\"`register`\" pulumi-lang-yaml=\"`register`\" pulumi-lang-java=\"`register`\" pulumi-lang-hcl=\"`register`\"\u003e`register`\u003c/span\u003e (⚠️ purchase through a registrar — spends real money, see the resource description above), \u003cspan pulumi-lang-nodejs=\"`connect`\" pulumi-lang-dotnet=\"`Connect`\" pulumi-lang-go=\"`connect`\" pulumi-lang-python=\"`connect`\" pulumi-lang-yaml=\"`connect`\" pulumi-lang-java=\"`connect`\" pulumi-lang-hcl=\"`connect`\"\u003e`connect`\u003c/span\u003e (point an existing domain at Workshop, verified by TXT record — no cost) or \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e (pick up one zone from a connected Cloudflare account — no cost)."
+                },
+                "stateProvince": {
+                    "type": "string",
+                    "description": "Registrant state/province. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "status": {
+                    "type": "string",
+                    "description": "One of \u003cspan pulumi-lang-nodejs=\"`active`\" pulumi-lang-dotnet=\"`Active`\" pulumi-lang-go=\"`active`\" pulumi-lang-python=\"`active`\" pulumi-lang-yaml=\"`active`\" pulumi-lang-java=\"`active`\" pulumi-lang-hcl=\"`active`\"\u003e`active`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`pendingVerification`\" pulumi-lang-dotnet=\"`PendingVerification`\" pulumi-lang-go=\"`pendingVerification`\" pulumi-lang-python=\"`pending_verification`\" pulumi-lang-yaml=\"`pendingVerification`\" pulumi-lang-java=\"`pendingVerification`\" pulumi-lang-hcl=\"`pending_verification`\"\u003e`pendingVerification`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`registering`\" pulumi-lang-dotnet=\"`Registering`\" pulumi-lang-go=\"`registering`\" pulumi-lang-python=\"`registering`\" pulumi-lang-yaml=\"`registering`\" pulumi-lang-java=\"`registering`\" pulumi-lang-hcl=\"`registering`\"\u003e`registering`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`actionRequired`\" pulumi-lang-dotnet=\"`ActionRequired`\" pulumi-lang-go=\"`actionRequired`\" pulumi-lang-python=\"`action_required`\" pulumi-lang-yaml=\"`actionRequired`\" pulumi-lang-java=\"`actionRequired`\" pulumi-lang-hcl=\"`action_required`\"\u003e`actionRequired`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`failed`\" pulumi-lang-dotnet=\"`Failed`\" pulumi-lang-go=\"`failed`\" pulumi-lang-python=\"`failed`\" pulumi-lang-yaml=\"`failed`\" pulumi-lang-java=\"`failed`\" pulumi-lang-hcl=\"`failed`\"\u003e`failed`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`expired`\" pulumi-lang-dotnet=\"`Expired`\" pulumi-lang-go=\"`expired`\" pulumi-lang-python=\"`expired`\" pulumi-lang-yaml=\"`expired`\" pulumi-lang-java=\"`expired`\" pulumi-lang-hcl=\"`expired`\"\u003e`expired`\u003c/span\u003e."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "\u003cspan pulumi-lang-nodejs=\"`purchased`\" pulumi-lang-dotnet=\"`Purchased`\" pulumi-lang-go=\"`purchased`\" pulumi-lang-python=\"`purchased`\" pulumi-lang-yaml=\"`purchased`\" pulumi-lang-java=\"`purchased`\" pulumi-lang-hcl=\"`purchased`\"\u003e`purchased`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`connected`\" pulumi-lang-dotnet=\"`Connected`\" pulumi-lang-go=\"`connected`\" pulumi-lang-python=\"`connected`\" pulumi-lang-yaml=\"`connected`\" pulumi-lang-java=\"`connected`\" pulumi-lang-hcl=\"`connected`\"\u003e`connected`\u003c/span\u003e."
+                },
+                "verificationHost": {
+                    "type": "string",
+                    "description": "With `source = \"connect\"`: the TXT record host to publish \u003cspan pulumi-lang-nodejs=\"`verificationToken`\" pulumi-lang-dotnet=\"`VerificationToken`\" pulumi-lang-go=\"`verificationToken`\" pulumi-lang-python=\"`verification_token`\" pulumi-lang-yaml=\"`verificationToken`\" pulumi-lang-java=\"`verificationToken`\" pulumi-lang-hcl=\"`verification_token`\"\u003e`verificationToken`\u003c/span\u003e at (`_workshop-verify.\u003cname\u003e`)."
+                },
+                "verificationToken": {
+                    "type": "string",
+                    "description": "With `source = \"connect\"`, until verified: the TXT record value to publish at \u003cspan pulumi-lang-nodejs=\"`verificationHost`\" pulumi-lang-dotnet=\"`VerificationHost`\" pulumi-lang-go=\"`verificationHost`\" pulumi-lang-python=\"`verification_host`\" pulumi-lang-yaml=\"`verificationHost`\" pulumi-lang-java=\"`verificationHost`\" pulumi-lang-hcl=\"`verification_host`\"\u003e`verificationHost`\u003c/span\u003e."
+                },
+                "years": {
+                    "type": "integer",
+                    "description": "With `source = \"register\"` and the default \u003cspan pulumi-lang-nodejs=\"`namecheap`\" pulumi-lang-dotnet=\"`Namecheap`\" pulumi-lang-go=\"`namecheap`\" pulumi-lang-python=\"`namecheap`\" pulumi-lang-yaml=\"`namecheap`\" pulumi-lang-java=\"`namecheap`\" pulumi-lang-hcl=\"`namecheap`\"\u003e`namecheap`\u003c/span\u003e provider: registration term, 1-10 years (default 1) — ⚠️ a longer term costs more at registration time. Ignored for \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e, which always registers for one year."
+                },
+                "zoneId": {
+                    "type": "string",
+                    "description": "With `source = \"import\"`: the Cloudflare zone id to import. Exactly one per resource."
+                }
+            },
+            "required": [
+                "dnsProvider",
+                "name",
+                "organizationId",
+                "registrar",
+                "source",
+                "status",
+                "type",
+                "verificationHost",
+                "verificationToken"
+            ],
+            "inputProperties": {
+                "address": {
+                    "type": "string",
+                    "description": "Registrant street address. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "city": {
+                    "type": "string",
+                    "description": "Registrant city. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "confirm": {
+                    "type": "string",
+                    "description": "⚠️ Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"cloudflare\"`: the domain name again, confirming a purchase that is **non-refundable** once `terraform apply` runs. Setting this is a deliberate statement of intent to spend real money — do not set it in example code, test fixtures, or generated configuration you have not reviewed."
+                },
+                "country": {
+                    "type": "string",
+                    "description": "Registrant country code, e.g. `US`. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`."
+                },
+                "email": {
+                    "type": "string",
+                    "description": "Registrant email. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "firstName": {
+                    "type": "string",
+                    "description": "Registrant first name. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "integrationId": {
+                    "type": "string",
+                    "description": "With `source = \"import\"`: the Cloudflare integration to import from; unset uses the organization's first."
+                },
+                "lastName": {
+                    "type": "string",
+                    "description": "Registrant last name. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The domain name (FQDN), e.g. `example.com`."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization this domain belongs to."
+                },
+                "phone": {
+                    "type": "string",
+                    "description": "Registrant phone, format `+CountryCode.Number` (e.g. `+1.2125551234`). Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "postalCode": {
+                    "type": "string",
+                    "description": "Registrant postal code. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "providerName": {
+                    "type": "string",
+                    "description": "With `source = \"register\"` only: \u003cspan pulumi-lang-nodejs=\"`namecheap`\" pulumi-lang-dotnet=\"`Namecheap`\" pulumi-lang-go=\"`namecheap`\" pulumi-lang-python=\"`namecheap`\" pulumi-lang-yaml=\"`namecheap`\" pulumi-lang-java=\"`namecheap`\" pulumi-lang-hcl=\"`namecheap`\"\u003e`namecheap`\u003c/span\u003e (default, needs the registrant fields below) or \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e (uses the organization's own Cloudflare account; needs \u003cspan pulumi-lang-nodejs=\"`confirm`\" pulumi-lang-dotnet=\"`Confirm`\" pulumi-lang-go=\"`confirm`\" pulumi-lang-python=\"`confirm`\" pulumi-lang-yaml=\"`confirm`\" pulumi-lang-java=\"`confirm`\" pulumi-lang-hcl=\"`confirm`\"\u003e`confirm`\u003c/span\u003e, and is ⚠️ **non-refundable**). Named \u003cspan pulumi-lang-nodejs=\"`providerName`\" pulumi-lang-dotnet=\"`ProviderName`\" pulumi-lang-go=\"`providerName`\" pulumi-lang-python=\"`provider_name`\" pulumi-lang-yaml=\"`providerName`\" pulumi-lang-java=\"`providerName`\" pulumi-lang-hcl=\"`provider_name`\"\u003e`providerName`\u003c/span\u003e rather than \u003cspan pulumi-lang-nodejs=\"`provider`\" pulumi-lang-dotnet=\"`Provider`\" pulumi-lang-go=\"`provider`\" pulumi-lang-python=\"`provider`\" pulumi-lang-yaml=\"`provider`\" pulumi-lang-java=\"`provider`\" pulumi-lang-hcl=\"`provider`\"\u003e`provider`\u003c/span\u003e — the latter is a reserved resource meta-argument in Terraform."
+                },
+                "source": {
+                    "type": "string",
+                    "description": "How the domain is acquired: \u003cspan pulumi-lang-nodejs=\"`register`\" pulumi-lang-dotnet=\"`Register`\" pulumi-lang-go=\"`register`\" pulumi-lang-python=\"`register`\" pulumi-lang-yaml=\"`register`\" pulumi-lang-java=\"`register`\" pulumi-lang-hcl=\"`register`\"\u003e`register`\u003c/span\u003e (⚠️ purchase through a registrar — spends real money, see the resource description above), \u003cspan pulumi-lang-nodejs=\"`connect`\" pulumi-lang-dotnet=\"`Connect`\" pulumi-lang-go=\"`connect`\" pulumi-lang-python=\"`connect`\" pulumi-lang-yaml=\"`connect`\" pulumi-lang-java=\"`connect`\" pulumi-lang-hcl=\"`connect`\"\u003e`connect`\u003c/span\u003e (point an existing domain at Workshop, verified by TXT record — no cost) or \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e (pick up one zone from a connected Cloudflare account — no cost)."
+                },
+                "stateProvince": {
+                    "type": "string",
+                    "description": "Registrant state/province. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                    "secret": true
+                },
+                "years": {
+                    "type": "integer",
+                    "description": "With `source = \"register\"` and the default \u003cspan pulumi-lang-nodejs=\"`namecheap`\" pulumi-lang-dotnet=\"`Namecheap`\" pulumi-lang-go=\"`namecheap`\" pulumi-lang-python=\"`namecheap`\" pulumi-lang-yaml=\"`namecheap`\" pulumi-lang-java=\"`namecheap`\" pulumi-lang-hcl=\"`namecheap`\"\u003e`namecheap`\u003c/span\u003e provider: registration term, 1-10 years (default 1) — ⚠️ a longer term costs more at registration time. Ignored for \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e, which always registers for one year."
+                },
+                "zoneId": {
+                    "type": "string",
+                    "description": "With `source = \"import\"`: the Cloudflare zone id to import. Exactly one per resource."
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "organizationId",
+                "source"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Domain resources.\n",
+                "properties": {
+                    "address": {
+                        "type": "string",
+                        "description": "Registrant street address. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                        "secret": true
+                    },
+                    "city": {
+                        "type": "string",
+                        "description": "Registrant city. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                        "secret": true
+                    },
+                    "confirm": {
+                        "type": "string",
+                        "description": "⚠️ Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"cloudflare\"`: the domain name again, confirming a purchase that is **non-refundable** once `terraform apply` runs. Setting this is a deliberate statement of intent to spend real money — do not set it in example code, test fixtures, or generated configuration you have not reviewed."
+                    },
+                    "country": {
+                        "type": "string",
+                        "description": "Registrant country code, e.g. `US`. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`."
+                    },
+                    "dnsProvider": {
+                        "type": "string",
+                        "description": "Where its DNS records live: \u003cspan pulumi-lang-nodejs=\"`namecheap`\" pulumi-lang-dotnet=\"`Namecheap`\" pulumi-lang-go=\"`namecheap`\" pulumi-lang-python=\"`namecheap`\" pulumi-lang-yaml=\"`namecheap`\" pulumi-lang-java=\"`namecheap`\" pulumi-lang-hcl=\"`namecheap`\"\u003e`namecheap`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`external`\" pulumi-lang-dotnet=\"`External`\" pulumi-lang-go=\"`external`\" pulumi-lang-python=\"`external`\" pulumi-lang-yaml=\"`external`\" pulumi-lang-java=\"`external`\" pulumi-lang-hcl=\"`external`\"\u003e`external`\u003c/span\u003e."
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Registrant email. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                        "secret": true
+                    },
+                    "firstName": {
+                        "type": "string",
+                        "description": "Registrant first name. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                        "secret": true
+                    },
+                    "integrationId": {
+                        "type": "string",
+                        "description": "With `source = \"import\"`: the Cloudflare integration to import from; unset uses the organization's first."
+                    },
+                    "lastName": {
+                        "type": "string",
+                        "description": "Registrant last name. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                        "secret": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The domain name (FQDN), e.g. `example.com`."
+                    },
+                    "organizationId": {
+                        "type": "string",
+                        "description": "The organization this domain belongs to."
+                    },
+                    "phone": {
+                        "type": "string",
+                        "description": "Registrant phone, format `+CountryCode.Number` (e.g. `+1.2125551234`). Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                        "secret": true
+                    },
+                    "postalCode": {
+                        "type": "string",
+                        "description": "Registrant postal code. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                        "secret": true
+                    },
+                    "providerName": {
+                        "type": "string",
+                        "description": "With `source = \"register\"` only: \u003cspan pulumi-lang-nodejs=\"`namecheap`\" pulumi-lang-dotnet=\"`Namecheap`\" pulumi-lang-go=\"`namecheap`\" pulumi-lang-python=\"`namecheap`\" pulumi-lang-yaml=\"`namecheap`\" pulumi-lang-java=\"`namecheap`\" pulumi-lang-hcl=\"`namecheap`\"\u003e`namecheap`\u003c/span\u003e (default, needs the registrant fields below) or \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e (uses the organization's own Cloudflare account; needs \u003cspan pulumi-lang-nodejs=\"`confirm`\" pulumi-lang-dotnet=\"`Confirm`\" pulumi-lang-go=\"`confirm`\" pulumi-lang-python=\"`confirm`\" pulumi-lang-yaml=\"`confirm`\" pulumi-lang-java=\"`confirm`\" pulumi-lang-hcl=\"`confirm`\"\u003e`confirm`\u003c/span\u003e, and is ⚠️ **non-refundable**). Named \u003cspan pulumi-lang-nodejs=\"`providerName`\" pulumi-lang-dotnet=\"`ProviderName`\" pulumi-lang-go=\"`providerName`\" pulumi-lang-python=\"`provider_name`\" pulumi-lang-yaml=\"`providerName`\" pulumi-lang-java=\"`providerName`\" pulumi-lang-hcl=\"`provider_name`\"\u003e`providerName`\u003c/span\u003e rather than \u003cspan pulumi-lang-nodejs=\"`provider`\" pulumi-lang-dotnet=\"`Provider`\" pulumi-lang-go=\"`provider`\" pulumi-lang-python=\"`provider`\" pulumi-lang-yaml=\"`provider`\" pulumi-lang-java=\"`provider`\" pulumi-lang-hcl=\"`provider`\"\u003e`provider`\u003c/span\u003e — the latter is a reserved resource meta-argument in Terraform."
+                    },
+                    "registrar": {
+                        "type": "string",
+                        "description": "Who it was bought through: \u003cspan pulumi-lang-nodejs=\"`namecheap`\" pulumi-lang-dotnet=\"`Namecheap`\" pulumi-lang-go=\"`namecheap`\" pulumi-lang-python=\"`namecheap`\" pulumi-lang-yaml=\"`namecheap`\" pulumi-lang-java=\"`namecheap`\" pulumi-lang-hcl=\"`namecheap`\"\u003e`namecheap`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`external`\" pulumi-lang-dotnet=\"`External`\" pulumi-lang-go=\"`external`\" pulumi-lang-python=\"`external`\" pulumi-lang-yaml=\"`external`\" pulumi-lang-java=\"`external`\" pulumi-lang-hcl=\"`external`\"\u003e`external`\u003c/span\u003e."
+                    },
+                    "source": {
+                        "type": "string",
+                        "description": "How the domain is acquired: \u003cspan pulumi-lang-nodejs=\"`register`\" pulumi-lang-dotnet=\"`Register`\" pulumi-lang-go=\"`register`\" pulumi-lang-python=\"`register`\" pulumi-lang-yaml=\"`register`\" pulumi-lang-java=\"`register`\" pulumi-lang-hcl=\"`register`\"\u003e`register`\u003c/span\u003e (⚠️ purchase through a registrar — spends real money, see the resource description above), \u003cspan pulumi-lang-nodejs=\"`connect`\" pulumi-lang-dotnet=\"`Connect`\" pulumi-lang-go=\"`connect`\" pulumi-lang-python=\"`connect`\" pulumi-lang-yaml=\"`connect`\" pulumi-lang-java=\"`connect`\" pulumi-lang-hcl=\"`connect`\"\u003e`connect`\u003c/span\u003e (point an existing domain at Workshop, verified by TXT record — no cost) or \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e (pick up one zone from a connected Cloudflare account — no cost)."
+                    },
+                    "stateProvince": {
+                        "type": "string",
+                        "description": "Registrant state/province. Required with `source = \"register\"` and \u003cspan pulumi-lang-nodejs=\"`providerName \" pulumi-lang-dotnet=\"`ProviderName \" pulumi-lang-go=\"`providerName \" pulumi-lang-python=\"`provider_name \" pulumi-lang-yaml=\"`providerName \" pulumi-lang-java=\"`providerName \" pulumi-lang-hcl=\"`provider_name \"\u003e`providerName \u003c/span\u003e= \"namecheap\"`.",
+                        "secret": true
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "One of \u003cspan pulumi-lang-nodejs=\"`active`\" pulumi-lang-dotnet=\"`Active`\" pulumi-lang-go=\"`active`\" pulumi-lang-python=\"`active`\" pulumi-lang-yaml=\"`active`\" pulumi-lang-java=\"`active`\" pulumi-lang-hcl=\"`active`\"\u003e`active`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`pendingVerification`\" pulumi-lang-dotnet=\"`PendingVerification`\" pulumi-lang-go=\"`pendingVerification`\" pulumi-lang-python=\"`pending_verification`\" pulumi-lang-yaml=\"`pendingVerification`\" pulumi-lang-java=\"`pendingVerification`\" pulumi-lang-hcl=\"`pending_verification`\"\u003e`pendingVerification`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`registering`\" pulumi-lang-dotnet=\"`Registering`\" pulumi-lang-go=\"`registering`\" pulumi-lang-python=\"`registering`\" pulumi-lang-yaml=\"`registering`\" pulumi-lang-java=\"`registering`\" pulumi-lang-hcl=\"`registering`\"\u003e`registering`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`actionRequired`\" pulumi-lang-dotnet=\"`ActionRequired`\" pulumi-lang-go=\"`actionRequired`\" pulumi-lang-python=\"`action_required`\" pulumi-lang-yaml=\"`actionRequired`\" pulumi-lang-java=\"`actionRequired`\" pulumi-lang-hcl=\"`action_required`\"\u003e`actionRequired`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`failed`\" pulumi-lang-dotnet=\"`Failed`\" pulumi-lang-go=\"`failed`\" pulumi-lang-python=\"`failed`\" pulumi-lang-yaml=\"`failed`\" pulumi-lang-java=\"`failed`\" pulumi-lang-hcl=\"`failed`\"\u003e`failed`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`expired`\" pulumi-lang-dotnet=\"`Expired`\" pulumi-lang-go=\"`expired`\" pulumi-lang-python=\"`expired`\" pulumi-lang-yaml=\"`expired`\" pulumi-lang-java=\"`expired`\" pulumi-lang-hcl=\"`expired`\"\u003e`expired`\u003c/span\u003e."
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "\u003cspan pulumi-lang-nodejs=\"`purchased`\" pulumi-lang-dotnet=\"`Purchased`\" pulumi-lang-go=\"`purchased`\" pulumi-lang-python=\"`purchased`\" pulumi-lang-yaml=\"`purchased`\" pulumi-lang-java=\"`purchased`\" pulumi-lang-hcl=\"`purchased`\"\u003e`purchased`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`connected`\" pulumi-lang-dotnet=\"`Connected`\" pulumi-lang-go=\"`connected`\" pulumi-lang-python=\"`connected`\" pulumi-lang-yaml=\"`connected`\" pulumi-lang-java=\"`connected`\" pulumi-lang-hcl=\"`connected`\"\u003e`connected`\u003c/span\u003e."
+                    },
+                    "verificationHost": {
+                        "type": "string",
+                        "description": "With `source = \"connect\"`: the TXT record host to publish \u003cspan pulumi-lang-nodejs=\"`verificationToken`\" pulumi-lang-dotnet=\"`VerificationToken`\" pulumi-lang-go=\"`verificationToken`\" pulumi-lang-python=\"`verification_token`\" pulumi-lang-yaml=\"`verificationToken`\" pulumi-lang-java=\"`verificationToken`\" pulumi-lang-hcl=\"`verification_token`\"\u003e`verificationToken`\u003c/span\u003e at (`_workshop-verify.\u003cname\u003e`)."
+                    },
+                    "verificationToken": {
+                        "type": "string",
+                        "description": "With `source = \"connect\"`, until verified: the TXT record value to publish at \u003cspan pulumi-lang-nodejs=\"`verificationHost`\" pulumi-lang-dotnet=\"`VerificationHost`\" pulumi-lang-go=\"`verificationHost`\" pulumi-lang-python=\"`verification_host`\" pulumi-lang-yaml=\"`verificationHost`\" pulumi-lang-java=\"`verificationHost`\" pulumi-lang-hcl=\"`verification_host`\"\u003e`verificationHost`\u003c/span\u003e."
+                    },
+                    "years": {
+                        "type": "integer",
+                        "description": "With `source = \"register\"` and the default \u003cspan pulumi-lang-nodejs=\"`namecheap`\" pulumi-lang-dotnet=\"`Namecheap`\" pulumi-lang-go=\"`namecheap`\" pulumi-lang-python=\"`namecheap`\" pulumi-lang-yaml=\"`namecheap`\" pulumi-lang-java=\"`namecheap`\" pulumi-lang-hcl=\"`namecheap`\"\u003e`namecheap`\u003c/span\u003e provider: registration term, 1-10 years (default 1) — ⚠️ a longer term costs more at registration time. Ignored for \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e, which always registers for one year."
+                    },
+                    "zoneId": {
+                        "type": "string",
+                        "description": "With `source = \"import\"`: the Cloudflare zone id to import. Exactly one per resource."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/domainDnsRecord:DomainDnsRecord": {
+            "properties": {
+                "domainId": {
+                    "type": "string",
+                    "description": "The domain this record belongs to."
+                },
+                "host": {
+                    "type": "string",
+                    "description": "Relative to the domain: `@` is the domain itself."
+                },
+                "mxPref": {
+                    "type": "integer",
+                    "description": "MX priority (older name of \u003cspan pulumi-lang-nodejs=\"`priority`\" pulumi-lang-dotnet=\"`Priority`\" pulumi-lang-go=\"`priority`\" pulumi-lang-python=\"`priority`\" pulumi-lang-yaml=\"`priority`\" pulumi-lang-java=\"`priority`\" pulumi-lang-hcl=\"`priority`\"\u003e`priority`\u003c/span\u003e)."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization the domain belongs to."
+                },
+                "priority": {
+                    "type": "integer",
+                    "description": "MX priority."
+                },
+                "proxied": {
+                    "type": "boolean",
+                    "description": "Cloudflare only: serve through Cloudflare's proxy."
+                },
+                "ttl": {
+                    "type": "integer",
+                    "description": "Seconds; \u003cspan pulumi-lang-nodejs=\"`1`\" pulumi-lang-dotnet=\"`1`\" pulumi-lang-go=\"`1`\" pulumi-lang-python=\"`1`\" pulumi-lang-yaml=\"`1`\" pulumi-lang-java=\"`1`\" pulumi-lang-hcl=\"`1`\"\u003e`1`\u003c/span\u003e means automatic on Cloudflare. Defaults to \u003cspan pulumi-lang-nodejs=\"`300`\" pulumi-lang-dotnet=\"`300`\" pulumi-lang-go=\"`300`\" pulumi-lang-python=\"`300`\" pulumi-lang-yaml=\"`300`\" pulumi-lang-java=\"`300`\" pulumi-lang-hcl=\"`300`\"\u003e`300`\u003c/span\u003e."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Record type: one of `A`, `AAAA`, `CNAME`, `ALIAS`, `MX`, `TXT`, `NS`, `CAA`, `SRV`, `URL`, `URL301`, `FRAME`."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Record value, e.g. an IP address or target hostname."
+                }
+            },
+            "required": [
+                "domainId",
+                "host",
+                "organizationId",
+                "ttl",
+                "type",
+                "value"
+            ],
+            "inputProperties": {
+                "domainId": {
+                    "type": "string",
+                    "description": "The domain this record belongs to."
+                },
+                "host": {
+                    "type": "string",
+                    "description": "Relative to the domain: `@` is the domain itself."
+                },
+                "mxPref": {
+                    "type": "integer",
+                    "description": "MX priority (older name of \u003cspan pulumi-lang-nodejs=\"`priority`\" pulumi-lang-dotnet=\"`Priority`\" pulumi-lang-go=\"`priority`\" pulumi-lang-python=\"`priority`\" pulumi-lang-yaml=\"`priority`\" pulumi-lang-java=\"`priority`\" pulumi-lang-hcl=\"`priority`\"\u003e`priority`\u003c/span\u003e)."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization the domain belongs to."
+                },
+                "priority": {
+                    "type": "integer",
+                    "description": "MX priority."
+                },
+                "proxied": {
+                    "type": "boolean",
+                    "description": "Cloudflare only: serve through Cloudflare's proxy."
+                },
+                "ttl": {
+                    "type": "integer",
+                    "description": "Seconds; \u003cspan pulumi-lang-nodejs=\"`1`\" pulumi-lang-dotnet=\"`1`\" pulumi-lang-go=\"`1`\" pulumi-lang-python=\"`1`\" pulumi-lang-yaml=\"`1`\" pulumi-lang-java=\"`1`\" pulumi-lang-hcl=\"`1`\"\u003e`1`\u003c/span\u003e means automatic on Cloudflare. Defaults to \u003cspan pulumi-lang-nodejs=\"`300`\" pulumi-lang-dotnet=\"`300`\" pulumi-lang-go=\"`300`\" pulumi-lang-python=\"`300`\" pulumi-lang-yaml=\"`300`\" pulumi-lang-java=\"`300`\" pulumi-lang-hcl=\"`300`\"\u003e`300`\u003c/span\u003e."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Record type: one of `A`, `AAAA`, `CNAME`, `ALIAS`, `MX`, `TXT`, `NS`, `CAA`, `SRV`, `URL`, `URL301`, `FRAME`."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Record value, e.g. an IP address or target hostname."
+                }
+            },
+            "requiredInputs": [
+                "domainId",
+                "host",
+                "organizationId",
+                "type",
+                "value"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering DomainDnsRecord resources.\n",
+                "properties": {
+                    "domainId": {
+                        "type": "string",
+                        "description": "The domain this record belongs to."
+                    },
+                    "host": {
+                        "type": "string",
+                        "description": "Relative to the domain: `@` is the domain itself."
+                    },
+                    "mxPref": {
+                        "type": "integer",
+                        "description": "MX priority (older name of \u003cspan pulumi-lang-nodejs=\"`priority`\" pulumi-lang-dotnet=\"`Priority`\" pulumi-lang-go=\"`priority`\" pulumi-lang-python=\"`priority`\" pulumi-lang-yaml=\"`priority`\" pulumi-lang-java=\"`priority`\" pulumi-lang-hcl=\"`priority`\"\u003e`priority`\u003c/span\u003e)."
+                    },
+                    "organizationId": {
+                        "type": "string",
+                        "description": "The organization the domain belongs to."
+                    },
+                    "priority": {
+                        "type": "integer",
+                        "description": "MX priority."
+                    },
+                    "proxied": {
+                        "type": "boolean",
+                        "description": "Cloudflare only: serve through Cloudflare's proxy."
+                    },
+                    "ttl": {
+                        "type": "integer",
+                        "description": "Seconds; \u003cspan pulumi-lang-nodejs=\"`1`\" pulumi-lang-dotnet=\"`1`\" pulumi-lang-go=\"`1`\" pulumi-lang-python=\"`1`\" pulumi-lang-yaml=\"`1`\" pulumi-lang-java=\"`1`\" pulumi-lang-hcl=\"`1`\"\u003e`1`\u003c/span\u003e means automatic on Cloudflare. Defaults to \u003cspan pulumi-lang-nodejs=\"`300`\" pulumi-lang-dotnet=\"`300`\" pulumi-lang-go=\"`300`\" pulumi-lang-python=\"`300`\" pulumi-lang-yaml=\"`300`\" pulumi-lang-java=\"`300`\" pulumi-lang-hcl=\"`300`\"\u003e`300`\u003c/span\u003e."
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Record type: one of `A`, `AAAA`, `CNAME`, `ALIAS`, `MX`, `TXT`, `NS`, `CAA`, `SRV`, `URL`, `URL301`, `FRAME`."
+                    },
+                    "value": {
+                        "type": "string",
+                        "description": "Record value, e.g. an IP address or target hostname."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/environment:Environment": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Environment description."
+                },
+                "infrastructureId": {
+                    "type": "string",
+                    "description": "The cluster/infrastructure this environment deploys to."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Environment name."
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "The project this environment belongs to."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Environment type: one of \u003cspan pulumi-lang-nodejs=\"`development`\" pulumi-lang-dotnet=\"`Development`\" pulumi-lang-go=\"`development`\" pulumi-lang-python=\"`development`\" pulumi-lang-yaml=\"`development`\" pulumi-lang-java=\"`development`\" pulumi-lang-hcl=\"`development`\"\u003e`development`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`staging`\" pulumi-lang-dotnet=\"`Staging`\" pulumi-lang-go=\"`staging`\" pulumi-lang-python=\"`staging`\" pulumi-lang-yaml=\"`staging`\" pulumi-lang-java=\"`staging`\" pulumi-lang-hcl=\"`staging`\"\u003e`staging`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`production`\" pulumi-lang-dotnet=\"`Production`\" pulumi-lang-go=\"`production`\" pulumi-lang-python=\"`production`\" pulumi-lang-yaml=\"`production`\" pulumi-lang-java=\"`production`\" pulumi-lang-hcl=\"`production`\"\u003e`production`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e."
+                }
+            },
+            "required": [
+                "name",
+                "projectId",
+                "type"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Environment description."
+                },
+                "infrastructureId": {
+                    "type": "string",
+                    "description": "The cluster/infrastructure this environment deploys to."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Environment name."
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "The project this environment belongs to."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Environment type: one of \u003cspan pulumi-lang-nodejs=\"`development`\" pulumi-lang-dotnet=\"`Development`\" pulumi-lang-go=\"`development`\" pulumi-lang-python=\"`development`\" pulumi-lang-yaml=\"`development`\" pulumi-lang-java=\"`development`\" pulumi-lang-hcl=\"`development`\"\u003e`development`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`staging`\" pulumi-lang-dotnet=\"`Staging`\" pulumi-lang-go=\"`staging`\" pulumi-lang-python=\"`staging`\" pulumi-lang-yaml=\"`staging`\" pulumi-lang-java=\"`staging`\" pulumi-lang-hcl=\"`staging`\"\u003e`staging`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`production`\" pulumi-lang-dotnet=\"`Production`\" pulumi-lang-go=\"`production`\" pulumi-lang-python=\"`production`\" pulumi-lang-yaml=\"`production`\" pulumi-lang-java=\"`production`\" pulumi-lang-hcl=\"`production`\"\u003e`production`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e."
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "projectId",
+                "type"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Environment resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Environment description."
+                    },
+                    "infrastructureId": {
+                        "type": "string",
+                        "description": "The cluster/infrastructure this environment deploys to."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Environment name."
+                    },
+                    "projectId": {
+                        "type": "string",
+                        "description": "The project this environment belongs to."
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Environment type: one of \u003cspan pulumi-lang-nodejs=\"`development`\" pulumi-lang-dotnet=\"`Development`\" pulumi-lang-go=\"`development`\" pulumi-lang-python=\"`development`\" pulumi-lang-yaml=\"`development`\" pulumi-lang-java=\"`development`\" pulumi-lang-hcl=\"`development`\"\u003e`development`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`staging`\" pulumi-lang-dotnet=\"`Staging`\" pulumi-lang-go=\"`staging`\" pulumi-lang-python=\"`staging`\" pulumi-lang-yaml=\"`staging`\" pulumi-lang-java=\"`staging`\" pulumi-lang-hcl=\"`staging`\"\u003e`staging`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`production`\" pulumi-lang-dotnet=\"`Production`\" pulumi-lang-go=\"`production`\" pulumi-lang-python=\"`production`\" pulumi-lang-yaml=\"`production`\" pulumi-lang-java=\"`production`\" pulumi-lang-hcl=\"`production`\"\u003e`production`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/organization:Organization": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Organization description."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Organization name."
+                },
+                "size": {
+                    "type": "string",
+                    "description": "Free-text company size, as shown in the Workshop UI."
+                },
+                "website": {
+                    "type": "string",
+                    "description": "Organization website URL."
+                }
+            },
+            "required": [
+                "name"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Organization description."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Organization name."
+                },
+                "size": {
+                    "type": "string",
+                    "description": "Free-text company size, as shown in the Workshop UI."
+                },
+                "website": {
+                    "type": "string",
+                    "description": "Organization website URL."
+                }
+            },
+            "requiredInputs": [
+                "name"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Organization resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Organization description."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Organization name."
+                    },
+                    "size": {
+                        "type": "string",
+                        "description": "Free-text company size, as shown in the Workshop UI."
+                    },
+                    "website": {
+                        "type": "string",
+                        "description": "Organization website URL."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/project:Project": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Project description."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Project name."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization this project belongs to."
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The team this project is assigned to (must belong to the same organization)."
+                }
+            },
+            "required": [
+                "name",
+                "organizationId"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Project description."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Project name."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization this project belongs to."
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The team this project is assigned to (must belong to the same organization)."
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "organizationId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Project resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Project description."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Project name."
+                    },
+                    "organizationId": {
+                        "type": "string",
+                        "description": "The organization this project belongs to."
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The team this project is assigned to (must belong to the same organization)."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/role:Role": {
+            "properties": {
+                "createdBy": {
+                    "type": "string",
+                    "description": "ID of the user who created the role, if known."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Role description."
+                },
+                "isSystemRole": {
+                    "type": "boolean",
+                    "description": "Always \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e for any role reachable through this API — see the resource description."
+                },
+                "memberCount": {
+                    "type": "integer",
+                    "description": "Number of organization members and team members currently assigned this role."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Role name, unique within the organization."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization this role belongs to."
+                },
+                "permissions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Permission strings granted by this role, e.g. `[\"projects.create\", \"infrastructure.manage\"]`."
+                }
+            },
+            "required": [
+                "createdBy",
+                "isSystemRole",
+                "memberCount",
+                "name",
+                "organizationId",
+                "permissions"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Role description."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Role name, unique within the organization."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization this role belongs to."
+                },
+                "permissions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Permission strings granted by this role, e.g. `[\"projects.create\", \"infrastructure.manage\"]`."
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "organizationId",
+                "permissions"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Role resources.\n",
+                "properties": {
+                    "createdBy": {
+                        "type": "string",
+                        "description": "ID of the user who created the role, if known."
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Role description."
+                    },
+                    "isSystemRole": {
+                        "type": "boolean",
+                        "description": "Always \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e for any role reachable through this API — see the resource description."
+                    },
+                    "memberCount": {
+                        "type": "integer",
+                        "description": "Number of organization members and team members currently assigned this role."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Role name, unique within the organization."
+                    },
+                    "organizationId": {
+                        "type": "string",
+                        "description": "The organization this role belongs to."
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Permission strings granted by this role, e.g. `[\"projects.create\", \"infrastructure.manage\"]`."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/service:Service": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Service description."
+                },
+                "healthCheckPath": {
+                    "type": "string",
+                    "description": "HTTP path for liveness/readiness probes. No health check is configured when unset."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Service name, unique within its project."
+                },
+                "port": {
+                    "type": "integer",
+                    "description": "Port the application listens on. Defaults to a type-appropriate guess (\u003cspan pulumi-lang-nodejs=\"`80`\" pulumi-lang-dotnet=\"`80`\" pulumi-lang-go=\"`80`\" pulumi-lang-python=\"`80`\" pulumi-lang-yaml=\"`80`\" pulumi-lang-java=\"`80`\" pulumi-lang-hcl=\"`80`\"\u003e`80`\u003c/span\u003e web, \u003cspan pulumi-lang-nodejs=\"`8080`\" pulumi-lang-dotnet=\"`8080`\" pulumi-lang-go=\"`8080`\" pulumi-lang-python=\"`8080`\" pulumi-lang-yaml=\"`8080`\" pulumi-lang-java=\"`8080`\" pulumi-lang-hcl=\"`8080`\"\u003e`8080`\u003c/span\u003e api/worker/custom, \u003cspan pulumi-lang-nodejs=\"`5432`\" pulumi-lang-dotnet=\"`5432`\" pulumi-lang-go=\"`5432`\" pulumi-lang-python=\"`5432`\" pulumi-lang-yaml=\"`5432`\" pulumi-lang-java=\"`5432`\" pulumi-lang-hcl=\"`5432`\"\u003e`5432`\u003c/span\u003e database, \u003cspan pulumi-lang-nodejs=\"`6379`\" pulumi-lang-dotnet=\"`6379`\" pulumi-lang-go=\"`6379`\" pulumi-lang-python=\"`6379`\" pulumi-lang-yaml=\"`6379`\" pulumi-lang-java=\"`6379`\" pulumi-lang-hcl=\"`6379`\"\u003e`6379`\u003c/span\u003e cache) when unset."
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "The project this service belongs to."
+                },
+                "repositoryBranch": {
+                    "type": "string",
+                    "description": "Repository branch. Defaults to \u003cspan pulumi-lang-nodejs=\"`main`\" pulumi-lang-dotnet=\"`Main`\" pulumi-lang-go=\"`main`\" pulumi-lang-python=\"`main`\" pulumi-lang-yaml=\"`main`\" pulumi-lang-java=\"`main`\" pulumi-lang-hcl=\"`main`\"\u003e`main`\u003c/span\u003e if unset. Source-control owned: not patchable after creation."
+                },
+                "repositoryUrl": {
+                    "type": "string",
+                    "description": "Git repository URL. Source-control owned: not patchable after creation (`common/scm-owned-fields.ts`)."
+                },
+                "resourceLimitCpu": {
+                    "type": "string",
+                    "description": "CPU limit, e.g. \u003cspan pulumi-lang-nodejs=\"`500m`\" pulumi-lang-dotnet=\"`500m`\" pulumi-lang-go=\"`500m`\" pulumi-lang-python=\"`500m`\" pulumi-lang-yaml=\"`500m`\" pulumi-lang-java=\"`500m`\" pulumi-lang-hcl=\"`500m`\"\u003e`500m`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`500m`\" pulumi-lang-dotnet=\"`500m`\" pulumi-lang-go=\"`500m`\" pulumi-lang-python=\"`500m`\" pulumi-lang-yaml=\"`500m`\" pulumi-lang-java=\"`500m`\" pulumi-lang-hcl=\"`500m`\"\u003e`500m`\u003c/span\u003e when no resource field is set."
+                },
+                "resourceLimitMemory": {
+                    "type": "string",
+                    "description": "Memory limit, e.g. `512Mi`. Defaults to `512Mi` when no resource field is set."
+                },
+                "resourceRequestCpu": {
+                    "type": "string",
+                    "description": "CPU request, e.g. \u003cspan pulumi-lang-nodejs=\"`100m`\" pulumi-lang-dotnet=\"`100m`\" pulumi-lang-go=\"`100m`\" pulumi-lang-python=\"`100m`\" pulumi-lang-yaml=\"`100m`\" pulumi-lang-java=\"`100m`\" pulumi-lang-hcl=\"`100m`\"\u003e`100m`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`100m`\" pulumi-lang-dotnet=\"`100m`\" pulumi-lang-go=\"`100m`\" pulumi-lang-python=\"`100m`\" pulumi-lang-yaml=\"`100m`\" pulumi-lang-java=\"`100m`\" pulumi-lang-hcl=\"`100m`\"\u003e`100m`\u003c/span\u003e when no resource field is set. Setting any one of the four `resource_*` fields sends the whole resources object, replacing that default — set them together."
+                },
+                "resourceRequestMemory": {
+                    "type": "string",
+                    "description": "Memory request, e.g. `128Mi`. Defaults to `128Mi` when no resource field is set."
+                },
+                "templateId": {
+                    "type": "string",
+                    "description": "Template ID the service was created from, if any."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Service type: one of \u003cspan pulumi-lang-nodejs=\"`web`\" pulumi-lang-dotnet=\"`Web`\" pulumi-lang-go=\"`web`\" pulumi-lang-python=\"`web`\" pulumi-lang-yaml=\"`web`\" pulumi-lang-java=\"`web`\" pulumi-lang-hcl=\"`web`\"\u003e`web`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`api`\" pulumi-lang-dotnet=\"`Api`\" pulumi-lang-go=\"`api`\" pulumi-lang-python=\"`api`\" pulumi-lang-yaml=\"`api`\" pulumi-lang-java=\"`api`\" pulumi-lang-hcl=\"`api`\"\u003e`api`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`worker`\" pulumi-lang-dotnet=\"`Worker`\" pulumi-lang-go=\"`worker`\" pulumi-lang-python=\"`worker`\" pulumi-lang-yaml=\"`worker`\" pulumi-lang-java=\"`worker`\" pulumi-lang-hcl=\"`worker`\"\u003e`worker`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`database`\" pulumi-lang-dotnet=\"`Database`\" pulumi-lang-go=\"`database`\" pulumi-lang-python=\"`database`\" pulumi-lang-yaml=\"`database`\" pulumi-lang-java=\"`database`\" pulumi-lang-hcl=\"`database`\"\u003e`database`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cache`\" pulumi-lang-dotnet=\"`Cache`\" pulumi-lang-go=\"`cache`\" pulumi-lang-python=\"`cache`\" pulumi-lang-yaml=\"`cache`\" pulumi-lang-java=\"`cache`\" pulumi-lang-hcl=\"`cache`\"\u003e`cache`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e."
+                }
+            },
+            "required": [
+                "name",
+                "port",
+                "projectId",
+                "repositoryBranch",
+                "repositoryUrl",
+                "resourceLimitCpu",
+                "resourceLimitMemory",
+                "resourceRequestCpu",
+                "resourceRequestMemory",
+                "type"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Service description."
+                },
+                "healthCheckPath": {
+                    "type": "string",
+                    "description": "HTTP path for liveness/readiness probes. No health check is configured when unset."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Service name, unique within its project."
+                },
+                "port": {
+                    "type": "integer",
+                    "description": "Port the application listens on. Defaults to a type-appropriate guess (\u003cspan pulumi-lang-nodejs=\"`80`\" pulumi-lang-dotnet=\"`80`\" pulumi-lang-go=\"`80`\" pulumi-lang-python=\"`80`\" pulumi-lang-yaml=\"`80`\" pulumi-lang-java=\"`80`\" pulumi-lang-hcl=\"`80`\"\u003e`80`\u003c/span\u003e web, \u003cspan pulumi-lang-nodejs=\"`8080`\" pulumi-lang-dotnet=\"`8080`\" pulumi-lang-go=\"`8080`\" pulumi-lang-python=\"`8080`\" pulumi-lang-yaml=\"`8080`\" pulumi-lang-java=\"`8080`\" pulumi-lang-hcl=\"`8080`\"\u003e`8080`\u003c/span\u003e api/worker/custom, \u003cspan pulumi-lang-nodejs=\"`5432`\" pulumi-lang-dotnet=\"`5432`\" pulumi-lang-go=\"`5432`\" pulumi-lang-python=\"`5432`\" pulumi-lang-yaml=\"`5432`\" pulumi-lang-java=\"`5432`\" pulumi-lang-hcl=\"`5432`\"\u003e`5432`\u003c/span\u003e database, \u003cspan pulumi-lang-nodejs=\"`6379`\" pulumi-lang-dotnet=\"`6379`\" pulumi-lang-go=\"`6379`\" pulumi-lang-python=\"`6379`\" pulumi-lang-yaml=\"`6379`\" pulumi-lang-java=\"`6379`\" pulumi-lang-hcl=\"`6379`\"\u003e`6379`\u003c/span\u003e cache) when unset."
+                },
+                "projectId": {
+                    "type": "string",
+                    "description": "The project this service belongs to."
+                },
+                "repositoryBranch": {
+                    "type": "string",
+                    "description": "Repository branch. Defaults to \u003cspan pulumi-lang-nodejs=\"`main`\" pulumi-lang-dotnet=\"`Main`\" pulumi-lang-go=\"`main`\" pulumi-lang-python=\"`main`\" pulumi-lang-yaml=\"`main`\" pulumi-lang-java=\"`main`\" pulumi-lang-hcl=\"`main`\"\u003e`main`\u003c/span\u003e if unset. Source-control owned: not patchable after creation."
+                },
+                "repositoryUrl": {
+                    "type": "string",
+                    "description": "Git repository URL. Source-control owned: not patchable after creation (`common/scm-owned-fields.ts`)."
+                },
+                "resourceLimitCpu": {
+                    "type": "string",
+                    "description": "CPU limit, e.g. \u003cspan pulumi-lang-nodejs=\"`500m`\" pulumi-lang-dotnet=\"`500m`\" pulumi-lang-go=\"`500m`\" pulumi-lang-python=\"`500m`\" pulumi-lang-yaml=\"`500m`\" pulumi-lang-java=\"`500m`\" pulumi-lang-hcl=\"`500m`\"\u003e`500m`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`500m`\" pulumi-lang-dotnet=\"`500m`\" pulumi-lang-go=\"`500m`\" pulumi-lang-python=\"`500m`\" pulumi-lang-yaml=\"`500m`\" pulumi-lang-java=\"`500m`\" pulumi-lang-hcl=\"`500m`\"\u003e`500m`\u003c/span\u003e when no resource field is set."
+                },
+                "resourceLimitMemory": {
+                    "type": "string",
+                    "description": "Memory limit, e.g. `512Mi`. Defaults to `512Mi` when no resource field is set."
+                },
+                "resourceRequestCpu": {
+                    "type": "string",
+                    "description": "CPU request, e.g. \u003cspan pulumi-lang-nodejs=\"`100m`\" pulumi-lang-dotnet=\"`100m`\" pulumi-lang-go=\"`100m`\" pulumi-lang-python=\"`100m`\" pulumi-lang-yaml=\"`100m`\" pulumi-lang-java=\"`100m`\" pulumi-lang-hcl=\"`100m`\"\u003e`100m`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`100m`\" pulumi-lang-dotnet=\"`100m`\" pulumi-lang-go=\"`100m`\" pulumi-lang-python=\"`100m`\" pulumi-lang-yaml=\"`100m`\" pulumi-lang-java=\"`100m`\" pulumi-lang-hcl=\"`100m`\"\u003e`100m`\u003c/span\u003e when no resource field is set. Setting any one of the four `resource_*` fields sends the whole resources object, replacing that default — set them together."
+                },
+                "resourceRequestMemory": {
+                    "type": "string",
+                    "description": "Memory request, e.g. `128Mi`. Defaults to `128Mi` when no resource field is set."
+                },
+                "templateId": {
+                    "type": "string",
+                    "description": "Template ID the service was created from, if any."
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Service type: one of \u003cspan pulumi-lang-nodejs=\"`web`\" pulumi-lang-dotnet=\"`Web`\" pulumi-lang-go=\"`web`\" pulumi-lang-python=\"`web`\" pulumi-lang-yaml=\"`web`\" pulumi-lang-java=\"`web`\" pulumi-lang-hcl=\"`web`\"\u003e`web`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`api`\" pulumi-lang-dotnet=\"`Api`\" pulumi-lang-go=\"`api`\" pulumi-lang-python=\"`api`\" pulumi-lang-yaml=\"`api`\" pulumi-lang-java=\"`api`\" pulumi-lang-hcl=\"`api`\"\u003e`api`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`worker`\" pulumi-lang-dotnet=\"`Worker`\" pulumi-lang-go=\"`worker`\" pulumi-lang-python=\"`worker`\" pulumi-lang-yaml=\"`worker`\" pulumi-lang-java=\"`worker`\" pulumi-lang-hcl=\"`worker`\"\u003e`worker`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`database`\" pulumi-lang-dotnet=\"`Database`\" pulumi-lang-go=\"`database`\" pulumi-lang-python=\"`database`\" pulumi-lang-yaml=\"`database`\" pulumi-lang-java=\"`database`\" pulumi-lang-hcl=\"`database`\"\u003e`database`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cache`\" pulumi-lang-dotnet=\"`Cache`\" pulumi-lang-go=\"`cache`\" pulumi-lang-python=\"`cache`\" pulumi-lang-yaml=\"`cache`\" pulumi-lang-java=\"`cache`\" pulumi-lang-hcl=\"`cache`\"\u003e`cache`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e."
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "projectId",
+                "repositoryUrl",
+                "type"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Service resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Service description."
+                    },
+                    "healthCheckPath": {
+                        "type": "string",
+                        "description": "HTTP path for liveness/readiness probes. No health check is configured when unset."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Service name, unique within its project."
+                    },
+                    "port": {
+                        "type": "integer",
+                        "description": "Port the application listens on. Defaults to a type-appropriate guess (\u003cspan pulumi-lang-nodejs=\"`80`\" pulumi-lang-dotnet=\"`80`\" pulumi-lang-go=\"`80`\" pulumi-lang-python=\"`80`\" pulumi-lang-yaml=\"`80`\" pulumi-lang-java=\"`80`\" pulumi-lang-hcl=\"`80`\"\u003e`80`\u003c/span\u003e web, \u003cspan pulumi-lang-nodejs=\"`8080`\" pulumi-lang-dotnet=\"`8080`\" pulumi-lang-go=\"`8080`\" pulumi-lang-python=\"`8080`\" pulumi-lang-yaml=\"`8080`\" pulumi-lang-java=\"`8080`\" pulumi-lang-hcl=\"`8080`\"\u003e`8080`\u003c/span\u003e api/worker/custom, \u003cspan pulumi-lang-nodejs=\"`5432`\" pulumi-lang-dotnet=\"`5432`\" pulumi-lang-go=\"`5432`\" pulumi-lang-python=\"`5432`\" pulumi-lang-yaml=\"`5432`\" pulumi-lang-java=\"`5432`\" pulumi-lang-hcl=\"`5432`\"\u003e`5432`\u003c/span\u003e database, \u003cspan pulumi-lang-nodejs=\"`6379`\" pulumi-lang-dotnet=\"`6379`\" pulumi-lang-go=\"`6379`\" pulumi-lang-python=\"`6379`\" pulumi-lang-yaml=\"`6379`\" pulumi-lang-java=\"`6379`\" pulumi-lang-hcl=\"`6379`\"\u003e`6379`\u003c/span\u003e cache) when unset."
+                    },
+                    "projectId": {
+                        "type": "string",
+                        "description": "The project this service belongs to."
+                    },
+                    "repositoryBranch": {
+                        "type": "string",
+                        "description": "Repository branch. Defaults to \u003cspan pulumi-lang-nodejs=\"`main`\" pulumi-lang-dotnet=\"`Main`\" pulumi-lang-go=\"`main`\" pulumi-lang-python=\"`main`\" pulumi-lang-yaml=\"`main`\" pulumi-lang-java=\"`main`\" pulumi-lang-hcl=\"`main`\"\u003e`main`\u003c/span\u003e if unset. Source-control owned: not patchable after creation."
+                    },
+                    "repositoryUrl": {
+                        "type": "string",
+                        "description": "Git repository URL. Source-control owned: not patchable after creation (`common/scm-owned-fields.ts`)."
+                    },
+                    "resourceLimitCpu": {
+                        "type": "string",
+                        "description": "CPU limit, e.g. \u003cspan pulumi-lang-nodejs=\"`500m`\" pulumi-lang-dotnet=\"`500m`\" pulumi-lang-go=\"`500m`\" pulumi-lang-python=\"`500m`\" pulumi-lang-yaml=\"`500m`\" pulumi-lang-java=\"`500m`\" pulumi-lang-hcl=\"`500m`\"\u003e`500m`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`500m`\" pulumi-lang-dotnet=\"`500m`\" pulumi-lang-go=\"`500m`\" pulumi-lang-python=\"`500m`\" pulumi-lang-yaml=\"`500m`\" pulumi-lang-java=\"`500m`\" pulumi-lang-hcl=\"`500m`\"\u003e`500m`\u003c/span\u003e when no resource field is set."
+                    },
+                    "resourceLimitMemory": {
+                        "type": "string",
+                        "description": "Memory limit, e.g. `512Mi`. Defaults to `512Mi` when no resource field is set."
+                    },
+                    "resourceRequestCpu": {
+                        "type": "string",
+                        "description": "CPU request, e.g. \u003cspan pulumi-lang-nodejs=\"`100m`\" pulumi-lang-dotnet=\"`100m`\" pulumi-lang-go=\"`100m`\" pulumi-lang-python=\"`100m`\" pulumi-lang-yaml=\"`100m`\" pulumi-lang-java=\"`100m`\" pulumi-lang-hcl=\"`100m`\"\u003e`100m`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`100m`\" pulumi-lang-dotnet=\"`100m`\" pulumi-lang-go=\"`100m`\" pulumi-lang-python=\"`100m`\" pulumi-lang-yaml=\"`100m`\" pulumi-lang-java=\"`100m`\" pulumi-lang-hcl=\"`100m`\"\u003e`100m`\u003c/span\u003e when no resource field is set. Setting any one of the four `resource_*` fields sends the whole resources object, replacing that default — set them together."
+                    },
+                    "resourceRequestMemory": {
+                        "type": "string",
+                        "description": "Memory request, e.g. `128Mi`. Defaults to `128Mi` when no resource field is set."
+                    },
+                    "templateId": {
+                        "type": "string",
+                        "description": "Template ID the service was created from, if any."
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Service type: one of \u003cspan pulumi-lang-nodejs=\"`web`\" pulumi-lang-dotnet=\"`Web`\" pulumi-lang-go=\"`web`\" pulumi-lang-python=\"`web`\" pulumi-lang-yaml=\"`web`\" pulumi-lang-java=\"`web`\" pulumi-lang-hcl=\"`web`\"\u003e`web`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`api`\" pulumi-lang-dotnet=\"`Api`\" pulumi-lang-go=\"`api`\" pulumi-lang-python=\"`api`\" pulumi-lang-yaml=\"`api`\" pulumi-lang-java=\"`api`\" pulumi-lang-hcl=\"`api`\"\u003e`api`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`worker`\" pulumi-lang-dotnet=\"`Worker`\" pulumi-lang-go=\"`worker`\" pulumi-lang-python=\"`worker`\" pulumi-lang-yaml=\"`worker`\" pulumi-lang-java=\"`worker`\" pulumi-lang-hcl=\"`worker`\"\u003e`worker`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`database`\" pulumi-lang-dotnet=\"`Database`\" pulumi-lang-go=\"`database`\" pulumi-lang-python=\"`database`\" pulumi-lang-yaml=\"`database`\" pulumi-lang-java=\"`database`\" pulumi-lang-hcl=\"`database`\"\u003e`database`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cache`\" pulumi-lang-dotnet=\"`Cache`\" pulumi-lang-go=\"`cache`\" pulumi-lang-python=\"`cache`\" pulumi-lang-yaml=\"`cache`\" pulumi-lang-java=\"`cache`\" pulumi-lang-hcl=\"`cache`\"\u003e`cache`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/serviceEnvironment:ServiceEnvironment": {
+            "properties": {
+                "autoDeployBranch": {
+                    "type": "string",
+                    "description": "The branch whose builds auto-deploy here (e.g. \u003cspan pulumi-lang-nodejs=\"`main`\" pulumi-lang-dotnet=\"`Main`\" pulumi-lang-go=\"`main`\" pulumi-lang-python=\"`main`\" pulumi-lang-yaml=\"`main`\" pulumi-lang-java=\"`main`\" pulumi-lang-hcl=\"`main`\"\u003e`main`\u003c/span\u003e for production); unset: the service's own branch."
+                },
+                "autoDeployOnPush": {
+                    "type": "boolean",
+                    "description": "Auto-deploy to this environment when CI pushes a new image. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e."
+                },
+                "environmentId": {
+                    "type": "string",
+                    "description": "The environment (deployment target) to attach it to."
+                },
+                "serviceId": {
+                    "type": "string",
+                    "description": "The service to attach."
+                }
+            },
+            "required": [
+                "autoDeployOnPush",
+                "environmentId",
+                "serviceId"
+            ],
+            "inputProperties": {
+                "autoDeployBranch": {
+                    "type": "string",
+                    "description": "The branch whose builds auto-deploy here (e.g. \u003cspan pulumi-lang-nodejs=\"`main`\" pulumi-lang-dotnet=\"`Main`\" pulumi-lang-go=\"`main`\" pulumi-lang-python=\"`main`\" pulumi-lang-yaml=\"`main`\" pulumi-lang-java=\"`main`\" pulumi-lang-hcl=\"`main`\"\u003e`main`\u003c/span\u003e for production); unset: the service's own branch."
+                },
+                "autoDeployOnPush": {
+                    "type": "boolean",
+                    "description": "Auto-deploy to this environment when CI pushes a new image. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e."
+                },
+                "environmentId": {
+                    "type": "string",
+                    "description": "The environment (deployment target) to attach it to."
+                },
+                "serviceId": {
+                    "type": "string",
+                    "description": "The service to attach."
+                }
+            },
+            "requiredInputs": [
+                "environmentId",
+                "serviceId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ServiceEnvironment resources.\n",
+                "properties": {
+                    "autoDeployBranch": {
+                        "type": "string",
+                        "description": "The branch whose builds auto-deploy here (e.g. \u003cspan pulumi-lang-nodejs=\"`main`\" pulumi-lang-dotnet=\"`Main`\" pulumi-lang-go=\"`main`\" pulumi-lang-python=\"`main`\" pulumi-lang-yaml=\"`main`\" pulumi-lang-java=\"`main`\" pulumi-lang-hcl=\"`main`\"\u003e`main`\u003c/span\u003e for production); unset: the service's own branch."
+                    },
+                    "autoDeployOnPush": {
+                        "type": "boolean",
+                        "description": "Auto-deploy to this environment when CI pushes a new image. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e."
+                    },
+                    "environmentId": {
+                        "type": "string",
+                        "description": "The environment (deployment target) to attach it to."
+                    },
+                    "serviceId": {
+                        "type": "string",
+                        "description": "The service to attach."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/serviceVariable:ServiceVariable": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "What the variable is for. Write-only: the API has no way to read it back, so it is not refreshed."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Variable name."
+                },
+                "serviceId": {
+                    "type": "string",
+                    "description": "The service this variable belongs to."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Variable value.",
+                    "secret": true
+                }
+            },
+            "required": [
+                "name",
+                "serviceId",
+                "value"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "What the variable is for. Write-only: the API has no way to read it back, so it is not refreshed."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Variable name."
+                },
+                "serviceId": {
+                    "type": "string",
+                    "description": "The service this variable belongs to."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Variable value.",
+                    "secret": true
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "serviceId",
+                "value"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering ServiceVariable resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "What the variable is for. Write-only: the API has no way to read it back, so it is not refreshed."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Variable name."
+                    },
+                    "serviceId": {
+                        "type": "string",
+                        "description": "The service this variable belongs to."
+                    },
+                    "value": {
+                        "type": "string",
+                        "description": "Variable value.",
+                        "secret": true
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/team:Team": {
+            "properties": {
+                "createdBy": {
+                    "type": "string",
+                    "description": "ID of the user who created the team."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Team description."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Team name. Unique across the whole Workshop instance, not just within the organization."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization this team belongs to."
+                }
+            },
+            "required": [
+                "createdBy",
+                "name",
+                "organizationId"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Team description."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Team name. Unique across the whole Workshop instance, not just within the organization."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization this team belongs to."
+                }
+            },
+            "requiredInputs": [
+                "name",
+                "organizationId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Team resources.\n",
+                "properties": {
+                    "createdBy": {
+                        "type": "string",
+                        "description": "ID of the user who created the team."
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Team description."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Team name. Unique across the whole Workshop instance, not just within the organization."
+                    },
+                    "organizationId": {
+                        "type": "string",
+                        "description": "The organization this team belongs to."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "workshop:index/teamMember:TeamMember": {
+            "properties": {
+                "email": {
+                    "type": "string",
+                    "description": "Email of the member, for reference."
+                },
+                "inheritsOrgRole": {
+                    "type": "boolean",
+                    "description": "Inherit the member's role from their organization membership instead of using \u003cspan pulumi-lang-nodejs=\"`roleId`\" pulumi-lang-dotnet=\"`RoleId`\" pulumi-lang-go=\"`roleId`\" pulumi-lang-python=\"`role_id`\" pulumi-lang-yaml=\"`roleId`\" pulumi-lang-java=\"`roleId`\" pulumi-lang-hcl=\"`role_id`\"\u003e`roleId`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization the team belongs to."
+                },
+                "roleId": {
+                    "type": "string",
+                    "description": "Custom role (\u003cspan pulumi-lang-nodejs=\"`workshop.Role`\" pulumi-lang-dotnet=\"`workshop.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`workshop.Role`\" pulumi-lang-java=\"`workshop.Role`\" pulumi-lang-hcl=\"`workshop_role`\"\u003e`workshop.Role`\u003c/span\u003e) to bind this membership to. Mutually exclusive in intent with \u003cspan pulumi-lang-nodejs=\"`inheritsOrgRole`\" pulumi-lang-dotnet=\"`InheritsOrgRole`\" pulumi-lang-go=\"`inheritsOrgRole`\" pulumi-lang-python=\"`inherits_org_role`\" pulumi-lang-yaml=\"`inheritsOrgRole`\" pulumi-lang-java=\"`inheritsOrgRole`\" pulumi-lang-hcl=\"`inherits_org_role`\"\u003e`inheritsOrgRole`\u003c/span\u003e — the API does not enforce this, but setting both has unspecified precedence."
+                },
+                "roleName": {
+                    "type": "string",
+                    "description": "Resolved display name of the bound role, if any."
+                },
+                "status": {
+                    "type": "string",
+                    "description": "One of \u003cspan pulumi-lang-nodejs=\"`active`\" pulumi-lang-dotnet=\"`Active`\" pulumi-lang-go=\"`active`\" pulumi-lang-python=\"`active`\" pulumi-lang-yaml=\"`active`\" pulumi-lang-java=\"`active`\" pulumi-lang-hcl=\"`active`\"\u003e`active`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`pending`\" pulumi-lang-dotnet=\"`Pending`\" pulumi-lang-go=\"`pending`\" pulumi-lang-python=\"`pending`\" pulumi-lang-yaml=\"`pending`\" pulumi-lang-java=\"`pending`\" pulumi-lang-hcl=\"`pending`\"\u003e`pending`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`suspended`\" pulumi-lang-dotnet=\"`Suspended`\" pulumi-lang-go=\"`suspended`\" pulumi-lang-python=\"`suspended`\" pulumi-lang-yaml=\"`suspended`\" pulumi-lang-java=\"`suspended`\" pulumi-lang-hcl=\"`suspended`\"\u003e`suspended`\u003c/span\u003e."
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The team this membership is on."
+                },
+                "userId": {
+                    "type": "string",
+                    "description": "The (already an organization member) user being added to the team."
+                }
+            },
+            "required": [
+                "email",
+                "inheritsOrgRole",
+                "organizationId",
+                "roleName",
+                "status",
+                "teamId",
+                "userId"
+            ],
+            "inputProperties": {
+                "inheritsOrgRole": {
+                    "type": "boolean",
+                    "description": "Inherit the member's role from their organization membership instead of using \u003cspan pulumi-lang-nodejs=\"`roleId`\" pulumi-lang-dotnet=\"`RoleId`\" pulumi-lang-go=\"`roleId`\" pulumi-lang-python=\"`role_id`\" pulumi-lang-yaml=\"`roleId`\" pulumi-lang-java=\"`roleId`\" pulumi-lang-hcl=\"`role_id`\"\u003e`roleId`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e."
+                },
+                "organizationId": {
+                    "type": "string",
+                    "description": "The organization the team belongs to."
+                },
+                "roleId": {
+                    "type": "string",
+                    "description": "Custom role (\u003cspan pulumi-lang-nodejs=\"`workshop.Role`\" pulumi-lang-dotnet=\"`workshop.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`workshop.Role`\" pulumi-lang-java=\"`workshop.Role`\" pulumi-lang-hcl=\"`workshop_role`\"\u003e`workshop.Role`\u003c/span\u003e) to bind this membership to. Mutually exclusive in intent with \u003cspan pulumi-lang-nodejs=\"`inheritsOrgRole`\" pulumi-lang-dotnet=\"`InheritsOrgRole`\" pulumi-lang-go=\"`inheritsOrgRole`\" pulumi-lang-python=\"`inherits_org_role`\" pulumi-lang-yaml=\"`inheritsOrgRole`\" pulumi-lang-java=\"`inheritsOrgRole`\" pulumi-lang-hcl=\"`inherits_org_role`\"\u003e`inheritsOrgRole`\u003c/span\u003e — the API does not enforce this, but setting both has unspecified precedence."
+                },
+                "teamId": {
+                    "type": "string",
+                    "description": "The team this membership is on."
+                },
+                "userId": {
+                    "type": "string",
+                    "description": "The (already an organization member) user being added to the team."
+                }
+            },
+            "requiredInputs": [
+                "organizationId",
+                "teamId",
+                "userId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering TeamMember resources.\n",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "description": "Email of the member, for reference."
+                    },
+                    "inheritsOrgRole": {
+                        "type": "boolean",
+                        "description": "Inherit the member's role from their organization membership instead of using \u003cspan pulumi-lang-nodejs=\"`roleId`\" pulumi-lang-dotnet=\"`RoleId`\" pulumi-lang-go=\"`roleId`\" pulumi-lang-python=\"`role_id`\" pulumi-lang-yaml=\"`roleId`\" pulumi-lang-java=\"`roleId`\" pulumi-lang-hcl=\"`role_id`\"\u003e`roleId`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e."
+                    },
+                    "organizationId": {
+                        "type": "string",
+                        "description": "The organization the team belongs to."
+                    },
+                    "roleId": {
+                        "type": "string",
+                        "description": "Custom role (\u003cspan pulumi-lang-nodejs=\"`workshop.Role`\" pulumi-lang-dotnet=\"`workshop.Role`\" pulumi-lang-go=\"`Role`\" pulumi-lang-python=\"`Role`\" pulumi-lang-yaml=\"`workshop.Role`\" pulumi-lang-java=\"`workshop.Role`\" pulumi-lang-hcl=\"`workshop_role`\"\u003e`workshop.Role`\u003c/span\u003e) to bind this membership to. Mutually exclusive in intent with \u003cspan pulumi-lang-nodejs=\"`inheritsOrgRole`\" pulumi-lang-dotnet=\"`InheritsOrgRole`\" pulumi-lang-go=\"`inheritsOrgRole`\" pulumi-lang-python=\"`inherits_org_role`\" pulumi-lang-yaml=\"`inheritsOrgRole`\" pulumi-lang-java=\"`inheritsOrgRole`\" pulumi-lang-hcl=\"`inherits_org_role`\"\u003e`inheritsOrgRole`\u003c/span\u003e — the API does not enforce this, but setting both has unspecified precedence."
+                    },
+                    "roleName": {
+                        "type": "string",
+                        "description": "Resolved display name of the bound role, if any."
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "One of \u003cspan pulumi-lang-nodejs=\"`active`\" pulumi-lang-dotnet=\"`Active`\" pulumi-lang-go=\"`active`\" pulumi-lang-python=\"`active`\" pulumi-lang-yaml=\"`active`\" pulumi-lang-java=\"`active`\" pulumi-lang-hcl=\"`active`\"\u003e`active`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`pending`\" pulumi-lang-dotnet=\"`Pending`\" pulumi-lang-go=\"`pending`\" pulumi-lang-python=\"`pending`\" pulumi-lang-yaml=\"`pending`\" pulumi-lang-java=\"`pending`\" pulumi-lang-hcl=\"`pending`\"\u003e`pending`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`suspended`\" pulumi-lang-dotnet=\"`Suspended`\" pulumi-lang-go=\"`suspended`\" pulumi-lang-python=\"`suspended`\" pulumi-lang-yaml=\"`suspended`\" pulumi-lang-java=\"`suspended`\" pulumi-lang-hcl=\"`suspended`\"\u003e`suspended`\u003c/span\u003e."
+                    },
+                    "teamId": {
+                        "type": "string",
+                        "description": "The team this membership is on."
+                    },
+                    "userId": {
+                        "type": "string",
+                        "description": "The (already an organization member) user being added to the team."
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "functions": {
+        "pulumi:providers:workshop/terraformConfig": {
+            "description": "This function returns a Terraform config object with terraform-namecased keys,to be used with the Terraform Module Provider.",
+            "inputs": {
+                "properties": {
+                    "__self__": {
+                        "type": "ref",
+                        "$ref": "#/provider"
+                    }
+                },
+                "type": "pulumi:providers:workshop/terraformConfig",
+                "required": [
+                    "__self__"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "result": {
+                        "additionalProperties": {
+                            "$ref": "pulumi.json#/Any"
+                        },
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "result"
+                ],
+                "type": "object"
+            }
+        },
+        "workshop:index/getOrganization:GetOrganization": {
+            "inputs": {
+                "description": "A collection of arguments for invoking GetOrganization.\n",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by GetOrganization.\n",
+                "properties": {
+                    "description": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "size": {
+                        "type": "string"
+                    },
+                    "website": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "description",
+                    "id",
+                    "name",
+                    "size",
+                    "website"
+                ],
+                "type": "object"
+            }
+        },
+        "workshop:index/getProject:GetProject": {
+            "inputs": {
+                "description": "A collection of arguments for invoking GetProject.\n",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by GetProject.\n",
+                "properties": {
+                    "description": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "organizationId": {
+                        "type": "string"
+                    },
+                    "teamId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "description",
+                    "id",
+                    "name",
+                    "organizationId",
+                    "teamId"
+                ],
+                "type": "object"
+            }
+        },
+        "workshop:index/getSecret:GetSecret": {
+            "inputs": {
+                "description": "A collection of arguments for invoking GetSecret.\n",
+                "properties": {
+                    "environmentName": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "organizationId": {
+                        "type": "string"
+                    },
+                    "projectId": {
+                        "type": "string"
+                    },
+                    "serviceName": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "environmentName",
+                    "name",
+                    "organizationId",
+                    "projectId"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by GetSecret.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "string"
+                    },
+                    "createdBy": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "environmentName": {
+                        "type": "string"
+                    },
+                    "inherited": {
+                        "type": "boolean"
+                    },
+                    "maskedValue": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "organizationId": {
+                        "type": "string"
+                    },
+                    "projectId": {
+                        "type": "string"
+                    },
+                    "scope": {
+                        "type": "string"
+                    },
+                    "serviceName": {
+                        "type": "string"
+                    },
+                    "updatedAt": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "createdAt",
+                    "createdBy",
+                    "description",
+                    "environmentName",
+                    "inherited",
+                    "maskedValue",
+                    "name",
+                    "organizationId",
+                    "projectId",
+                    "scope",
+                    "updatedAt",
+                    "version"
+                ],
+                "type": "object"
+            }
+        }
+    }
+}

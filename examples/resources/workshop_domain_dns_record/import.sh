@@ -1,0 +1,1 @@
+terraform import workshop_domain_dns_record.example 00000000-0000-0000-0000-000000000000/00000000-0000-0000-0000-000000000001/record-id

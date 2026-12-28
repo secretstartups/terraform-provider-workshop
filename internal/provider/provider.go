@@ -55,7 +55,7 @@ func (p *WorkshopProvider) Metadata(_ context.Context, _ provider.MetadataReques
 
 func (p *WorkshopProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Manages resources on the [Workshop](https://workshop.secretstartups.org) DevOps platform: organizations, projects, environments, and (in later releases) services, domains, teams, roles and infrastructure.",
+		MarkdownDescription: "Manages resources on the [Workshop](https://workshop.secretstartups.org) DevOps platform: organizations, projects, environments, services, domains, API tokens, teams and roles, and (in later releases) infrastructure.",
 		Attributes: map[string]schema.Attribute{
 			"endpoint": schema.StringAttribute{
 				MarkdownDescription: "Base URL of the Workshop deployment (e.g. `https://api.workshop.example.com`), without the `/api/v1` version prefix — the provider's generated client already includes it on every request, and strips a trailing `/api/v1` from this value if given one. Defaults to `" + defaultEndpoint + "`. May also be set with the `" + envEndpoint + "` environment variable.",
@@ -112,6 +112,15 @@ func (p *WorkshopProvider) Resources(_ context.Context) []func() resource.Resour
 		NewOrganizationResource,
 		NewProjectResource,
 		NewEnvironmentResource,
+		NewServiceResource,
+		NewServiceEnvironmentResource,
+		NewServiceVariableResource,
+		NewDomainResource,
+		NewDomainDnsRecordResource,
+		NewApiTokenResource,
+		NewTeamResource,
+		NewTeamMemberResource,
+		NewRoleResource,
 	}
 }
 

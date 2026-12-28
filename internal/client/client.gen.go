@@ -16,6 +16,33 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for ApplyPastedVariablesDtoFormat.
+const (
+	ApplyPastedVariablesDtoFormatAuto   ApplyPastedVariablesDtoFormat = "auto"
+	ApplyPastedVariablesDtoFormatDotenv ApplyPastedVariablesDtoFormat = "dotenv"
+	ApplyPastedVariablesDtoFormatJson   ApplyPastedVariablesDtoFormat = "json"
+	ApplyPastedVariablesDtoFormatToml   ApplyPastedVariablesDtoFormat = "toml"
+	ApplyPastedVariablesDtoFormatYaml   ApplyPastedVariablesDtoFormat = "yaml"
+)
+
+// Valid indicates whether the value is a known member of the ApplyPastedVariablesDtoFormat enum.
+func (e ApplyPastedVariablesDtoFormat) Valid() bool {
+	switch e {
+	case ApplyPastedVariablesDtoFormatAuto:
+		return true
+	case ApplyPastedVariablesDtoFormatDotenv:
+		return true
+	case ApplyPastedVariablesDtoFormatJson:
+		return true
+	case ApplyPastedVariablesDtoFormatToml:
+		return true
+	case ApplyPastedVariablesDtoFormatYaml:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AttentionItemDtoSeverity.
 const (
 	AttentionItemDtoSeverityError   AttentionItemDtoSeverity = "error"
@@ -28,6 +55,48 @@ func (e AttentionItemDtoSeverity) Valid() bool {
 	case AttentionItemDtoSeverityError:
 		return true
 	case AttentionItemDtoSeverityWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckAvailabilityDtoProvider.
+const (
+	CheckAvailabilityDtoProviderCloudflare CheckAvailabilityDtoProvider = "cloudflare"
+	CheckAvailabilityDtoProviderNamecheap  CheckAvailabilityDtoProvider = "namecheap"
+)
+
+// Valid indicates whether the value is a known member of the CheckAvailabilityDtoProvider enum.
+func (e CheckAvailabilityDtoProvider) Valid() bool {
+	switch e {
+	case CheckAvailabilityDtoProviderCloudflare:
+		return true
+	case CheckAvailabilityDtoProviderNamecheap:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CloneTargetDtoKind.
+const (
+	CloneTargetDtoKindHelmChart      CloneTargetDtoKind = "helm_chart"
+	CloneTargetDtoKindInfrastructure CloneTargetDtoKind = "infrastructure"
+	CloneTargetDtoKindService        CloneTargetDtoKind = "service"
+	CloneTargetDtoKindStaticWebsite  CloneTargetDtoKind = "static_website"
+)
+
+// Valid indicates whether the value is a known member of the CloneTargetDtoKind enum.
+func (e CloneTargetDtoKind) Valid() bool {
+	switch e {
+	case CloneTargetDtoKindHelmChart:
+		return true
+	case CloneTargetDtoKindInfrastructure:
+		return true
+	case CloneTargetDtoKindService:
+		return true
+	case CloneTargetDtoKindStaticWebsite:
 		return true
 	default:
 		return false
@@ -88,6 +157,54 @@ func (e CreateEnvironmentDtoType) Valid() bool {
 	}
 }
 
+// Defines values for CreateServiceDtoPortSource.
+const (
+	CreateServiceDtoPortSourceDetected CreateServiceDtoPortSource = "detected"
+	CreateServiceDtoPortSourceSet      CreateServiceDtoPortSource = "set"
+)
+
+// Valid indicates whether the value is a known member of the CreateServiceDtoPortSource enum.
+func (e CreateServiceDtoPortSource) Valid() bool {
+	switch e {
+	case CreateServiceDtoPortSourceDetected:
+		return true
+	case CreateServiceDtoPortSourceSet:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateServiceDtoType.
+const (
+	CreateServiceDtoTypeApi      CreateServiceDtoType = "api"
+	CreateServiceDtoTypeCache    CreateServiceDtoType = "cache"
+	CreateServiceDtoTypeCustom   CreateServiceDtoType = "custom"
+	CreateServiceDtoTypeDatabase CreateServiceDtoType = "database"
+	CreateServiceDtoTypeWeb      CreateServiceDtoType = "web"
+	CreateServiceDtoTypeWorker   CreateServiceDtoType = "worker"
+)
+
+// Valid indicates whether the value is a known member of the CreateServiceDtoType enum.
+func (e CreateServiceDtoType) Valid() bool {
+	switch e {
+	case CreateServiceDtoTypeApi:
+		return true
+	case CreateServiceDtoTypeCache:
+		return true
+	case CreateServiceDtoTypeCustom:
+		return true
+	case CreateServiceDtoTypeDatabase:
+		return true
+	case CreateServiceDtoTypeWeb:
+		return true
+	case CreateServiceDtoTypeWorker:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DashboardDeploymentDtoStatus.
 const (
 	DashboardDeploymentDtoStatusCancelled             DashboardDeploymentDtoStatus = "cancelled"
@@ -139,6 +256,105 @@ func (e DashboardIntegrationDtoKey) Valid() bool {
 	case DashboardIntegrationDtoKeyDigitalocean:
 		return true
 	case DashboardIntegrationDtoKeyGithub:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DependencyVariableLinkDtoProperty.
+const (
+	DependencyVariableLinkDtoPropertyDatabase DependencyVariableLinkDtoProperty = "database"
+	DependencyVariableLinkDtoPropertyHost     DependencyVariableLinkDtoProperty = "host"
+	DependencyVariableLinkDtoPropertyPassword DependencyVariableLinkDtoProperty = "password"
+	DependencyVariableLinkDtoPropertyPort     DependencyVariableLinkDtoProperty = "port"
+	DependencyVariableLinkDtoPropertyUrl      DependencyVariableLinkDtoProperty = "url"
+	DependencyVariableLinkDtoPropertyUsername DependencyVariableLinkDtoProperty = "username"
+)
+
+// Valid indicates whether the value is a known member of the DependencyVariableLinkDtoProperty enum.
+func (e DependencyVariableLinkDtoProperty) Valid() bool {
+	switch e {
+	case DependencyVariableLinkDtoPropertyDatabase:
+		return true
+	case DependencyVariableLinkDtoPropertyHost:
+		return true
+	case DependencyVariableLinkDtoPropertyPassword:
+		return true
+	case DependencyVariableLinkDtoPropertyPort:
+		return true
+	case DependencyVariableLinkDtoPropertyUrl:
+		return true
+	case DependencyVariableLinkDtoPropertyUsername:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeploymentConfigDtoPortSource.
+const (
+	DeploymentConfigDtoPortSourceDefault  DeploymentConfigDtoPortSource = "default"
+	DeploymentConfigDtoPortSourceDetected DeploymentConfigDtoPortSource = "detected"
+	DeploymentConfigDtoPortSourceSet      DeploymentConfigDtoPortSource = "set"
+)
+
+// Valid indicates whether the value is a known member of the DeploymentConfigDtoPortSource enum.
+func (e DeploymentConfigDtoPortSource) Valid() bool {
+	switch e {
+	case DeploymentConfigDtoPortSourceDefault:
+		return true
+	case DeploymentConfigDtoPortSourceDetected:
+		return true
+	case DeploymentConfigDtoPortSourceSet:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DnsRecordDtoType.
+const (
+	A      DnsRecordDtoType = "A"
+	AAAA   DnsRecordDtoType = "AAAA"
+	ALIAS  DnsRecordDtoType = "ALIAS"
+	CAA    DnsRecordDtoType = "CAA"
+	CNAME  DnsRecordDtoType = "CNAME"
+	FRAME  DnsRecordDtoType = "FRAME"
+	MX     DnsRecordDtoType = "MX"
+	NS     DnsRecordDtoType = "NS"
+	SRV    DnsRecordDtoType = "SRV"
+	TXT    DnsRecordDtoType = "TXT"
+	URL    DnsRecordDtoType = "URL"
+	URL301 DnsRecordDtoType = "URL301"
+)
+
+// Valid indicates whether the value is a known member of the DnsRecordDtoType enum.
+func (e DnsRecordDtoType) Valid() bool {
+	switch e {
+	case A:
+		return true
+	case AAAA:
+		return true
+	case ALIAS:
+		return true
+	case CAA:
+		return true
+	case CNAME:
+		return true
+	case FRAME:
+		return true
+	case MX:
+		return true
+	case NS:
+		return true
+	case SRV:
+		return true
+	case TXT:
+		return true
+	case URL:
+		return true
+	case URL301:
 		return true
 	default:
 		return false
@@ -229,6 +445,36 @@ func (e DomainType) Valid() bool {
 	case Connected:
 		return true
 	case Purchased:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DomainConnectionDtoStatus.
+const (
+	DomainConnectionDtoStatusActionRequired      DomainConnectionDtoStatus = "action_required"
+	DomainConnectionDtoStatusActive              DomainConnectionDtoStatus = "active"
+	DomainConnectionDtoStatusExpired             DomainConnectionDtoStatus = "expired"
+	DomainConnectionDtoStatusFailed              DomainConnectionDtoStatus = "failed"
+	DomainConnectionDtoStatusPendingVerification DomainConnectionDtoStatus = "pending_verification"
+	DomainConnectionDtoStatusRegistering         DomainConnectionDtoStatus = "registering"
+)
+
+// Valid indicates whether the value is a known member of the DomainConnectionDtoStatus enum.
+func (e DomainConnectionDtoStatus) Valid() bool {
+	switch e {
+	case DomainConnectionDtoStatusActionRequired:
+		return true
+	case DomainConnectionDtoStatusActive:
+		return true
+	case DomainConnectionDtoStatusExpired:
+		return true
+	case DomainConnectionDtoStatusFailed:
+		return true
+	case DomainConnectionDtoStatusPendingVerification:
+		return true
+	case DomainConnectionDtoStatusRegistering:
 		return true
 	default:
 		return false
@@ -523,6 +769,33 @@ func (e ExecutionType) Valid() bool {
 	case VmStop:
 		return true
 	case VmUpdate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportEnvSourceDtoFormat.
+const (
+	ImportEnvSourceDtoFormatAuto   ImportEnvSourceDtoFormat = "auto"
+	ImportEnvSourceDtoFormatDotenv ImportEnvSourceDtoFormat = "dotenv"
+	ImportEnvSourceDtoFormatJson   ImportEnvSourceDtoFormat = "json"
+	ImportEnvSourceDtoFormatToml   ImportEnvSourceDtoFormat = "toml"
+	ImportEnvSourceDtoFormatYaml   ImportEnvSourceDtoFormat = "yaml"
+)
+
+// Valid indicates whether the value is a known member of the ImportEnvSourceDtoFormat enum.
+func (e ImportEnvSourceDtoFormat) Valid() bool {
+	switch e {
+	case ImportEnvSourceDtoFormatAuto:
+		return true
+	case ImportEnvSourceDtoFormatDotenv:
+		return true
+	case ImportEnvSourceDtoFormatJson:
+		return true
+	case ImportEnvSourceDtoFormatToml:
+		return true
+	case ImportEnvSourceDtoFormatYaml:
 		return true
 	default:
 		return false
@@ -1057,6 +1330,60 @@ func (e OrganizationMemberResponseDtoSystemRole) Valid() bool {
 	}
 }
 
+// Defines values for PasteVariablesDtoFormat.
+const (
+	PasteVariablesDtoFormatAuto   PasteVariablesDtoFormat = "auto"
+	PasteVariablesDtoFormatDotenv PasteVariablesDtoFormat = "dotenv"
+	PasteVariablesDtoFormatJson   PasteVariablesDtoFormat = "json"
+	PasteVariablesDtoFormatToml   PasteVariablesDtoFormat = "toml"
+	PasteVariablesDtoFormatYaml   PasteVariablesDtoFormat = "yaml"
+)
+
+// Valid indicates whether the value is a known member of the PasteVariablesDtoFormat enum.
+func (e PasteVariablesDtoFormat) Valid() bool {
+	switch e {
+	case PasteVariablesDtoFormatAuto:
+		return true
+	case PasteVariablesDtoFormatDotenv:
+		return true
+	case PasteVariablesDtoFormatJson:
+		return true
+	case PasteVariablesDtoFormatToml:
+		return true
+	case PasteVariablesDtoFormatYaml:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PreviewEnvFileDtoFormat.
+const (
+	PreviewEnvFileDtoFormatAuto   PreviewEnvFileDtoFormat = "auto"
+	PreviewEnvFileDtoFormatDotenv PreviewEnvFileDtoFormat = "dotenv"
+	PreviewEnvFileDtoFormatJson   PreviewEnvFileDtoFormat = "json"
+	PreviewEnvFileDtoFormatToml   PreviewEnvFileDtoFormat = "toml"
+	PreviewEnvFileDtoFormatYaml   PreviewEnvFileDtoFormat = "yaml"
+)
+
+// Valid indicates whether the value is a known member of the PreviewEnvFileDtoFormat enum.
+func (e PreviewEnvFileDtoFormat) Valid() bool {
+	switch e {
+	case PreviewEnvFileDtoFormatAuto:
+		return true
+	case PreviewEnvFileDtoFormatDotenv:
+		return true
+	case PreviewEnvFileDtoFormatJson:
+		return true
+	case PreviewEnvFileDtoFormatToml:
+		return true
+	case PreviewEnvFileDtoFormatYaml:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ProjectOrigin.
 const (
 	ProjectOriginAiChat       ProjectOrigin = "ai_chat"
@@ -1111,6 +1438,24 @@ func (e ProjectResponseDtoOrigin) Valid() bool {
 	case ProjectResponseDtoOriginServiceBuild:
 		return true
 	case ProjectResponseDtoOriginTaskAgent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RegisterDomainDtoProvider.
+const (
+	RegisterDomainDtoProviderCloudflare RegisterDomainDtoProvider = "cloudflare"
+	RegisterDomainDtoProviderNamecheap  RegisterDomainDtoProvider = "namecheap"
+)
+
+// Valid indicates whether the value is a known member of the RegisterDomainDtoProvider enum.
+func (e RegisterDomainDtoProvider) Valid() bool {
+	switch e {
+	case RegisterDomainDtoProviderCloudflare:
+		return true
+	case RegisterDomainDtoProviderNamecheap:
 		return true
 	default:
 		return false
@@ -1348,6 +1693,78 @@ func (e ServiceEnvironmentStatus) Valid() bool {
 	}
 }
 
+// Defines values for SetPreviewVariableDtoMode.
+const (
+	SetPreviewVariableDtoModeOmit  SetPreviewVariableDtoMode = "omit"
+	SetPreviewVariableDtoModeValue SetPreviewVariableDtoMode = "value"
+)
+
+// Valid indicates whether the value is a known member of the SetPreviewVariableDtoMode enum.
+func (e SetPreviewVariableDtoMode) Valid() bool {
+	switch e {
+	case SetPreviewVariableDtoModeOmit:
+		return true
+	case SetPreviewVariableDtoModeValue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SetVariableSourceDtoProperty.
+const (
+	SetVariableSourceDtoPropertyDatabase  SetVariableSourceDtoProperty = "database"
+	SetVariableSourceDtoPropertyHost      SetVariableSourceDtoProperty = "host"
+	SetVariableSourceDtoPropertyPassword  SetVariableSourceDtoProperty = "password"
+	SetVariableSourceDtoPropertyPort      SetVariableSourceDtoProperty = "port"
+	SetVariableSourceDtoPropertyPublicUrl SetVariableSourceDtoProperty = "public_url"
+	SetVariableSourceDtoPropertyUrl       SetVariableSourceDtoProperty = "url"
+	SetVariableSourceDtoPropertyUsername  SetVariableSourceDtoProperty = "username"
+)
+
+// Valid indicates whether the value is a known member of the SetVariableSourceDtoProperty enum.
+func (e SetVariableSourceDtoProperty) Valid() bool {
+	switch e {
+	case SetVariableSourceDtoPropertyDatabase:
+		return true
+	case SetVariableSourceDtoPropertyHost:
+		return true
+	case SetVariableSourceDtoPropertyPassword:
+		return true
+	case SetVariableSourceDtoPropertyPort:
+		return true
+	case SetVariableSourceDtoPropertyPublicUrl:
+		return true
+	case SetVariableSourceDtoPropertyUrl:
+		return true
+	case SetVariableSourceDtoPropertyUsername:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SetVariableSourceDtoType.
+const (
+	SetVariableSourceDtoTypeDependency SetVariableSourceDtoType = "dependency"
+	SetVariableSourceDtoTypeLink       SetVariableSourceDtoType = "link"
+	SetVariableSourceDtoTypeValue      SetVariableSourceDtoType = "value"
+)
+
+// Valid indicates whether the value is a known member of the SetVariableSourceDtoType enum.
+func (e SetVariableSourceDtoType) Valid() bool {
+	switch e {
+	case SetVariableSourceDtoTypeDependency:
+		return true
+	case SetVariableSourceDtoTypeLink:
+		return true
+	case SetVariableSourceDtoTypeValue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TeamInvitationStatus.
 const (
 	TeamInvitationStatusAccepted TeamInvitationStatus = "accepted"
@@ -1366,6 +1783,54 @@ func (e TeamInvitationStatus) Valid() bool {
 	case TeamInvitationStatusPending:
 		return true
 	case TeamInvitationStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TeamInvitationPublicResponseDtoStatus.
+const (
+	TeamInvitationPublicResponseDtoStatusAccepted TeamInvitationPublicResponseDtoStatus = "accepted"
+	TeamInvitationPublicResponseDtoStatusDeclined TeamInvitationPublicResponseDtoStatus = "declined"
+	TeamInvitationPublicResponseDtoStatusPending  TeamInvitationPublicResponseDtoStatus = "pending"
+	TeamInvitationPublicResponseDtoStatusRevoked  TeamInvitationPublicResponseDtoStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the TeamInvitationPublicResponseDtoStatus enum.
+func (e TeamInvitationPublicResponseDtoStatus) Valid() bool {
+	switch e {
+	case TeamInvitationPublicResponseDtoStatusAccepted:
+		return true
+	case TeamInvitationPublicResponseDtoStatusDeclined:
+		return true
+	case TeamInvitationPublicResponseDtoStatusPending:
+		return true
+	case TeamInvitationPublicResponseDtoStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TeamInvitationResponseDtoStatus.
+const (
+	TeamInvitationResponseDtoStatusAccepted TeamInvitationResponseDtoStatus = "accepted"
+	TeamInvitationResponseDtoStatusDeclined TeamInvitationResponseDtoStatus = "declined"
+	TeamInvitationResponseDtoStatusPending  TeamInvitationResponseDtoStatus = "pending"
+	TeamInvitationResponseDtoStatusRevoked  TeamInvitationResponseDtoStatus = "revoked"
+)
+
+// Valid indicates whether the value is a known member of the TeamInvitationResponseDtoStatus enum.
+func (e TeamInvitationResponseDtoStatus) Valid() bool {
+	switch e {
+	case TeamInvitationResponseDtoStatusAccepted:
+		return true
+	case TeamInvitationResponseDtoStatusDeclined:
+		return true
+	case TeamInvitationResponseDtoStatusPending:
+		return true
+	case TeamInvitationResponseDtoStatusRevoked:
 		return true
 	default:
 		return false
@@ -1411,6 +1876,27 @@ func (e TeamMemberSystemRole) Valid() bool {
 	}
 }
 
+// Defines values for TeamMemberResponseDtoStatus.
+const (
+	TeamMemberResponseDtoStatusActive    TeamMemberResponseDtoStatus = "active"
+	TeamMemberResponseDtoStatusPending   TeamMemberResponseDtoStatus = "pending"
+	TeamMemberResponseDtoStatusSuspended TeamMemberResponseDtoStatus = "suspended"
+)
+
+// Valid indicates whether the value is a known member of the TeamMemberResponseDtoStatus enum.
+func (e TeamMemberResponseDtoStatus) Valid() bool {
+	switch e {
+	case TeamMemberResponseDtoStatusActive:
+		return true
+	case TeamMemberResponseDtoStatusPending:
+		return true
+	case TeamMemberResponseDtoStatusSuspended:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateEnvironmentDtoType.
 const (
 	UpdateEnvironmentDtoTypeCustom      UpdateEnvironmentDtoType = "custom"
@@ -1447,6 +1933,114 @@ func (e UpdateOrganizationMemberRoleDtoSystemRole) Valid() bool {
 	case UpdateOrganizationMemberRoleDtoSystemRoleAdmin:
 		return true
 	case UpdateOrganizationMemberRoleDtoSystemRoleOwner:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateServiceDtoPortSource.
+const (
+	UpdateServiceDtoPortSourceDetected UpdateServiceDtoPortSource = "detected"
+	UpdateServiceDtoPortSourceSet      UpdateServiceDtoPortSource = "set"
+)
+
+// Valid indicates whether the value is a known member of the UpdateServiceDtoPortSource enum.
+func (e UpdateServiceDtoPortSource) Valid() bool {
+	switch e {
+	case UpdateServiceDtoPortSourceDetected:
+		return true
+	case UpdateServiceDtoPortSourceSet:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateServiceDtoStatus.
+const (
+	UpdateServiceDtoStatusBuilding  UpdateServiceDtoStatus = "building"
+	UpdateServiceDtoStatusDeploying UpdateServiceDtoStatus = "deploying"
+	UpdateServiceDtoStatusFailed    UpdateServiceDtoStatus = "failed"
+	UpdateServiceDtoStatusInactive  UpdateServiceDtoStatus = "inactive"
+	UpdateServiceDtoStatusPending   UpdateServiceDtoStatus = "pending"
+	UpdateServiceDtoStatusRunning   UpdateServiceDtoStatus = "running"
+	UpdateServiceDtoStatusStopped   UpdateServiceDtoStatus = "stopped"
+)
+
+// Valid indicates whether the value is a known member of the UpdateServiceDtoStatus enum.
+func (e UpdateServiceDtoStatus) Valid() bool {
+	switch e {
+	case UpdateServiceDtoStatusBuilding:
+		return true
+	case UpdateServiceDtoStatusDeploying:
+		return true
+	case UpdateServiceDtoStatusFailed:
+		return true
+	case UpdateServiceDtoStatusInactive:
+		return true
+	case UpdateServiceDtoStatusPending:
+		return true
+	case UpdateServiceDtoStatusRunning:
+		return true
+	case UpdateServiceDtoStatusStopped:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateServiceDtoType.
+const (
+	UpdateServiceDtoTypeApi      UpdateServiceDtoType = "api"
+	UpdateServiceDtoTypeCache    UpdateServiceDtoType = "cache"
+	UpdateServiceDtoTypeCustom   UpdateServiceDtoType = "custom"
+	UpdateServiceDtoTypeDatabase UpdateServiceDtoType = "database"
+	UpdateServiceDtoTypeWeb      UpdateServiceDtoType = "web"
+	UpdateServiceDtoTypeWorker   UpdateServiceDtoType = "worker"
+)
+
+// Valid indicates whether the value is a known member of the UpdateServiceDtoType enum.
+func (e UpdateServiceDtoType) Valid() bool {
+	switch e {
+	case UpdateServiceDtoTypeApi:
+		return true
+	case UpdateServiceDtoTypeCache:
+		return true
+	case UpdateServiceDtoTypeCustom:
+		return true
+	case UpdateServiceDtoTypeDatabase:
+		return true
+	case UpdateServiceDtoTypeWeb:
+		return true
+	case UpdateServiceDtoTypeWorker:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpsertEnvSourceDtoFormat.
+const (
+	UpsertEnvSourceDtoFormatAuto   UpsertEnvSourceDtoFormat = "auto"
+	UpsertEnvSourceDtoFormatDotenv UpsertEnvSourceDtoFormat = "dotenv"
+	UpsertEnvSourceDtoFormatJson   UpsertEnvSourceDtoFormat = "json"
+	UpsertEnvSourceDtoFormatToml   UpsertEnvSourceDtoFormat = "toml"
+	UpsertEnvSourceDtoFormatYaml   UpsertEnvSourceDtoFormat = "yaml"
+)
+
+// Valid indicates whether the value is a known member of the UpsertEnvSourceDtoFormat enum.
+func (e UpsertEnvSourceDtoFormat) Valid() bool {
+	switch e {
+	case UpsertEnvSourceDtoFormatAuto:
+		return true
+	case UpsertEnvSourceDtoFormatDotenv:
+		return true
+	case UpsertEnvSourceDtoFormatJson:
+		return true
+	case UpsertEnvSourceDtoFormatToml:
+		return true
+	case UpsertEnvSourceDtoFormatYaml:
 		return true
 	default:
 		return false
@@ -1684,12 +2278,78 @@ type AcceptInvitationDto struct {
 	Token string `json:"token"`
 }
 
+// AcceptTeamInvitationDto defines model for AcceptTeamInvitationDto.
+type AcceptTeamInvitationDto struct {
+	// Token Invitation token from email
+	Token string `json:"token"`
+}
+
+// AddTeamMemberDto defines model for AddTeamMemberDto.
+type AddTeamMemberDto struct {
+	// InheritsOrgRole Inherit role from organization membership
+	InheritsOrgRole *bool `json:"inheritsOrgRole,omitempty"`
+
+	// RoleId Custom role ID
+	RoleId *openapi_types.UUID `json:"roleId,omitempty"`
+
+	// UserId User ID of the org member to add
+	UserId openapi_types.UUID `json:"userId"`
+}
+
+// ApiTokenResponseDto defines model for ApiTokenResponseDto.
+type ApiTokenResponseDto struct {
+	CreatedAt  string  `json:"createdAt"`
+	ExpiresAt  *string `json:"expiresAt"`
+	Id         string  `json:"id"`
+	LastUsedAt *string `json:"lastUsedAt"`
+	Name       string  `json:"name"`
+
+	// Prefix First 8 characters of the token, safe to display
+	Prefix string   `json:"prefix"`
+	Scopes []string `json:"scopes"`
+}
+
+// ApplyPastedVariablesDto defines model for ApplyPastedVariablesDto.
+type ApplyPastedVariablesDto struct {
+	// Content The pasted text
+	//
+	// Example: API_KEY=sk-…
+	Content string `json:"content"`
+
+	// EnvironmentId The environment whose overrides it sets. Omitted: the service's defaults
+	EnvironmentId *openapi_types.UUID            `json:"environmentId,omitempty"`
+	Format        *ApplyPastedVariablesDtoFormat `json:"format,omitempty"`
+
+	// Names The variables to write, from the preview. Others in the text are left out
+	Names []string `json:"names"`
+}
+
+// ApplyPastedVariablesDtoFormat defines model for ApplyPastedVariablesDto.Format.
+type ApplyPastedVariablesDtoFormat string
+
 // AssignProjectTeamDto defines model for AssignProjectTeamDto.
 type AssignProjectTeamDto struct {
 	// TeamId Team to assign the project to (must belong to the same organization)
 	//
 	// Example: 123e4567-e89b-12d3-a456-426614174000
 	TeamId openapi_types.UUID `json:"teamId"`
+}
+
+// AttachEnvironmentDto defines model for AttachEnvironmentDto.
+type AttachEnvironmentDto struct {
+	// AutoDeployBranch The branch whose builds auto-deploy here (e.g. main for production); null: the service branch
+	AutoDeployBranch *string `json:"autoDeployBranch"`
+
+	// AutoDeployOnPush Auto-deploy to this environment when CI pushes a new image
+	AutoDeployOnPush *bool `json:"autoDeployOnPush,omitempty"`
+
+	// DeploymentConfig Per-environment deployment config override (merged over the service base config at deploy time)
+	DeploymentConfig *PartialDeploymentConfigDto `json:"deploymentConfig,omitempty"`
+
+	// EnvironmentId Environment (deployment target) ID
+	//
+	// Example: 123e4567-e89b-12d3-a456-426614174000
+	EnvironmentId openapi_types.UUID `json:"environmentId"`
 }
 
 // AttentionItemDto defines model for AttentionItemDto.
@@ -1706,6 +2366,31 @@ type AttentionItemDto struct {
 
 // AttentionItemDtoSeverity defines model for AttentionItemDto.Severity.
 type AttentionItemDtoSeverity string
+
+// AutoscalingConfigDto defines model for AutoscalingConfigDto.
+type AutoscalingConfigDto struct {
+	// Enabled Example: true
+	Enabled bool `json:"enabled"`
+
+	// MaxReplicas Example: 10
+	MaxReplicas *float32 `json:"maxReplicas,omitempty"`
+
+	// MinReplicas Example: 1
+	MinReplicas *float32 `json:"minReplicas,omitempty"`
+
+	// TargetCPUUtilizationPercentage Example: 80
+	TargetCPUUtilizationPercentage *float32 `json:"targetCPUUtilizationPercentage,omitempty"`
+}
+
+// CheckAvailabilityDto defines model for CheckAvailabilityDto.
+type CheckAvailabilityDto struct {
+	// Domains Example: ["example.com","myapp.io"]
+	Domains  []string                      `json:"domains"`
+	Provider *CheckAvailabilityDtoProvider `json:"provider,omitempty"`
+}
+
+// CheckAvailabilityDtoProvider defines model for CheckAvailabilityDto.Provider.
+type CheckAvailabilityDtoProvider string
 
 // CloneProjectDto defines model for CloneProjectDto.
 type CloneProjectDto struct {
@@ -1730,6 +2415,58 @@ type CloneProjectDto struct {
 	TeamId *openapi_types.UUID `json:"teamId,omitempty"`
 }
 
+// CloneTargetDto defines model for CloneTargetDto.
+type CloneTargetDto struct {
+	// Branch Example: main
+	Branch      string             `json:"branch"`
+	ComponentId string             `json:"componentId"`
+	Kind        CloneTargetDtoKind `json:"kind"`
+
+	// Name Example: billing
+	Name string `json:"name"`
+
+	// Owner Example: acme
+	Owner string `json:"owner"`
+
+	// RepositoryUrl Example: git@github.com:acme/billing.git
+	RepositoryUrl string  `json:"repositoryUrl"`
+	ServiceId     *string `json:"serviceId"`
+
+	// ServiceName Example: Billing API
+	ServiceName string `json:"serviceName"`
+
+	// Slug Example: billing-api
+	Slug string `json:"slug"`
+}
+
+// CloneTargetDtoKind defines model for CloneTargetDto.Kind.
+type CloneTargetDtoKind string
+
+// ConfigEnvVarDto defines model for ConfigEnvVarDto.
+type ConfigEnvVarDto struct {
+	// Name Example: LOG_LEVEL
+	Name string `json:"name"`
+
+	// Value Example: info
+	Value     *string `json:"value,omitempty"`
+	ValueFrom *struct {
+		ConfigMapKeyRef struct {
+			Key  *string `json:"key,omitempty"`
+			Name *string `json:"name,omitempty"`
+		} `json:"configMapKeyRef"`
+		SecretKeyRef struct {
+			Key  *string `json:"key,omitempty"`
+			Name *string `json:"name,omitempty"`
+		} `json:"secretKeyRef"`
+	} `json:"valueFrom,omitempty"`
+}
+
+// ConnectDomainDto defines model for ConnectDomainDto.
+type ConnectDomainDto struct {
+	// Domain Example: example.com
+	Domain string `json:"domain"`
+}
+
 // ContainerRegistry defines model for ContainerRegistry.
 type ContainerRegistry struct {
 	CreatedAt     time.Time             `json:"createdAt"`
@@ -1749,6 +2486,30 @@ type ContainerRegistry struct {
 
 // ContainerRegistryType defines model for ContainerRegistry.Type.
 type ContainerRegistryType string
+
+// CreateApiTokenDto defines model for CreateApiTokenDto.
+type CreateApiTokenDto struct {
+	// Description Example: Used by GitHub Actions to deploy services
+	Description *string `json:"description,omitempty"`
+
+	// ExpiresInDays Token expiry in days (max 90)
+	//
+	// Example: 30
+	ExpiresInDays float32 `json:"expiresInDays"`
+
+	// Name Example: CI/CD Pipeline
+	Name string `json:"name"`
+
+	// Scopes Example: ["projects.view","services.view"]
+	Scopes []string `json:"scopes"`
+}
+
+// CreateApiTokenResponseDto defines model for CreateApiTokenResponseDto.
+type CreateApiTokenResponseDto struct {
+	// Secret Full token value — shown only once
+	Secret string              `json:"secret"`
+	Token  ApiTokenResponseDto `json:"token"`
+}
 
 // CreateEnvironmentDto defines model for CreateEnvironmentDto.
 type CreateEnvironmentDto struct {
@@ -1812,6 +2573,124 @@ type CreateProjectDto struct {
 	//
 	// Example: 123e4567-e89b-12d3-a456-426614174000
 	TeamId *openapi_types.UUID `json:"teamId,omitempty"`
+}
+
+// CreateRoleDto defines model for CreateRoleDto.
+type CreateRoleDto struct {
+	// Description Description of the role
+	//
+	// Example: Full infrastructure and deployment access
+	Description *string `json:"description,omitempty"`
+
+	// Name Name of the role
+	//
+	// Example: DevOps Engineer
+	Name string `json:"name"`
+
+	// Permissions Array of permission strings
+	//
+	// Example: ["projects.create","infrastructure.manage","integrations.view"]
+	Permissions []string `json:"permissions"`
+}
+
+// CreateServiceDto defines model for CreateServiceDto.
+type CreateServiceDto struct {
+	// BuildContext Build folder, relative to the repository root (POST /services/repository-inspection suggests it)
+	//
+	// Example: .
+	BuildContext *string `json:"buildContext,omitempty"`
+
+	// BuildDockerfile Dockerfile, relative to the build folder
+	//
+	// Example: docker/Dockerfile.api
+	BuildDockerfile *string `json:"buildDockerfile,omitempty"`
+
+	// Dependencies Backing services to declare with it, from the env file’s suggestions (DATABASE_URL → PostgreSQL). Each environment gets its own, created on the first deploy there.
+	Dependencies *[]ImportDependencyDto `json:"dependencies,omitempty"`
+
+	// DeploymentConfig Full authored deployment config. Takes precedence over the port/healthCheckPath/resources shorthand.
+	DeploymentConfig *DeploymentConfigDto `json:"deploymentConfig,omitempty"`
+
+	// Description Service description
+	//
+	// Example: Frontend web application
+	Description *string `json:"description,omitempty"`
+
+	// EnvSource A file in the repository to read the service's default variables from (`.env`, YAML, TOML or JSON). Synced right after creation.
+	EnvSource *ImportEnvSourceDto `json:"envSource,omitempty"`
+
+	// EnvValues Values for variables the file names without one, by name. Stored as the service’s defaults; a later sync of the file leaves them as set.
+	//
+	// Example: {"API_KEY":"sk_live_…"}
+	EnvValues *map[string]any `json:"envValues,omitempty"`
+
+	// HealthCheckPath HTTP path for liveness/readiness probes
+	//
+	// Example: /health
+	HealthCheckPath *string `json:"healthCheckPath,omitempty"`
+
+	// Name Service name
+	//
+	// Example: web-app
+	Name string `json:"name"`
+
+	// Port Port the application listens on
+	//
+	// Example: 3000
+	Port *float32 `json:"port,omitempty"`
+
+	// PortSource `detected` when the port was read from the repository (POST /services/repository-inspection); else a given port is `set`
+	PortSource *CreateServiceDtoPortSource `json:"portSource,omitempty"`
+
+	// ProjectId Project ID the service belongs to
+	//
+	// Example: 123e4567-e89b-12d3-a456-426614174000
+	ProjectId openapi_types.UUID `json:"projectId"`
+
+	// RepositoryBranch Repository branch
+	//
+	// Example: main
+	RepositoryBranch *string `json:"repositoryBranch,omitempty"`
+
+	// RepositoryUrl Repository URL
+	//
+	// Example: https://github.com/username/repo
+	RepositoryUrl string `json:"repositoryUrl"`
+	Resources     *struct {
+		Limits struct {
+			Cpu    *string `json:"cpu,omitempty"`
+			Memory *string `json:"memory,omitempty"`
+		} `json:"limits"`
+		Requests struct {
+			Cpu    *string `json:"cpu,omitempty"`
+			Memory *string `json:"memory,omitempty"`
+		} `json:"requests"`
+	} `json:"resources,omitempty"`
+
+	// TemplateId Template ID if created from template
+	//
+	// Example: react-vite
+	TemplateId *string `json:"templateId,omitempty"`
+
+	// Type Service type
+	//
+	// Example: web
+	Type CreateServiceDtoType `json:"type"`
+}
+
+// CreateServiceDtoPortSource `detected` when the port was read from the repository (POST /services/repository-inspection); else a given port is `set`
+type CreateServiceDtoPortSource string
+
+// CreateServiceDtoType Service type
+//
+// Example: web
+type CreateServiceDtoType string
+
+// CreateTeamDto defines model for CreateTeamDto.
+type CreateTeamDto struct {
+	Description    *string `json:"description,omitempty"`
+	Name           string  `json:"name"`
+	OrganizationId string  `json:"organizationId"`
 }
 
 // DashboardActivityDto defines model for DashboardActivityDto.
@@ -1931,6 +2810,46 @@ type DeclineInvitationDto struct {
 	Token string `json:"token"`
 }
 
+// DeclineTeamInvitationDto defines model for DeclineTeamInvitationDto.
+type DeclineTeamInvitationDto struct {
+	// Token Invitation token from email
+	Token string `json:"token"`
+}
+
+// DependencyVariableLinkDto defines model for DependencyVariableLinkDto.
+type DependencyVariableLinkDto struct {
+	// Name Example: SPRING_DATASOURCE_URL
+	Name     string                            `json:"name"`
+	Property DependencyVariableLinkDtoProperty `json:"property"`
+}
+
+// DependencyVariableLinkDtoProperty defines model for DependencyVariableLinkDto.Property.
+type DependencyVariableLinkDtoProperty string
+
+// DeploymentConfigDto defines model for DeploymentConfigDto.
+type DeploymentConfigDto struct {
+	Autoscaling *AutoscalingConfigDto `json:"autoscaling,omitempty"`
+	EnvVars     *[]ConfigEnvVarDto    `json:"envVars,omitempty"`
+	HealthCheck *HealthCheckDto       `json:"healthCheck,omitempty"`
+	Ingress     *IngressConfigDto     `json:"ingress,omitempty"`
+
+	// Port Example: 8080
+	Port float32 `json:"port"`
+
+	// PortSource Where the port came from; a changed port is `set` unless said
+	PortSource *DeploymentConfigDtoPortSource `json:"portSource,omitempty"`
+
+	// Replicas Example: 1
+	Replicas  float32       `json:"replicas"`
+	Resources *ResourcesDto `json:"resources,omitempty"`
+
+	// TargetPort Internal container port if different from port
+	TargetPort *float32 `json:"targetPort,omitempty"`
+}
+
+// DeploymentConfigDtoPortSource Where the port came from; a changed port is `set` unless said
+type DeploymentConfigDtoPortSource string
+
 // DeploymentFailureDto defines model for DeploymentFailureDto.
 type DeploymentFailureDto struct {
 	// CapturedAt When the evidence was captured
@@ -1959,6 +2878,64 @@ type DeploymentFailureDto struct {
 
 	// RestartCount Container restart count at capture time
 	RestartCount float32 `json:"restartCount"`
+}
+
+// DnsRecordDto defines model for DnsRecordDto.
+type DnsRecordDto struct {
+	// Host Relative to the domain: '@' is the domain itself
+	//
+	// Example: @
+	Host string `json:"host"`
+
+	// MxPref MX priority (older name of priority)
+	//
+	// Example: 10
+	MxPref *float32 `json:"mxPref,omitempty"`
+
+	// Priority MX priority
+	//
+	// Example: 10
+	Priority *float32 `json:"priority,omitempty"`
+
+	// Proxied Cloudflare only: serve through Cloudflare
+	Proxied *bool `json:"proxied,omitempty"`
+
+	// Ttl Seconds; 1 means automatic on Cloudflare
+	//
+	// Example: 300
+	Ttl *float32 `json:"ttl,omitempty"`
+
+	// Type Example: A
+	Type DnsRecordDtoType `json:"type"`
+
+	// Value Example: 1.2.3.4
+	Value string `json:"value"`
+}
+
+// DnsRecordDtoType Example: A
+type DnsRecordDtoType string
+
+// DnsRecordEntryDto defines model for DnsRecordEntryDto.
+type DnsRecordEntryDto struct {
+	Host     string   `json:"host"`
+	Id       *string  `json:"id,omitempty"`
+	Priority *float32 `json:"priority,omitempty"`
+	Proxied  *bool    `json:"proxied,omitempty"`
+	Ttl      float32  `json:"ttl"`
+	Type     string   `json:"type"`
+	Value    string   `json:"value"`
+}
+
+// DnsRecordListResponseDto defines model for DnsRecordListResponseDto.
+type DnsRecordListResponseDto struct {
+	Data    []DnsRecordEntryDto `json:"data"`
+	Success bool                `json:"success"`
+}
+
+// DnsRecordResponseDto defines model for DnsRecordResponseDto.
+type DnsRecordResponseDto struct {
+	Data    DnsRecordEntryDto `json:"data"`
+	Success bool              `json:"success"`
 }
 
 // Domain defines model for Domain.
@@ -1994,6 +2971,48 @@ type DomainStatus string
 
 // DomainType defines model for Domain.Type.
 type DomainType string
+
+// DomainConnectResponseDto defines model for DomainConnectResponseDto.
+type DomainConnectResponseDto struct {
+	Data    DomainConnectionDto `json:"data"`
+	Success bool                `json:"success"`
+}
+
+// DomainConnectionDto defines model for DomainConnectionDto.
+type DomainConnectionDto struct {
+	Id           string                    `json:"id"`
+	Name         string                    `json:"name"`
+	Status       DomainConnectionDtoStatus `json:"status"`
+	Verification DomainVerificationDto     `json:"verification"`
+}
+
+// DomainConnectionDtoStatus defines model for DomainConnectionDto.Status.
+type DomainConnectionDtoStatus string
+
+// DomainListResponseDto defines model for DomainListResponseDto.
+type DomainListResponseDto struct {
+	Data    []Domain `json:"data"`
+	Success bool     `json:"success"`
+}
+
+// DomainResponseDto defines model for DomainResponseDto.
+type DomainResponseDto struct {
+	Data    Domain `json:"data"`
+	Success bool   `json:"success"`
+}
+
+// DomainSuccessResponseDto defines model for DomainSuccessResponseDto.
+type DomainSuccessResponseDto struct {
+	Message *string `json:"message,omitempty"`
+	Success bool    `json:"success"`
+}
+
+// DomainVerificationDto defines model for DomainVerificationDto.
+type DomainVerificationDto struct {
+	Host  string  `json:"host"`
+	Type  string  `json:"type"`
+	Value *string `json:"value,omitempty"`
+}
 
 // DoraChangeFailureRateDto defines model for DoraChangeFailureRateDto.
 type DoraChangeFailureRateDto struct {
@@ -2190,6 +3209,104 @@ type ExecutionStatus string
 // ExecutionType defines model for Execution.Type.
 type ExecutionType string
 
+// ForkServiceRepositoryDto defines model for ForkServiceRepositoryDto.
+type ForkServiceRepositoryDto struct {
+	// Name Name for the forked repository (defaults to the source repo name)
+	//
+	// Example: my-service-fork
+	Name *string `json:"name,omitempty"`
+
+	// Organization GitHub organization to fork into (defaults to the authenticated user account)
+	//
+	// Example: my-org
+	Organization *string `json:"organization,omitempty"`
+}
+
+// HealthCheckDto defines model for HealthCheckDto.
+type HealthCheckDto struct {
+	// InitialDelaySeconds Example: 10
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// Path Example: /health
+	Path string `json:"path"`
+
+	// PeriodSeconds Example: 10
+	PeriodSeconds *float32 `json:"periodSeconds,omitempty"`
+
+	// Port Example: 8080
+	Port *float32 `json:"port,omitempty"`
+}
+
+// ImportDependencyDto defines model for ImportDependencyDto.
+type ImportDependencyDto struct {
+	// EnvPrefix Example: DATABASE
+	EnvPrefix string `json:"envPrefix"`
+
+	// Kind Example: postgresql
+	Kind string `json:"kind"`
+
+	// Name Example: postgresql
+	Name          string                       `json:"name"`
+	VariableLinks *[]DependencyVariableLinkDto `json:"variableLinks,omitempty"`
+}
+
+// ImportDomainsDto defines model for ImportDomainsDto.
+type ImportDomainsDto struct {
+	// IntegrationId The Cloudflare integration; default the organization’s first
+	IntegrationId *openapi_types.UUID `json:"integrationId,omitempty"`
+
+	// ZoneIds Cloudflare zone ids to import
+	ZoneIds []string `json:"zoneIds"`
+}
+
+// ImportEnvSourceDto defines model for ImportEnvSourceDto.
+type ImportEnvSourceDto struct {
+	AutoSync *bool `json:"autoSync,omitempty"`
+
+	// Format `auto` goes by the file name, then by what the file looks like
+	Format *ImportEnvSourceDtoFormat `json:"format,omitempty"`
+
+	// Path Path of the file in the repository
+	//
+	// Example: .env.example
+	Path string `json:"path"`
+}
+
+// ImportEnvSourceDtoFormat `auto` goes by the file name, then by what the file looks like
+type ImportEnvSourceDtoFormat string
+
+// IngressConfigDto defines model for IngressConfigDto.
+type IngressConfigDto struct {
+	// Enabled Example: true
+	Enabled bool `json:"enabled"`
+
+	// Host Example: myapp.example.com
+	Host *string `json:"host,omitempty"`
+
+	// IngressClassName Example: nginx
+	IngressClassName *string `json:"ingressClassName,omitempty"`
+
+	// Path Example: /
+	Path *string       `json:"path,omitempty"`
+	Tls  *TlsConfigDto `json:"tls,omitempty"`
+}
+
+// InspectRepositoryDto defines model for InspectRepositoryDto.
+type InspectRepositoryDto struct {
+	Branch *string `json:"branch,omitempty"`
+
+	// ProjectId Project the service is (or will be) in
+	ProjectId openapi_types.UUID `json:"projectId"`
+
+	// RepositoryUrl Example: https://github.com/acme/api
+	RepositoryUrl string `json:"repositoryUrl"`
+
+	// ServiceName The service’s name: a Dockerfile named like it is offered first
+	//
+	// Example: workshop-vpn-gateway
+	ServiceName string `json:"serviceName"`
+}
+
 // Integration defines model for Integration.
 type Integration struct {
 	AccountId             *string           `json:"accountId,omitempty"`
@@ -2222,6 +3339,18 @@ type IntegrationType string
 type InvitationLinkResponseDto struct {
 	// InvitationLink Shareable accept link; only works for the invited email
 	InvitationLink string `json:"invitationLink"`
+}
+
+// InviteMemberDto defines model for InviteMemberDto.
+type InviteMemberDto struct {
+	// Email Example: user@example.com
+	Email openapi_types.Email `json:"email"`
+
+	// InheritsOrgRole Inherit role from organization membership
+	InheritsOrgRole *bool `json:"inheritsOrgRole,omitempty"`
+
+	// RoleId Custom role ID
+	RoleId *openapi_types.UUID `json:"roleId,omitempty"`
 }
 
 // InviteOrganizationMemberDto defines model for InviteOrganizationMemberDto.
@@ -2455,6 +3584,76 @@ type OrganizationSecurityPolicyDto struct {
 	RequireMfa bool `json:"requireMfa"`
 }
 
+// PartialDeploymentConfigDto defines model for PartialDeploymentConfigDto.
+type PartialDeploymentConfigDto struct {
+	Autoscaling *AutoscalingConfigDto `json:"autoscaling,omitempty"`
+	EnvVars     *[]ConfigEnvVarDto    `json:"envVars,omitempty"`
+	HealthCheck *HealthCheckDto       `json:"healthCheck,omitempty"`
+	Ingress     *IngressConfigDto     `json:"ingress,omitempty"`
+
+	// Port Example: 8080
+	Port *float32 `json:"port,omitempty"`
+
+	// Replicas Example: 2
+	Replicas   *float32      `json:"replicas,omitempty"`
+	Resources  *ResourcesDto `json:"resources,omitempty"`
+	TargetPort *float32      `json:"targetPort,omitempty"`
+}
+
+// PasteVariablesDto defines model for PasteVariablesDto.
+type PasteVariablesDto struct {
+	// Content The pasted text
+	//
+	// Example: API_KEY=sk-…
+	Content string `json:"content"`
+
+	// EnvironmentId The environment whose overrides it sets. Omitted: the service's defaults
+	EnvironmentId *openapi_types.UUID      `json:"environmentId,omitempty"`
+	Format        *PasteVariablesDtoFormat `json:"format,omitempty"`
+}
+
+// PasteVariablesDtoFormat defines model for PasteVariablesDto.Format.
+type PasteVariablesDtoFormat string
+
+// PermissionGroupDto defines model for PermissionGroupDto.
+type PermissionGroupDto struct {
+	Description string                  `json:"description"`
+	Label       string                  `json:"label"`
+	Name        string                  `json:"name"`
+	Permissions []PermissionMetadataDto `json:"permissions"`
+}
+
+// PermissionMetadataDto defines model for PermissionMetadataDto.
+type PermissionMetadataDto struct {
+	Description string `json:"description"`
+	Key         string `json:"key"`
+	Label       string `json:"label"`
+}
+
+// PreviewEnvFileDto defines model for PreviewEnvFileDto.
+type PreviewEnvFileDto struct {
+	Branch *string                  `json:"branch,omitempty"`
+	Format *PreviewEnvFileDtoFormat `json:"format,omitempty"`
+
+	// Path Example: .env.example
+	Path string `json:"path"`
+
+	// ProjectId Project the service is (or will be) in
+	ProjectId openapi_types.UUID `json:"projectId"`
+
+	// RepositoryUrl Example: https://github.com/acme/api
+	RepositoryUrl string `json:"repositoryUrl"`
+
+	// ServiceName The name the service will have, so it isn't suggested as its own link
+	ServiceName *string `json:"serviceName,omitempty"`
+
+	// Siblings Other services being imported with it, by name: links to them are suggested like links to the project's services
+	Siblings *[]string `json:"siblings,omitempty"`
+}
+
+// PreviewEnvFileDtoFormat defines model for PreviewEnvFileDto.Format.
+type PreviewEnvFileDtoFormat string
+
 // Project defines model for Project.
 type Project struct {
 	CreatedAt            time.Time       `json:"createdAt"`
@@ -2501,6 +3700,85 @@ type ProjectResponseDto struct {
 // ProjectResponseDtoOrigin defines model for ProjectResponseDto.Origin.
 type ProjectResponseDtoOrigin string
 
+// RegisterDomainDto defines model for RegisterDomainDto.
+type RegisterDomainDto struct {
+	// Address Example: 123 Main St
+	Address *string `json:"address,omitempty"`
+
+	// City Example: New York
+	City *string `json:"city,omitempty"`
+
+	// Confirm Cloudflare: the domain name again, to confirm a non-refundable purchase
+	Confirm *string `json:"confirm,omitempty"`
+
+	// Country Example: US
+	Country *string `json:"country,omitempty"`
+
+	// Domain Example: example.com
+	Domain string `json:"domain"`
+
+	// Email Example: john@example.com
+	Email *openapi_types.Email `json:"email,omitempty"`
+
+	// FirstName Example: John
+	FirstName *string `json:"firstName,omitempty"`
+
+	// LastName Example: Doe
+	LastName *string `json:"lastName,omitempty"`
+
+	// Phone Format: +CountryCode.Number e.g. +1.2125551234
+	//
+	// Example: +1.2125551234
+	Phone *string `json:"phone,omitempty"`
+
+	// PostalCode Example: 10001
+	PostalCode *string                    `json:"postalCode,omitempty"`
+	Provider   *RegisterDomainDtoProvider `json:"provider,omitempty"`
+
+	// StateProvince Example: NY
+	StateProvince *string `json:"stateProvince,omitempty"`
+
+	// Years Namecheap only; Cloudflare registers for one year and renews automatically
+	//
+	// Example: 1
+	Years *float32 `json:"years,omitempty"`
+}
+
+// RegisterDomainDtoProvider defines model for RegisterDomainDto.Provider.
+type RegisterDomainDtoProvider string
+
+// RenewDomainDto defines model for RenewDomainDto.
+type RenewDomainDto struct {
+	// Years Example: 1
+	Years float32 `json:"years"`
+}
+
+// RepositoryRefDto defines model for RepositoryRefDto.
+type RepositoryRefDto struct {
+	Branch *string `json:"branch,omitempty"`
+
+	// ProjectId Project the service is (or will be) in
+	ProjectId openapi_types.UUID `json:"projectId"`
+
+	// RepositoryUrl Example: https://github.com/acme/api
+	RepositoryUrl string `json:"repositoryUrl"`
+}
+
+// ResourceQuantityDto defines model for ResourceQuantityDto.
+type ResourceQuantityDto struct {
+	// Cpu Example: 100m
+	Cpu *string `json:"cpu,omitempty"`
+
+	// Memory Example: 128Mi
+	Memory *string `json:"memory,omitempty"`
+}
+
+// ResourcesDto defines model for ResourcesDto.
+type ResourcesDto struct {
+	Limits   *ResourceQuantityDto `json:"limits,omitempty"`
+	Requests *ResourceQuantityDto `json:"requests,omitempty"`
+}
+
 // Role defines model for Role.
 type Role struct {
 	CreatedAt      time.Time    `json:"createdAt"`
@@ -2516,6 +3794,38 @@ type Role struct {
 	UpdatedAt      time.Time    `json:"updatedAt"`
 	UpdatedBy      *string      `json:"updatedBy,omitempty"`
 	Updater        *User        `json:"updater,omitempty"`
+}
+
+// RoleResponseDto defines model for RoleResponseDto.
+type RoleResponseDto struct {
+	CreatedAt    time.Time `json:"createdAt"`
+	CreatedBy    *string   `json:"createdBy,omitempty"`
+	Description  *string   `json:"description,omitempty"`
+	Id           string    `json:"id"`
+	IsSystemRole bool      `json:"isSystemRole"`
+
+	// MemberCount Number of members assigned to this role
+	MemberCount    *float32  `json:"memberCount,omitempty"`
+	Name           string    `json:"name"`
+	OrganizationId string    `json:"organizationId"`
+	Permissions    []string  `json:"permissions"`
+	UpdatedAt      time.Time `json:"updatedAt"`
+}
+
+// RoleUsageDto defines model for RoleUsageDto.
+type RoleUsageDto struct {
+	CanDelete bool `json:"canDelete"`
+
+	// DeleteBlockedReason Reason why role cannot be deleted
+	DeleteBlockedReason *string `json:"deleteBlockedReason,omitempty"`
+
+	// OrganizationMemberCount Number of organization members with this role
+	OrganizationMemberCount float32 `json:"organizationMemberCount"`
+	RoleId                  string  `json:"roleId"`
+	RoleName                string  `json:"roleName"`
+
+	// TeamMemberCount Number of team members with this role
+	TeamMemberCount float32 `json:"teamMemberCount"`
 }
 
 // Service defines model for Service.
@@ -2658,6 +3968,67 @@ type ServiceEnvironment struct {
 // ServiceEnvironmentStatus defines model for ServiceEnvironment.Status.
 type ServiceEnvironmentStatus string
 
+// ServicePreviewConfigDto defines model for ServicePreviewConfigDto.
+type ServicePreviewConfigDto struct {
+	// SeedCommand Run once in an isolated workspace preview, against its own empty databases, before the service first starts there. Runs in the service's preview image with the same variables, under `sh -c`.
+	//
+	// Example: npm run db:seed
+	SeedCommand        *string  `json:"seedCommand,omitempty"`
+	SeedTimeoutSeconds *float32 `json:"seedTimeoutSeconds,omitempty"`
+}
+
+// SetPreviewVariableDto defines model for SetPreviewVariableDto.
+type SetPreviewVariableDto struct {
+	// Mode `value`: workspace previews get this value instead (a test key, say). `omit`: previews get no such variable, from the service or the environment.
+	Mode SetPreviewVariableDtoMode `json:"mode"`
+
+	// Value The value previews get, for `value`
+	Value *string `json:"value,omitempty"`
+}
+
+// SetPreviewVariableDtoMode `value`: workspace previews get this value instead (a test key, say). `omit`: previews get no such variable, from the service or the environment.
+type SetPreviewVariableDtoMode string
+
+// SetVariableDto defines model for SetVariableDto.
+type SetVariableDto struct {
+	// Description What the variable is for
+	Description *string `json:"description,omitempty"`
+
+	// Value The value
+	Value string `json:"value"`
+}
+
+// SetVariableResultDto defines model for SetVariableResultDto.
+type SetVariableResultDto struct {
+	Name    string  `json:"name"`
+	Version float32 `json:"version"`
+}
+
+// SetVariableSourceDto defines model for SetVariableSourceDto.
+type SetVariableSourceDto struct {
+	// DependencyId With `dependency`
+	DependencyId *openapi_types.UUID `json:"dependencyId,omitempty"`
+
+	// LinkId With `link`
+	LinkId *openapi_types.UUID `json:"linkId,omitempty"`
+
+	// Property With `dependency` or `link`: which of its values
+	//
+	// Example: username
+	Property *SetVariableSourceDtoProperty `json:"property,omitempty"`
+
+	// Type Its stored value, or a property of a dependency or a linked service
+	Type SetVariableSourceDtoType `json:"type"`
+}
+
+// SetVariableSourceDtoProperty With `dependency` or `link`: which of its values
+//
+// Example: username
+type SetVariableSourceDtoProperty string
+
+// SetVariableSourceDtoType Its stored value, or a property of a dependency or a linked service
+type SetVariableSourceDtoType string
+
 // Team defines model for Team.
 type Team struct {
 	ArchivedAt     *time.Time       `json:"archivedAt,omitempty"`
@@ -2696,6 +4067,41 @@ type TeamInvitation struct {
 // TeamInvitationStatus defines model for TeamInvitation.Status.
 type TeamInvitationStatus string
 
+// TeamInvitationPublicResponseDto defines model for TeamInvitationPublicResponseDto.
+type TeamInvitationPublicResponseDto struct {
+	Email            string                                `json:"email"`
+	ExpiresAt        *time.Time                            `json:"expiresAt,omitempty"`
+	Id               string                                `json:"id"`
+	InheritsOrgRole  *bool                                 `json:"inheritsOrgRole,omitempty"`
+	InvitedAt        time.Time                             `json:"invitedAt"`
+	InvitedBy        string                                `json:"invitedBy"`
+	OrganizationId   *string                               `json:"organizationId,omitempty"`
+	OrganizationName *string                               `json:"organizationName,omitempty"`
+	RoleId           *string                               `json:"roleId,omitempty"`
+	RoleName         *string                               `json:"roleName,omitempty"`
+	Status           TeamInvitationPublicResponseDtoStatus `json:"status"`
+	TeamName         *string                               `json:"teamName,omitempty"`
+}
+
+// TeamInvitationPublicResponseDtoStatus defines model for TeamInvitationPublicResponseDto.Status.
+type TeamInvitationPublicResponseDtoStatus string
+
+// TeamInvitationResponseDto defines model for TeamInvitationResponseDto.
+type TeamInvitationResponseDto struct {
+	Email           string                          `json:"email"`
+	ExpiresAt       *time.Time                      `json:"expiresAt,omitempty"`
+	Id              string                          `json:"id"`
+	InheritsOrgRole *bool                           `json:"inheritsOrgRole,omitempty"`
+	InvitedAt       time.Time                       `json:"invitedAt"`
+	InvitedBy       string                          `json:"invitedBy"`
+	RoleId          *string                         `json:"roleId,omitempty"`
+	RoleName        *string                         `json:"roleName,omitempty"`
+	Status          TeamInvitationResponseDtoStatus `json:"status"`
+}
+
+// TeamInvitationResponseDtoStatus defines model for TeamInvitationResponseDto.Status.
+type TeamInvitationResponseDtoStatus string
+
 // TeamMember defines model for TeamMember.
 type TeamMember struct {
 	CustomRole      *Role                 `json:"customRole,omitempty"`
@@ -2717,6 +4123,87 @@ type TeamMemberStatus string
 
 // TeamMemberSystemRole defines model for TeamMember.SystemRole.
 type TeamMemberSystemRole string
+
+// TeamMemberResponseDto defines model for TeamMemberResponseDto.
+type TeamMemberResponseDto struct {
+	Email           *string                     `json:"email,omitempty"`
+	FirstName       *string                     `json:"firstName,omitempty"`
+	Id              string                      `json:"id"`
+	InheritsOrgRole *bool                       `json:"inheritsOrgRole,omitempty"`
+	JoinedAt        time.Time                   `json:"joinedAt"`
+	LastActive      *time.Time                  `json:"lastActive,omitempty"`
+	LastName        *string                     `json:"lastName,omitempty"`
+	RoleId          *string                     `json:"roleId,omitempty"`
+	RoleName        *string                     `json:"roleName,omitempty"`
+	Status          TeamMemberResponseDtoStatus `json:"status"`
+	UserId          *string                     `json:"userId,omitempty"`
+}
+
+// TeamMemberResponseDtoStatus defines model for TeamMemberResponseDto.Status.
+type TeamMemberResponseDtoStatus string
+
+// TeamMembersResponseDto defines model for TeamMembersResponseDto.
+type TeamMembersResponseDto struct {
+	Email           string    `json:"email"`
+	FirstName       string    `json:"firstName"`
+	Id              string    `json:"id"`
+	InheritsOrgRole *bool     `json:"inheritsOrgRole,omitempty"`
+	JoinedAt        time.Time `json:"joinedAt"`
+	LastName        string    `json:"lastName"`
+	RoleId          *string   `json:"roleId,omitempty"`
+	RoleName        *string   `json:"roleName,omitempty"`
+	Status          string    `json:"status"`
+}
+
+// TeamsResponseDto defines model for TeamsResponseDto.
+type TeamsResponseDto struct {
+	CreatedBy      string                   `json:"createdBy"`
+	Description    *string                  `json:"description,omitempty"`
+	Id             string                   `json:"id"`
+	Members        []TeamMembersResponseDto `json:"members"`
+	Name           string                   `json:"name"`
+	OrganizationId string                   `json:"organizationId"`
+}
+
+// TlsConfigDto defines model for TlsConfigDto.
+type TlsConfigDto struct {
+	// Enabled Example: true
+	Enabled bool `json:"enabled"`
+
+	// SecretName Example: my-service-tls
+	SecretName *string `json:"secretName,omitempty"`
+}
+
+// TokenScopeEntryDto defines model for TokenScopeEntryDto.
+type TokenScopeEntryDto struct {
+	Description string `json:"description"`
+	Key         string `json:"key"`
+	Label       string `json:"label"`
+}
+
+// TokenScopeGroupDto defines model for TokenScopeGroupDto.
+type TokenScopeGroupDto struct {
+	Group       string               `json:"group"`
+	Label       string               `json:"label"`
+	Permissions []TokenScopeEntryDto `json:"permissions"`
+}
+
+// UpdateDnsDto defines model for UpdateDnsDto.
+type UpdateDnsDto struct {
+	Records []DnsRecordDto `json:"records"`
+}
+
+// UpdateEnvironmentBindingDto defines model for UpdateEnvironmentBindingDto.
+type UpdateEnvironmentBindingDto struct {
+	// AutoDeployBranch The branch whose builds auto-deploy here (e.g. main for production); null: the service branch
+	AutoDeployBranch *string `json:"autoDeployBranch"`
+
+	// AutoDeployOnPush Auto-deploy to this environment when CI pushes a new image
+	AutoDeployOnPush *bool `json:"autoDeployOnPush,omitempty"`
+
+	// DeploymentConfig Per-environment deployment config override
+	DeploymentConfig *PartialDeploymentConfigDto `json:"deploymentConfig,omitempty"`
+}
 
 // UpdateEnvironmentDto defines model for UpdateEnvironmentDto.
 type UpdateEnvironmentDto struct {
@@ -2753,6 +4240,15 @@ type UpdateEnvironmentDtoType string
 
 // UpdateGitOpsSettingsDto defines model for UpdateGitOpsSettingsDto.
 type UpdateGitOpsSettingsDto = map[string]any
+
+// UpdateMemberRoleDto defines model for UpdateMemberRoleDto.
+type UpdateMemberRoleDto struct {
+	// InheritsOrgRole Inherit role from organization membership
+	InheritsOrgRole *bool `json:"inheritsOrgRole,omitempty"`
+
+	// RoleId Custom role ID
+	RoleId *openapi_types.UUID `json:"roleId,omitempty"`
+}
 
 // UpdateOrganizationDto defines model for UpdateOrganizationDto.
 type UpdateOrganizationDto struct {
@@ -2803,6 +4299,149 @@ type UpdateProjectDto struct {
 	TeamId *openapi_types.UUID `json:"teamId,omitempty"`
 }
 
+// UpdateRoleDto defines model for UpdateRoleDto.
+type UpdateRoleDto struct {
+	// Description Description of the role
+	//
+	// Example: Full infrastructure and deployment access
+	Description *string `json:"description,omitempty"`
+
+	// Name Name of the role
+	//
+	// Example: DevOps Engineer
+	Name *string `json:"name,omitempty"`
+
+	// Permissions Array of permission strings
+	//
+	// Example: ["projects.create","infrastructure.manage","integrations.view"]
+	Permissions *[]string `json:"permissions,omitempty"`
+}
+
+// UpdateServiceDto defines model for UpdateServiceDto.
+type UpdateServiceDto struct {
+	// BuildContext Build folder, relative to the repository root (POST /services/repository-inspection suggests it)
+	//
+	// Example: .
+	BuildContext *string `json:"buildContext,omitempty"`
+
+	// BuildDockerfile Dockerfile, relative to the build folder
+	//
+	// Example: docker/Dockerfile.api
+	BuildDockerfile *string `json:"buildDockerfile,omitempty"`
+
+	// Dependencies Backing services to declare with it, from the env file’s suggestions (DATABASE_URL → PostgreSQL). Each environment gets its own, created on the first deploy there.
+	Dependencies *[]ImportDependencyDto `json:"dependencies,omitempty"`
+
+	// DeploymentConfig Full authored deployment config. Takes precedence over the port/healthCheckPath/resources shorthand.
+	DeploymentConfig *DeploymentConfigDto `json:"deploymentConfig,omitempty"`
+
+	// Description Service description
+	//
+	// Example: Frontend web application
+	Description *string `json:"description,omitempty"`
+
+	// EnvSource A file in the repository to read the service's default variables from (`.env`, YAML, TOML or JSON). Synced right after creation.
+	EnvSource *ImportEnvSourceDto `json:"envSource,omitempty"`
+
+	// EnvValues Values for variables the file names without one, by name. Stored as the service’s defaults; a later sync of the file leaves them as set.
+	//
+	// Example: {"API_KEY":"sk_live_…"}
+	EnvValues *map[string]any `json:"envValues,omitempty"`
+
+	// HealthCheckPath HTTP path for liveness/readiness probes
+	//
+	// Example: /health
+	HealthCheckPath *string `json:"healthCheckPath,omitempty"`
+
+	// Name Service name
+	//
+	// Example: web-app
+	Name *string `json:"name,omitempty"`
+
+	// Port Port the application listens on
+	//
+	// Example: 3000
+	Port *float32 `json:"port,omitempty"`
+
+	// PortSource `detected` when the port was read from the repository (POST /services/repository-inspection); else a given port is `set`
+	PortSource *UpdateServiceDtoPortSource `json:"portSource,omitempty"`
+
+	// PreviewConfig How the service runs in workspace previews
+	PreviewConfig *ServicePreviewConfigDto `json:"previewConfig"`
+
+	// ProjectId Project ID the service belongs to
+	//
+	// Example: 123e4567-e89b-12d3-a456-426614174000
+	ProjectId *openapi_types.UUID `json:"projectId,omitempty"`
+
+	// RegistryId Container registry ID to link to this service
+	RegistryId *openapi_types.UUID `json:"registryId"`
+	Resources  *struct {
+		Limits struct {
+			Cpu    *string `json:"cpu,omitempty"`
+			Memory *string `json:"memory,omitempty"`
+		} `json:"limits"`
+		Requests struct {
+			Cpu    *string `json:"cpu,omitempty"`
+			Memory *string `json:"memory,omitempty"`
+		} `json:"requests"`
+	} `json:"resources,omitempty"`
+
+	// Status Service status
+	Status *UpdateServiceDtoStatus `json:"status,omitempty"`
+
+	// TemplateId Template ID if created from template
+	//
+	// Example: react-vite
+	TemplateId *string `json:"templateId,omitempty"`
+
+	// Type Service type
+	//
+	// Example: web
+	Type *UpdateServiceDtoType `json:"type,omitempty"`
+}
+
+// UpdateServiceDtoPortSource `detected` when the port was read from the repository (POST /services/repository-inspection); else a given port is `set`
+type UpdateServiceDtoPortSource string
+
+// UpdateServiceDtoStatus Service status
+type UpdateServiceDtoStatus string
+
+// UpdateServiceDtoType Service type
+//
+// Example: web
+type UpdateServiceDtoType string
+
+// UpdateTeamDto defines model for UpdateTeamDto.
+type UpdateTeamDto struct {
+	Description    *string `json:"description,omitempty"`
+	Name           *string `json:"name,omitempty"`
+	OrganizationId *string `json:"organizationId,omitempty"`
+}
+
+// UpsertEnvSourceDto defines model for UpsertEnvSourceDto.
+type UpsertEnvSourceDto struct {
+	// AutoSync Sync again whenever the file changes on the branch
+	AutoSync *bool `json:"autoSync,omitempty"`
+
+	// Branch Branch to read; omitted: the service's branch
+	Branch *string `json:"branch,omitempty"`
+
+	// EnvironmentId The environment whose overrides the file fills. Omitted: the service's defaults
+	EnvironmentId *openapi_types.UUID `json:"environmentId,omitempty"`
+
+	// Format `auto` goes by the file name, then by what the file looks like
+	Format *UpsertEnvSourceDtoFormat `json:"format,omitempty"`
+
+	// Path Path of the file in the repository
+	//
+	// Example: .env.example
+	Path string `json:"path"`
+}
+
+// UpsertEnvSourceDtoFormat `auto` goes by the file name, then by what the file looks like
+type UpsertEnvSourceDtoFormat string
+
 // User defines model for User.
 type User struct {
 	CreatedAt                time.Time            `json:"createdAt"`
@@ -2818,6 +4457,12 @@ type User struct {
 	TeamMemberships          []TeamMember         `json:"teamMemberships"`
 	UpdatedAt                time.Time            `json:"updatedAt"`
 	WorkspaceToolHomeResetAt *time.Time           `json:"workspaceToolHomeResetAt"`
+}
+
+// VariableValueDto defines model for VariableValueDto.
+type VariableValueDto struct {
+	Name  string `json:"name"`
+	Value string `json:"value"`
 }
 
 // VirtualMachine defines model for VirtualMachine.
@@ -2888,6 +4533,56 @@ type VirtualMachineProvider string
 // VirtualMachineStatus defines model for VirtualMachine.Status.
 type VirtualMachineStatus string
 
+// DomainsControllerRemoveDomainParams defines parameters for DomainsControllerRemoveDomain.
+type DomainsControllerRemoveDomainParams struct {
+	OrgId string `form:"orgId" json:"orgId"`
+}
+
+// DomainsControllerGetDomainParams defines parameters for DomainsControllerGetDomain.
+type DomainsControllerGetDomainParams struct {
+	OrgId string `form:"orgId" json:"orgId"`
+}
+
+// DomainsControllerGetDnsParams defines parameters for DomainsControllerGetDns.
+type DomainsControllerGetDnsParams struct {
+	OrgId string `form:"orgId" json:"orgId"`
+}
+
+// DomainsControllerUpdateDnsParams defines parameters for DomainsControllerUpdateDns.
+type DomainsControllerUpdateDnsParams struct {
+	OrgId string `form:"orgId" json:"orgId"`
+}
+
+// DomainsControllerCreateDnsRecordParams defines parameters for DomainsControllerCreateDnsRecord.
+type DomainsControllerCreateDnsRecordParams struct {
+	OrgId string `form:"orgId" json:"orgId"`
+}
+
+// DomainsControllerDeleteDnsRecordParams defines parameters for DomainsControllerDeleteDnsRecord.
+type DomainsControllerDeleteDnsRecordParams struct {
+	OrgId string `form:"orgId" json:"orgId"`
+}
+
+// DomainsControllerUpdateDnsRecordParams defines parameters for DomainsControllerUpdateDnsRecord.
+type DomainsControllerUpdateDnsRecordParams struct {
+	OrgId string `form:"orgId" json:"orgId"`
+}
+
+// DomainsControllerCheckRegistrationParams defines parameters for DomainsControllerCheckRegistration.
+type DomainsControllerCheckRegistrationParams struct {
+	OrgId string `form:"orgId" json:"orgId"`
+}
+
+// DomainsControllerRenewDomainParams defines parameters for DomainsControllerRenewDomain.
+type DomainsControllerRenewDomainParams struct {
+	OrgId string `form:"orgId" json:"orgId"`
+}
+
+// DomainsControllerVerifyDomainParams defines parameters for DomainsControllerVerifyDomain.
+type DomainsControllerVerifyDomainParams struct {
+	OrgId string `form:"orgId" json:"orgId"`
+}
+
 // EnvironmentsControllerFindAllParams defines parameters for EnvironmentsControllerFindAll.
 type EnvironmentsControllerFindAllParams struct {
 	// ProjectId Filter by project ID
@@ -2912,6 +4607,59 @@ type ProjectsControllerFindAllParams struct {
 	// TeamId Filter to projects owned by a specific team
 	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
 }
+
+// ServicesControllerFindAllParams defines parameters for ServicesControllerFindAll.
+type ServicesControllerFindAllParams struct {
+	// ProjectId Filter by project ID
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// EnvironmentId Filter by deployment-target environment ID
+	EnvironmentId *string `form:"environmentId,omitempty" json:"environmentId,omitempty"`
+
+	// ClusterId Filter by cluster ID
+	ClusterId *string `form:"clusterId,omitempty" json:"clusterId,omitempty"`
+}
+
+// ServicesControllerRemoveParams defines parameters for ServicesControllerRemove.
+type ServicesControllerRemoveParams struct {
+	// DeleteRepo Also delete the linked GitHub repository
+	DeleteRepo *bool `form:"deleteRepo,omitempty" json:"deleteRepo,omitempty"`
+}
+
+// ServiceVariablesControllerInspectServiceParams defines parameters for ServiceVariablesControllerInspectService.
+type ServiceVariablesControllerInspectServiceParams struct {
+	Ref any `form:"ref,omitempty" json:"ref,omitempty"`
+}
+
+// ServiceVariablesControllerViewParams defines parameters for ServiceVariablesControllerView.
+type ServiceVariablesControllerViewParams struct {
+	// EnvironmentId Also return what is in effect there (needs override access)
+	EnvironmentId any `form:"environmentId,omitempty" json:"environmentId,omitempty"`
+}
+
+// DomainsControllerCheckAvailabilityJSONRequestBody defines body for DomainsControllerCheckAvailability for application/json ContentType.
+type DomainsControllerCheckAvailabilityJSONRequestBody = CheckAvailabilityDto
+
+// DomainsControllerConnectDomainJSONRequestBody defines body for DomainsControllerConnectDomain for application/json ContentType.
+type DomainsControllerConnectDomainJSONRequestBody = ConnectDomainDto
+
+// DomainsControllerImportDomainsJSONRequestBody defines body for DomainsControllerImportDomains for application/json ContentType.
+type DomainsControllerImportDomainsJSONRequestBody = ImportDomainsDto
+
+// DomainsControllerRegisterDomainJSONRequestBody defines body for DomainsControllerRegisterDomain for application/json ContentType.
+type DomainsControllerRegisterDomainJSONRequestBody = RegisterDomainDto
+
+// DomainsControllerUpdateDnsJSONRequestBody defines body for DomainsControllerUpdateDns for application/json ContentType.
+type DomainsControllerUpdateDnsJSONRequestBody = UpdateDnsDto
+
+// DomainsControllerCreateDnsRecordJSONRequestBody defines body for DomainsControllerCreateDnsRecord for application/json ContentType.
+type DomainsControllerCreateDnsRecordJSONRequestBody = DnsRecordDto
+
+// DomainsControllerUpdateDnsRecordJSONRequestBody defines body for DomainsControllerUpdateDnsRecord for application/json ContentType.
+type DomainsControllerUpdateDnsRecordJSONRequestBody = DnsRecordDto
+
+// DomainsControllerRenewDomainJSONRequestBody defines body for DomainsControllerRenewDomain for application/json ContentType.
+type DomainsControllerRenewDomainJSONRequestBody = RenewDomainDto
 
 // EnvironmentsControllerCreateJSONRequestBody defines body for EnvironmentsControllerCreate for application/json ContentType.
 type EnvironmentsControllerCreateJSONRequestBody = CreateEnvironmentDto
@@ -2940,6 +4688,12 @@ type OrganizationsControllerInviteMemberJSONRequestBody = InviteOrganizationMemb
 // OrganizationsControllerUpdateMemberRoleJSONRequestBody defines body for OrganizationsControllerUpdateMemberRole for application/json ContentType.
 type OrganizationsControllerUpdateMemberRoleJSONRequestBody = UpdateOrganizationMemberRoleDto
 
+// RolesControllerCreateJSONRequestBody defines body for RolesControllerCreate for application/json ContentType.
+type RolesControllerCreateJSONRequestBody = CreateRoleDto
+
+// RolesControllerUpdateJSONRequestBody defines body for RolesControllerUpdate for application/json ContentType.
+type RolesControllerUpdateJSONRequestBody = UpdateRoleDto
+
 // OrganizationSecurityControllerSetPolicyJSONRequestBody defines body for OrganizationSecurityControllerSetPolicy for application/json ContentType.
 type OrganizationSecurityControllerSetPolicyJSONRequestBody = OrganizationSecurityPolicyDto
 
@@ -2954,6 +4708,81 @@ type ProjectsControllerCloneJSONRequestBody = CloneProjectDto
 
 // ProjectsControllerAssignTeamJSONRequestBody defines body for ProjectsControllerAssignTeam for application/json ContentType.
 type ProjectsControllerAssignTeamJSONRequestBody = AssignProjectTeamDto
+
+// ServicesControllerCreateJSONRequestBody defines body for ServicesControllerCreate for application/json ContentType.
+type ServicesControllerCreateJSONRequestBody = CreateServiceDto
+
+// ServiceVariablesControllerDiscoverJSONRequestBody defines body for ServiceVariablesControllerDiscover for application/json ContentType.
+type ServiceVariablesControllerDiscoverJSONRequestBody = RepositoryRefDto
+
+// ServiceVariablesControllerPreviewJSONRequestBody defines body for ServiceVariablesControllerPreview for application/json ContentType.
+type ServiceVariablesControllerPreviewJSONRequestBody = PreviewEnvFileDto
+
+// ServiceVariablesControllerInspectRepositoryJSONRequestBody defines body for ServiceVariablesControllerInspectRepository for application/json ContentType.
+type ServiceVariablesControllerInspectRepositoryJSONRequestBody = InspectRepositoryDto
+
+// ServicesControllerUpdateJSONRequestBody defines body for ServicesControllerUpdate for application/json ContentType.
+type ServicesControllerUpdateJSONRequestBody = UpdateServiceDto
+
+// ServicesControllerUpdateConfigJSONRequestBody defines body for ServicesControllerUpdateConfig for application/json ContentType.
+type ServicesControllerUpdateConfigJSONRequestBody = DeploymentConfigDto
+
+// ServiceVariablesControllerUpsertSourceJSONRequestBody defines body for ServiceVariablesControllerUpsertSource for application/json ContentType.
+type ServiceVariablesControllerUpsertSourceJSONRequestBody = UpsertEnvSourceDto
+
+// ServicesControllerAttachEnvironmentJSONRequestBody defines body for ServicesControllerAttachEnvironment for application/json ContentType.
+type ServicesControllerAttachEnvironmentJSONRequestBody = AttachEnvironmentDto
+
+// ServicesControllerUpdateEnvironmentJSONRequestBody defines body for ServicesControllerUpdateEnvironment for application/json ContentType.
+type ServicesControllerUpdateEnvironmentJSONRequestBody = UpdateEnvironmentBindingDto
+
+// ServicesControllerForkRepositoryJSONRequestBody defines body for ServicesControllerForkRepository for application/json ContentType.
+type ServicesControllerForkRepositoryJSONRequestBody = ForkServiceRepositoryDto
+
+// ServiceVariablesControllerSetPreviewOnlyJSONRequestBody defines body for ServiceVariablesControllerSetPreviewOnly for application/json ContentType.
+type ServiceVariablesControllerSetPreviewOnlyJSONRequestBody = SetPreviewVariableDto
+
+// ServiceVariablesControllerSetDefaultJSONRequestBody defines body for ServiceVariablesControllerSetDefault for application/json ContentType.
+type ServiceVariablesControllerSetDefaultJSONRequestBody = SetVariableDto
+
+// ServiceVariablesControllerSetSourceJSONRequestBody defines body for ServiceVariablesControllerSetSource for application/json ContentType.
+type ServiceVariablesControllerSetSourceJSONRequestBody = SetVariableSourceDto
+
+// ServiceVariablesControllerSetOverrideJSONRequestBody defines body for ServiceVariablesControllerSetOverride for application/json ContentType.
+type ServiceVariablesControllerSetOverrideJSONRequestBody = SetVariableDto
+
+// ServiceVariablesControllerApplyPasteJSONRequestBody defines body for ServiceVariablesControllerApplyPaste for application/json ContentType.
+type ServiceVariablesControllerApplyPasteJSONRequestBody = ApplyPastedVariablesDto
+
+// ServiceVariablesControllerPreviewPasteJSONRequestBody defines body for ServiceVariablesControllerPreviewPaste for application/json ContentType.
+type ServiceVariablesControllerPreviewPasteJSONRequestBody = PasteVariablesDto
+
+// ServiceVariablesControllerSetPreviewJSONRequestBody defines body for ServiceVariablesControllerSetPreview for application/json ContentType.
+type ServiceVariablesControllerSetPreviewJSONRequestBody = SetPreviewVariableDto
+
+// TeamsControllerCreateJSONRequestBody defines body for TeamsControllerCreate for application/json ContentType.
+type TeamsControllerCreateJSONRequestBody = CreateTeamDto
+
+// TeamsControllerAcceptTeamInvitationJSONRequestBody defines body for TeamsControllerAcceptTeamInvitation for application/json ContentType.
+type TeamsControllerAcceptTeamInvitationJSONRequestBody = AcceptTeamInvitationDto
+
+// TeamsControllerDeclineTeamInvitationJSONRequestBody defines body for TeamsControllerDeclineTeamInvitation for application/json ContentType.
+type TeamsControllerDeclineTeamInvitationJSONRequestBody = DeclineTeamInvitationDto
+
+// TeamsControllerUpdateJSONRequestBody defines body for TeamsControllerUpdate for application/json ContentType.
+type TeamsControllerUpdateJSONRequestBody = UpdateTeamDto
+
+// TeamsControllerAddMemberJSONRequestBody defines body for TeamsControllerAddMember for application/json ContentType.
+type TeamsControllerAddMemberJSONRequestBody = AddTeamMemberDto
+
+// TeamsControllerInviteMemberJSONRequestBody defines body for TeamsControllerInviteMember for application/json ContentType.
+type TeamsControllerInviteMemberJSONRequestBody = InviteMemberDto
+
+// TeamsControllerUpdateMemberRoleJSONRequestBody defines body for TeamsControllerUpdateMemberRole for application/json ContentType.
+type TeamsControllerUpdateMemberRoleJSONRequestBody = UpdateMemberRoleDto
+
+// ApiTokensControllerCreateTokenJSONRequestBody defines body for ApiTokensControllerCreateToken for application/json ContentType.
+type ApiTokensControllerCreateTokenJSONRequestBody = CreateApiTokenDto
 
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
@@ -3028,6 +4857,153 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 
 // The interface specification for the client above.
 type ClientInterface interface {
+
+	// DomainsControllerListDomains List all domains for an organization
+	//
+	// Corresponds with GET /api/v1/domains/organizations/{orgId} (the `DomainsControllerListDomains` operationId).
+	DomainsControllerListDomains(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerCheckAvailabilityWithBody Check domain name availability and pricing
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/check (the `DomainsControllerCheckAvailability` operationId).
+	DomainsControllerCheckAvailabilityWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerCheckAvailability Check domain name availability and pricing
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/check (the `DomainsControllerCheckAvailability` operationId).
+	DomainsControllerCheckAvailability(ctx context.Context, orgId string, body DomainsControllerCheckAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerConnectDomainWithBody Connect an existing domain (returns verification TXT record)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/connect (the `DomainsControllerConnectDomain` operationId).
+	DomainsControllerConnectDomainWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerConnectDomain Connect an existing domain (returns verification TXT record)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/connect (the `DomainsControllerConnectDomain` operationId).
+	DomainsControllerConnectDomain(ctx context.Context, orgId string, body DomainsControllerConnectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerImportDomainsWithBody Import domains from the connected Cloudflare account (verified by the zone)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/import (the `DomainsControllerImportDomains` operationId).
+	DomainsControllerImportDomainsWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerImportDomains Import domains from the connected Cloudflare account (verified by the zone)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/import (the `DomainsControllerImportDomains` operationId).
+	DomainsControllerImportDomains(ctx context.Context, orgId string, body DomainsControllerImportDomainsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerRegisterDomainWithBody Purchase and register a new domain
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/register (the `DomainsControllerRegisterDomain` operationId).
+	DomainsControllerRegisterDomainWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerRegisterDomain Purchase and register a new domain
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/register (the `DomainsControllerRegisterDomain` operationId).
+	DomainsControllerRegisterDomain(ctx context.Context, orgId string, body DomainsControllerRegisterDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerRemoveDomain Remove a domain from the organization
+	//
+	// Corresponds with DELETE /api/v1/domains/{id} (the `DomainsControllerRemoveDomain` operationId).
+	DomainsControllerRemoveDomain(ctx context.Context, id string, params *DomainsControllerRemoveDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerGetDomain Get a single domain
+	//
+	// Corresponds with GET /api/v1/domains/{id} (the `DomainsControllerGetDomain` operationId).
+	DomainsControllerGetDomain(ctx context.Context, id string, params *DomainsControllerGetDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerGetDns Get DNS records for a domain
+	//
+	// Corresponds with GET /api/v1/domains/{id}/dns (the `DomainsControllerGetDns` operationId).
+	DomainsControllerGetDns(ctx context.Context, id string, params *DomainsControllerGetDnsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerUpdateDnsWithBody Update DNS records for a domain (full replace)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/domains/{id}/dns (the `DomainsControllerUpdateDns` operationId).
+	DomainsControllerUpdateDnsWithBody(ctx context.Context, id string, params *DomainsControllerUpdateDnsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerUpdateDns Update DNS records for a domain (full replace)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/domains/{id}/dns (the `DomainsControllerUpdateDns` operationId).
+	DomainsControllerUpdateDns(ctx context.Context, id string, params *DomainsControllerUpdateDnsParams, body DomainsControllerUpdateDnsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerCreateDnsRecordWithBody Add one DNS record
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/domains/{id}/dns/records (the `DomainsControllerCreateDnsRecord` operationId).
+	DomainsControllerCreateDnsRecordWithBody(ctx context.Context, id string, params *DomainsControllerCreateDnsRecordParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerCreateDnsRecord Add one DNS record
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/domains/{id}/dns/records (the `DomainsControllerCreateDnsRecord` operationId).
+	DomainsControllerCreateDnsRecord(ctx context.Context, id string, params *DomainsControllerCreateDnsRecordParams, body DomainsControllerCreateDnsRecordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerDeleteDnsRecord Delete one DNS record
+	//
+	// Corresponds with DELETE /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerDeleteDnsRecord` operationId).
+	DomainsControllerDeleteDnsRecord(ctx context.Context, id string, recordId string, params *DomainsControllerDeleteDnsRecordParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerUpdateDnsRecordWithBody Change one DNS record
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerUpdateDnsRecord` operationId).
+	DomainsControllerUpdateDnsRecordWithBody(ctx context.Context, id string, recordId string, params *DomainsControllerUpdateDnsRecordParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerUpdateDnsRecord Change one DNS record
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerUpdateDnsRecord` operationId).
+	DomainsControllerUpdateDnsRecord(ctx context.Context, id string, recordId string, params *DomainsControllerUpdateDnsRecordParams, body DomainsControllerUpdateDnsRecordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerCheckRegistration Ask Cloudflare again how a registration is going
+	//
+	// Corresponds with POST /api/v1/domains/{id}/registration/check (the `DomainsControllerCheckRegistration` operationId).
+	DomainsControllerCheckRegistration(ctx context.Context, id string, params *DomainsControllerCheckRegistrationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerRenewDomainWithBody Renew a purchased domain
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/domains/{id}/renew (the `DomainsControllerRenewDomain` operationId).
+	DomainsControllerRenewDomainWithBody(ctx context.Context, id string, params *DomainsControllerRenewDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerRenewDomain Renew a purchased domain
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/domains/{id}/renew (the `DomainsControllerRenewDomain` operationId).
+	DomainsControllerRenewDomain(ctx context.Context, id string, params *DomainsControllerRenewDomainParams, body DomainsControllerRenewDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsControllerVerifyDomain Verify domain ownership via TXT record
+	//
+	// Corresponds with POST /api/v1/domains/{id}/verify (the `DomainsControllerVerifyDomain` operationId).
+	DomainsControllerVerifyDomain(ctx context.Context, id string, params *DomainsControllerVerifyDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EnvironmentsControllerFindAll Get all environments
 	//
@@ -3268,6 +5244,64 @@ type ClientInterface interface {
 	// Corresponds with POST /api/v1/organizations/{organizationId}/members/{memberId}/suspend (the `OrganizationsControllerSuspendMember` operationId).
 	OrganizationsControllerSuspendMember(ctx context.Context, organizationId string, memberId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// RolesControllerFindAll Get all roles for an organization
+	//
+	// Corresponds with GET /api/v1/organizations/{organizationId}/roles (the `RolesControllerFindAll` operationId).
+	RolesControllerFindAll(ctx context.Context, organizationId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RolesControllerCreateWithBody Create a new custom role
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/organizations/{organizationId}/roles (the `RolesControllerCreate` operationId).
+	RolesControllerCreateWithBody(ctx context.Context, organizationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RolesControllerCreate Create a new custom role
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/organizations/{organizationId}/roles (the `RolesControllerCreate` operationId).
+	RolesControllerCreate(ctx context.Context, organizationId string, body RolesControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RolesControllerGetTemplates Get default role templates
+	//
+	// Corresponds with GET /api/v1/organizations/{organizationId}/roles/templates (the `RolesControllerGetTemplates` operationId).
+	RolesControllerGetTemplates(ctx context.Context, organizationId any, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RolesControllerRemove Delete a custom role
+	//
+	// Corresponds with DELETE /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerRemove` operationId).
+	RolesControllerRemove(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RolesControllerFindOne Get a specific role
+	//
+	// Corresponds with GET /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerFindOne` operationId).
+	RolesControllerFindOne(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RolesControllerUpdateWithBody Update a custom role
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerUpdate` operationId).
+	RolesControllerUpdateWithBody(ctx context.Context, organizationId string, roleId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RolesControllerUpdate Update a custom role
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerUpdate` operationId).
+	RolesControllerUpdate(ctx context.Context, organizationId string, roleId string, body RolesControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RolesControllerDuplicate Duplicate an existing role
+	//
+	// Corresponds with POST /api/v1/organizations/{organizationId}/roles/{roleId}/duplicate (the `RolesControllerDuplicate` operationId).
+	RolesControllerDuplicate(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RolesControllerGetRoleUsage Get role usage statistics
+	//
+	// Corresponds with GET /api/v1/organizations/{organizationId}/roles/{roleId}/usage (the `RolesControllerGetRoleUsage` operationId).
+	RolesControllerGetRoleUsage(ctx context.Context, organizationId any, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OrganizationSecurityControllerGetPolicy Get the organization's security policy
 	//
 	// Corresponds with GET /api/v1/organizations/{organizationId}/security (the `OrganizationSecurityControllerGetPolicy` operationId).
@@ -3286,6 +5320,11 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/v1/organizations/{organizationId}/security (the `OrganizationSecurityControllerSetPolicy` operationId).
 	OrganizationSecurityControllerSetPolicy(ctx context.Context, organizationId string, body OrganizationSecurityControllerSetPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PermissionsControllerGetPermissionMetadata Get all available permissions with metadata
+	//
+	// Corresponds with GET /api/v1/permissions/metadata (the `PermissionsControllerGetPermissionMetadata` operationId).
+	PermissionsControllerGetPermissionMetadata(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProjectsControllerFindAll Get all projects
 	//
@@ -3367,6 +5406,904 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /api/v1/projects/{id}/team (the `ProjectsControllerAssignTeam` operationId).
 	ProjectsControllerAssignTeam(ctx context.Context, id string, body ProjectsControllerAssignTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerFindAll Get all services
+	//
+	// Corresponds with GET /api/v1/services (the `ServicesControllerFindAll` operationId).
+	ServicesControllerFindAll(ctx context.Context, params *ServicesControllerFindAllParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerCreateWithBody Create a new service
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/services (the `ServicesControllerCreate` operationId).
+	ServicesControllerCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerCreate Create a new service
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/services (the `ServicesControllerCreate` operationId).
+	ServicesControllerCreate(ctx context.Context, body ServicesControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerDiscoverWithBody Environment files in a repository, most likely first
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/services/env-sources/discover (the `ServiceVariablesControllerDiscover` operationId).
+	ServiceVariablesControllerDiscoverWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerDiscover Environment files in a repository, most likely first
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/services/env-sources/discover (the `ServiceVariablesControllerDiscover` operationId).
+	ServiceVariablesControllerDiscover(ctx context.Context, body ServiceVariablesControllerDiscoverJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerPreviewWithBody The variables a file names and which have values (names only)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/services/env-sources/preview (the `ServiceVariablesControllerPreview` operationId).
+	ServiceVariablesControllerPreviewWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerPreview The variables a file names and which have values (names only)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/services/env-sources/preview (the `ServiceVariablesControllerPreview` operationId).
+	ServiceVariablesControllerPreview(ctx context.Context, body ServiceVariablesControllerPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerInspectRepositoryWithBody What a repository says about building a service: its Dockerfiles, port and build risks
+	//
+	// Read before a service is imported, to fill in its build settings and port: every Dockerfile, best first (named like the service, at the root), the port its image exposes or its start script uses, and what will trip a build (SSH mounts, tests in the build).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/services/repository-inspection (the `ServiceVariablesControllerInspectRepository` operationId).
+	ServiceVariablesControllerInspectRepositoryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerInspectRepository What a repository says about building a service: its Dockerfiles, port and build risks
+	//
+	// Read before a service is imported, to fill in its build settings and port: every Dockerfile, best first (named like the service, at the root), the port its image exposes or its start script uses, and what will trip a build (SSH mounts, tests in the build).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/services/repository-inspection (the `ServiceVariablesControllerInspectRepository` operationId).
+	ServiceVariablesControllerInspectRepository(ctx context.Context, body ServiceVariablesControllerInspectRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerRemove Delete a service
+	//
+	// Corresponds with DELETE /api/v1/services/{id} (the `ServicesControllerRemove` operationId).
+	ServicesControllerRemove(ctx context.Context, id string, params *ServicesControllerRemoveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerFindOne Get service by ID
+	//
+	// Corresponds with GET /api/v1/services/{id} (the `ServicesControllerFindOne` operationId).
+	ServicesControllerFindOne(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerUpdateWithBody Update a service
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/services/{id} (the `ServicesControllerUpdate` operationId).
+	ServicesControllerUpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerUpdate Update a service
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/services/{id} (the `ServicesControllerUpdate` operationId).
+	ServicesControllerUpdate(ctx context.Context, id string, body ServicesControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerUpdateConfigWithBody Author a service's base deployment config (port, probes, resources)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/services/{id}/config (the `ServicesControllerUpdateConfig` operationId).
+	ServicesControllerUpdateConfigWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerUpdateConfig Author a service's base deployment config (port, probes, resources)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/services/{id}/config (the `ServicesControllerUpdateConfig` operationId).
+	ServicesControllerUpdateConfig(ctx context.Context, id string, body ServicesControllerUpdateConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerListSources Files the service's variables are read from, and how the last sync went
+	//
+	// Corresponds with GET /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerListSources` operationId).
+	ServiceVariablesControllerListSources(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerUpsertSourceWithBody Read the defaults (or one environment's overrides) from a file, and sync it now
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerUpsertSource` operationId).
+	ServiceVariablesControllerUpsertSourceWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerUpsertSource Read the defaults (or one environment's overrides) from a file, and sync it now
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerUpsertSource` operationId).
+	ServiceVariablesControllerUpsertSource(ctx context.Context, id string, body ServiceVariablesControllerUpsertSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerDeleteSource Stop reading from a file (variables it wrote stay)
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/env-sources/{sourceId} (the `ServiceVariablesControllerDeleteSource` operationId).
+	ServiceVariablesControllerDeleteSource(ctx context.Context, id string, sourceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerSyncSource Read the file again now
+	//
+	// Corresponds with POST /api/v1/services/{id}/env-sources/{sourceId}/sync (the `ServiceVariablesControllerSyncSource` operationId).
+	ServiceVariablesControllerSyncSource(ctx context.Context, id string, sourceId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerListEnvironments List a service's deployment-target environments
+	//
+	// Corresponds with GET /api/v1/services/{id}/environments (the `ServicesControllerListEnvironments` operationId).
+	ServicesControllerListEnvironments(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerAttachEnvironmentWithBody Attach a service to an environment (deployment target)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/services/{id}/environments (the `ServicesControllerAttachEnvironment` operationId).
+	ServicesControllerAttachEnvironmentWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerAttachEnvironment Attach a service to an environment (deployment target)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/services/{id}/environments (the `ServicesControllerAttachEnvironment` operationId).
+	ServicesControllerAttachEnvironment(ctx context.Context, id string, body ServicesControllerAttachEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerDetachEnvironment Detach a service from an environment
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerDetachEnvironment` operationId).
+	ServicesControllerDetachEnvironment(ctx context.Context, id string, environmentId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerUpdateEnvironmentWithBody Update a deployment-target binding (auto-deploy, config override)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerUpdateEnvironment` operationId).
+	ServicesControllerUpdateEnvironmentWithBody(ctx context.Context, id string, environmentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerUpdateEnvironment Update a deployment-target binding (auto-deploy, config override)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerUpdateEnvironment` operationId).
+	ServicesControllerUpdateEnvironment(ctx context.Context, id string, environmentId string, body ServicesControllerUpdateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerForkRepositoryWithBody Fork the service's GitHub repo and re-point the service at the fork (make independent)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/services/{id}/fork-repository (the `ServicesControllerForkRepository` operationId).
+	ServicesControllerForkRepositoryWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerForkRepository Fork the service's GitHub repo and re-point the service at the fork (make independent)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/services/{id}/fork-repository (the `ServicesControllerForkRepository` operationId).
+	ServicesControllerForkRepository(ctx context.Context, id string, body ServicesControllerForkRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerClearPreviewOnly Previews get a variable that is not a credential as the environment does again
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerClearPreviewOnly` operationId).
+	ServiceVariablesControllerClearPreviewOnly(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerSetPreviewOnlyWithBody Give previews their own value of a variable that is not a credential, or leave it out of them
+	//
+	// For those who make previews but may not manage variables (a workspace editor’s agent): a port, a relative API path, a feature flag. Refused for names that read like credentials and values that carry a password; those need the Secret permission (`variables/previews/:name`).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerSetPreviewOnly` operationId).
+	ServiceVariablesControllerSetPreviewOnlyWithBody(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerSetPreviewOnly Give previews their own value of a variable that is not a credential, or leave it out of them
+	//
+	// For those who make previews but may not manage variables (a workspace editor’s agent): a port, a relative API path, a feature flag. Refused for names that read like credentials and values that carry a password; those need the Secret permission (`variables/previews/:name`).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerSetPreviewOnly` operationId).
+	ServiceVariablesControllerSetPreviewOnly(ctx context.Context, id string, name string, body ServiceVariablesControllerSetPreviewOnlyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerRepo The service's repository, ready to clone
+	//
+	// The single-service form of a workspace’s /repos. Carries the slug the platform addresses this repository by, so a checkout made from it is one local agent mode recognises. The URL is returned exactly as configured and never carries credentials.
+	//
+	// Corresponds with GET /api/v1/services/{id}/repo (the `ServicesControllerRepo` operationId).
+	ServicesControllerRepo(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerInspectService What a service's repository says about building it
+	//
+	// Its Dockerfiles (best first), whether the one in its build settings is there, the port the app listens on, and build risks. At `ref`, else the service’s branch.
+	//
+	// Corresponds with GET /api/v1/services/{id}/repository-inspection (the `ServiceVariablesControllerInspectService` operationId).
+	ServiceVariablesControllerInspectService(ctx context.Context, id string, params *ServiceVariablesControllerInspectServiceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerView The service's default variables, and which environments override them
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables (the `ServiceVariablesControllerView` operationId).
+	ServiceVariablesControllerView(ctx context.Context, id string, params *ServiceVariablesControllerViewParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerDeleteDefault Delete a default (overrides of it stay)
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerDeleteDefault` operationId).
+	ServiceVariablesControllerDeleteDefault(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerSetDefaultWithBody Set a default (creates it if new)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerSetDefault` operationId).
+	ServiceVariablesControllerSetDefaultWithBody(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerSetDefault Set a default (creates it if new)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerSetDefault` operationId).
+	ServiceVariablesControllerSetDefault(ctx context.Context, id string, name string, body ServiceVariablesControllerSetDefaultJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerSetSourceWithBody Set where a variable takes its value from: its stored value, a dependency or a linked service
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name}/source (the `ServiceVariablesControllerSetSource` operationId).
+	ServiceVariablesControllerSetSourceWithBody(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerSetSource Set where a variable takes its value from: its stored value, a dependency or a linked service
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name}/source (the `ServiceVariablesControllerSetSource` operationId).
+	ServiceVariablesControllerSetSource(ctx context.Context, id string, name string, body ServiceVariablesControllerSetSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerDefaultValue Reveal a default's value (audited)
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables/defaults/{name}/value (the `ServiceVariablesControllerDefaultValue` operationId).
+	ServiceVariablesControllerDefaultValue(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerDeleteOverride Remove an override: the environment gets the default again
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerDeleteOverride` operationId).
+	ServiceVariablesControllerDeleteOverride(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerSetOverrideWithBody Override a variable in one environment
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerSetOverride` operationId).
+	ServiceVariablesControllerSetOverrideWithBody(ctx context.Context, id string, environmentId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerSetOverride Override a variable in one environment
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerSetOverride` operationId).
+	ServiceVariablesControllerSetOverride(ctx context.Context, id string, environmentId string, name string, body ServiceVariablesControllerSetOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerPromote Make an environment's value the default for every environment
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name}/promote (the `ServiceVariablesControllerPromote` operationId).
+	ServiceVariablesControllerPromote(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerOverrideValue Reveal an environment override's value (audited)
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name}/value (the `ServiceVariablesControllerOverrideValue` operationId).
+	ServiceVariablesControllerOverrideValue(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerLinkImpact What one of the service's links does to its variables: the stored values it stands in for, which come back when it's removed, and others that point at the service it calls. Names only.
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables/links/{linkId}/impact (the `ServiceVariablesControllerLinkImpact` operationId).
+	ServiceVariablesControllerLinkImpact(ctx context.Context, id string, linkId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerApplyPasteWithBody Set the chosen pasted variables (new or changed ones only)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/paste (the `ServiceVariablesControllerApplyPaste` operationId).
+	ServiceVariablesControllerApplyPasteWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerApplyPaste Set the chosen pasted variables (new or changed ones only)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/paste (the `ServiceVariablesControllerApplyPaste` operationId).
+	ServiceVariablesControllerApplyPaste(ctx context.Context, id string, body ServiceVariablesControllerApplyPasteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerPreviewPasteWithBody What pasting this text would set: each variable new, changed, the same or skipped (names only)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/paste/preview (the `ServiceVariablesControllerPreviewPaste` operationId).
+	ServiceVariablesControllerPreviewPasteWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerPreviewPaste What pasting this text would set: each variable new, changed, the same or skipped (names only)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/paste/preview (the `ServiceVariablesControllerPreviewPaste` operationId).
+	ServiceVariablesControllerPreviewPaste(ctx context.Context, id string, body ServiceVariablesControllerPreviewPasteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerDeletePreview Previews get the variable as the environment does again
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerDeletePreview` operationId).
+	ServiceVariablesControllerDeletePreview(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerSetPreviewWithBody Give workspace previews their own value of a variable, or leave it out of them
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerSetPreview` operationId).
+	ServiceVariablesControllerSetPreviewWithBody(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerSetPreview Give workspace previews their own value of a variable, or leave it out of them
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerSetPreview` operationId).
+	ServiceVariablesControllerSetPreview(ctx context.Context, id string, name string, body ServiceVariablesControllerSetPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerPreviewValue Reveal a variable's preview value (audited)
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables/previews/{name}/value (the `ServiceVariablesControllerPreviewValue` operationId).
+	ServiceVariablesControllerPreviewValue(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerDismissSuggestion Stop suggesting a dependency for this service (key `kind:PREFIX`, from the variables view)
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/suggestions/{key}/dismiss (the `ServiceVariablesControllerDismissSuggestion` operationId).
+	ServiceVariablesControllerDismissSuggestion(ctx context.Context, id string, key string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceVariablesControllerWiring The service's variables by name and how they are wired (dependencies, links, suggestions, preview settings), without environment overrides
+	//
+	// Names only, under the Dependency permission rather than Secret: for those (and agents) who wire services but may not reveal values. Workspace editor tokens can read it.
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables/wiring (the `ServiceVariablesControllerWiring` operationId).
+	ServiceVariablesControllerWiring(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServicesControllerRegenerateWebhookSecret Generate or regenerate the CI/CD webhook secret for a service (one-time reveal)
+	//
+	// Corresponds with POST /api/v1/services/{id}/webhook/regenerate (the `ServicesControllerRegenerateWebhookSecret` operationId).
+	ServicesControllerRegenerateWebhookSecret(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerCreateWithBody performs a POST /api/v1/teams (the `TeamsControllerCreate` operationId) request,
+	// with any type of body and a specified content type.
+	TeamsControllerCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerCreate performs a POST /api/v1/teams (the `TeamsControllerCreate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	TeamsControllerCreate(ctx context.Context, body TeamsControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerAcceptTeamInvitationWithBody Accept a team invitation
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/teams/invitations/accept (the `TeamsControllerAcceptTeamInvitation` operationId).
+	TeamsControllerAcceptTeamInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerAcceptTeamInvitation Accept a team invitation
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/teams/invitations/accept (the `TeamsControllerAcceptTeamInvitation` operationId).
+	TeamsControllerAcceptTeamInvitation(ctx context.Context, body TeamsControllerAcceptTeamInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerDeclineTeamInvitationWithBody Decline a team invitation (public)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/teams/invitations/decline (the `TeamsControllerDeclineTeamInvitation` operationId).
+	TeamsControllerDeclineTeamInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerDeclineTeamInvitation Decline a team invitation (public)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/teams/invitations/decline (the `TeamsControllerDeclineTeamInvitation` operationId).
+	TeamsControllerDeclineTeamInvitation(ctx context.Context, body TeamsControllerDeclineTeamInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerGetTeamInvitationByToken Get team invitation details by token (public)
+	//
+	// Corresponds with GET /api/v1/teams/invitations/{token} (the `TeamsControllerGetTeamInvitationByToken` operationId).
+	TeamsControllerGetTeamInvitationByToken(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerFindAll performs a GET /api/v1/teams/{organizationId} (the `TeamsControllerFindAll` operationId) request.
+	TeamsControllerFindAll(ctx context.Context, organizationId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerRemove performs a DELETE /api/v1/teams/{organizationId}/{id} (the `TeamsControllerRemove` operationId) request.
+	TeamsControllerRemove(ctx context.Context, organizationId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerFindOne performs a GET /api/v1/teams/{organizationId}/{id} (the `TeamsControllerFindOne` operationId) request.
+	TeamsControllerFindOne(ctx context.Context, organizationId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerUpdateWithBody performs a PATCH /api/v1/teams/{organizationId}/{id} (the `TeamsControllerUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	TeamsControllerUpdateWithBody(ctx context.Context, organizationId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerUpdate performs a PATCH /api/v1/teams/{organizationId}/{id} (the `TeamsControllerUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	TeamsControllerUpdate(ctx context.Context, organizationId string, id string, body TeamsControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerGetTeamInvitations Get all pending team invitations
+	//
+	// Corresponds with GET /api/v1/teams/{organizationId}/{teamId}/invitations (the `TeamsControllerGetTeamInvitations` operationId).
+	TeamsControllerGetTeamInvitations(ctx context.Context, organizationId string, teamId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerRevokeInvitation Revoke a pending invitation
+	//
+	// Corresponds with DELETE /api/v1/teams/{organizationId}/{teamId}/invitations/{invitationId} (the `TeamsControllerRevokeInvitation` operationId).
+	TeamsControllerRevokeInvitation(ctx context.Context, organizationId string, teamId string, invitationId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerResendInvitation Resend a pending invitation
+	//
+	// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/invitations/{invitationId}/resend (the `TeamsControllerResendInvitation` operationId).
+	TeamsControllerResendInvitation(ctx context.Context, organizationId string, teamId string, invitationId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerGetTeamMembers Get all team members
+	//
+	// Corresponds with GET /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerGetTeamMembers` operationId).
+	TeamsControllerGetTeamMembers(ctx context.Context, organizationId string, teamId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerAddMemberWithBody Add an existing org member directly to the team
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerAddMember` operationId).
+	TeamsControllerAddMemberWithBody(ctx context.Context, organizationId string, teamId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerAddMember Add an existing org member directly to the team
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerAddMember` operationId).
+	TeamsControllerAddMember(ctx context.Context, organizationId string, teamId string, body TeamsControllerAddMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerInviteMemberWithBody Invite a new member to the team
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members/invite (the `TeamsControllerInviteMember` operationId).
+	TeamsControllerInviteMemberWithBody(ctx context.Context, organizationId string, teamId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerInviteMember Invite a new member to the team
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members/invite (the `TeamsControllerInviteMember` operationId).
+	TeamsControllerInviteMember(ctx context.Context, organizationId string, teamId string, body TeamsControllerInviteMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerRemoveMember Remove a member from the team
+	//
+	// Corresponds with DELETE /api/v1/teams/{organizationId}/{teamId}/members/{memberId} (the `TeamsControllerRemoveMember` operationId).
+	TeamsControllerRemoveMember(ctx context.Context, organizationId string, teamId string, memberId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerUpdateMemberRoleWithBody Update a team member's role
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/teams/{organizationId}/{teamId}/members/{memberId}/role (the `TeamsControllerUpdateMemberRole` operationId).
+	TeamsControllerUpdateMemberRoleWithBody(ctx context.Context, organizationId string, teamId string, memberId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TeamsControllerUpdateMemberRole Update a team member's role
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/teams/{organizationId}/{teamId}/members/{memberId}/role (the `TeamsControllerUpdateMemberRole` operationId).
+	TeamsControllerUpdateMemberRole(ctx context.Context, organizationId string, teamId string, memberId string, body TeamsControllerUpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApiTokensControllerListTokens List the current user's API tokens
+	//
+	// Corresponds with GET /api/v1/users/me/api-tokens (the `ApiTokensControllerListTokens` operationId).
+	ApiTokensControllerListTokens(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApiTokensControllerCreateTokenWithBody Create a new API token
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/users/me/api-tokens (the `ApiTokensControllerCreateToken` operationId).
+	ApiTokensControllerCreateTokenWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApiTokensControllerCreateToken Create a new API token
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/users/me/api-tokens (the `ApiTokensControllerCreateToken` operationId).
+	ApiTokensControllerCreateToken(ctx context.Context, body ApiTokensControllerCreateTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApiTokensControllerGetAvailableScopes Get available token scopes for token creation
+	//
+	// Corresponds with GET /api/v1/users/me/api-tokens/scopes (the `ApiTokensControllerGetAvailableScopes` operationId).
+	ApiTokensControllerGetAvailableScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApiTokensControllerRevokeToken Revoke an API token
+	//
+	// Corresponds with DELETE /api/v1/users/me/api-tokens/{tokenId} (the `ApiTokensControllerRevokeToken` operationId).
+	ApiTokensControllerRevokeToken(ctx context.Context, tokenId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+// DomainsControllerListDomains List all domains for an organization
+//
+// Corresponds with GET /api/v1/domains/organizations/{orgId} (the `DomainsControllerListDomains` operationId).
+func (c *Client) DomainsControllerListDomains(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerListDomainsRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerCheckAvailabilityWithBody Check domain name availability and pricing
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/check (the `DomainsControllerCheckAvailability` operationId).
+func (c *Client) DomainsControllerCheckAvailabilityWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerCheckAvailabilityRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerCheckAvailability Check domain name availability and pricing
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/check (the `DomainsControllerCheckAvailability` operationId).
+func (c *Client) DomainsControllerCheckAvailability(ctx context.Context, orgId string, body DomainsControllerCheckAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerCheckAvailabilityRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerConnectDomainWithBody Connect an existing domain (returns verification TXT record)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/connect (the `DomainsControllerConnectDomain` operationId).
+func (c *Client) DomainsControllerConnectDomainWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerConnectDomainRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerConnectDomain Connect an existing domain (returns verification TXT record)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/connect (the `DomainsControllerConnectDomain` operationId).
+func (c *Client) DomainsControllerConnectDomain(ctx context.Context, orgId string, body DomainsControllerConnectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerConnectDomainRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerImportDomainsWithBody Import domains from the connected Cloudflare account (verified by the zone)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/import (the `DomainsControllerImportDomains` operationId).
+func (c *Client) DomainsControllerImportDomainsWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerImportDomainsRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerImportDomains Import domains from the connected Cloudflare account (verified by the zone)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/import (the `DomainsControllerImportDomains` operationId).
+func (c *Client) DomainsControllerImportDomains(ctx context.Context, orgId string, body DomainsControllerImportDomainsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerImportDomainsRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerRegisterDomainWithBody Purchase and register a new domain
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/register (the `DomainsControllerRegisterDomain` operationId).
+func (c *Client) DomainsControllerRegisterDomainWithBody(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerRegisterDomainRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerRegisterDomain Purchase and register a new domain
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/register (the `DomainsControllerRegisterDomain` operationId).
+func (c *Client) DomainsControllerRegisterDomain(ctx context.Context, orgId string, body DomainsControllerRegisterDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerRegisterDomainRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerRemoveDomain Remove a domain from the organization
+//
+// Corresponds with DELETE /api/v1/domains/{id} (the `DomainsControllerRemoveDomain` operationId).
+func (c *Client) DomainsControllerRemoveDomain(ctx context.Context, id string, params *DomainsControllerRemoveDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerRemoveDomainRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerGetDomain Get a single domain
+//
+// Corresponds with GET /api/v1/domains/{id} (the `DomainsControllerGetDomain` operationId).
+func (c *Client) DomainsControllerGetDomain(ctx context.Context, id string, params *DomainsControllerGetDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerGetDomainRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerGetDns Get DNS records for a domain
+//
+// Corresponds with GET /api/v1/domains/{id}/dns (the `DomainsControllerGetDns` operationId).
+func (c *Client) DomainsControllerGetDns(ctx context.Context, id string, params *DomainsControllerGetDnsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerGetDnsRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerUpdateDnsWithBody Update DNS records for a domain (full replace)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/domains/{id}/dns (the `DomainsControllerUpdateDns` operationId).
+func (c *Client) DomainsControllerUpdateDnsWithBody(ctx context.Context, id string, params *DomainsControllerUpdateDnsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerUpdateDnsRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerUpdateDns Update DNS records for a domain (full replace)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/domains/{id}/dns (the `DomainsControllerUpdateDns` operationId).
+func (c *Client) DomainsControllerUpdateDns(ctx context.Context, id string, params *DomainsControllerUpdateDnsParams, body DomainsControllerUpdateDnsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerUpdateDnsRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerCreateDnsRecordWithBody Add one DNS record
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/domains/{id}/dns/records (the `DomainsControllerCreateDnsRecord` operationId).
+func (c *Client) DomainsControllerCreateDnsRecordWithBody(ctx context.Context, id string, params *DomainsControllerCreateDnsRecordParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerCreateDnsRecordRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerCreateDnsRecord Add one DNS record
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/domains/{id}/dns/records (the `DomainsControllerCreateDnsRecord` operationId).
+func (c *Client) DomainsControllerCreateDnsRecord(ctx context.Context, id string, params *DomainsControllerCreateDnsRecordParams, body DomainsControllerCreateDnsRecordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerCreateDnsRecordRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerDeleteDnsRecord Delete one DNS record
+//
+// Corresponds with DELETE /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerDeleteDnsRecord` operationId).
+func (c *Client) DomainsControllerDeleteDnsRecord(ctx context.Context, id string, recordId string, params *DomainsControllerDeleteDnsRecordParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerDeleteDnsRecordRequest(c.Server, id, recordId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerUpdateDnsRecordWithBody Change one DNS record
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerUpdateDnsRecord` operationId).
+func (c *Client) DomainsControllerUpdateDnsRecordWithBody(ctx context.Context, id string, recordId string, params *DomainsControllerUpdateDnsRecordParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerUpdateDnsRecordRequestWithBody(c.Server, id, recordId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerUpdateDnsRecord Change one DNS record
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerUpdateDnsRecord` operationId).
+func (c *Client) DomainsControllerUpdateDnsRecord(ctx context.Context, id string, recordId string, params *DomainsControllerUpdateDnsRecordParams, body DomainsControllerUpdateDnsRecordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerUpdateDnsRecordRequest(c.Server, id, recordId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerCheckRegistration Ask Cloudflare again how a registration is going
+//
+// Corresponds with POST /api/v1/domains/{id}/registration/check (the `DomainsControllerCheckRegistration` operationId).
+func (c *Client) DomainsControllerCheckRegistration(ctx context.Context, id string, params *DomainsControllerCheckRegistrationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerCheckRegistrationRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerRenewDomainWithBody Renew a purchased domain
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/domains/{id}/renew (the `DomainsControllerRenewDomain` operationId).
+func (c *Client) DomainsControllerRenewDomainWithBody(ctx context.Context, id string, params *DomainsControllerRenewDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerRenewDomainRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerRenewDomain Renew a purchased domain
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/domains/{id}/renew (the `DomainsControllerRenewDomain` operationId).
+func (c *Client) DomainsControllerRenewDomain(ctx context.Context, id string, params *DomainsControllerRenewDomainParams, body DomainsControllerRenewDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerRenewDomainRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsControllerVerifyDomain Verify domain ownership via TXT record
+//
+// Corresponds with POST /api/v1/domains/{id}/verify (the `DomainsControllerVerifyDomain` operationId).
+func (c *Client) DomainsControllerVerifyDomain(ctx context.Context, id string, params *DomainsControllerVerifyDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsControllerVerifyDomainRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 // EnvironmentsControllerFindAll Get all environments
@@ -3998,6 +6935,164 @@ func (c *Client) OrganizationsControllerSuspendMember(ctx context.Context, organ
 	return c.Client.Do(req)
 }
 
+// RolesControllerFindAll Get all roles for an organization
+//
+// Corresponds with GET /api/v1/organizations/{organizationId}/roles (the `RolesControllerFindAll` operationId).
+func (c *Client) RolesControllerFindAll(ctx context.Context, organizationId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRolesControllerFindAllRequest(c.Server, organizationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RolesControllerCreateWithBody Create a new custom role
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/organizations/{organizationId}/roles (the `RolesControllerCreate` operationId).
+func (c *Client) RolesControllerCreateWithBody(ctx context.Context, organizationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRolesControllerCreateRequestWithBody(c.Server, organizationId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RolesControllerCreate Create a new custom role
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/organizations/{organizationId}/roles (the `RolesControllerCreate` operationId).
+func (c *Client) RolesControllerCreate(ctx context.Context, organizationId string, body RolesControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRolesControllerCreateRequest(c.Server, organizationId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RolesControllerGetTemplates Get default role templates
+//
+// Corresponds with GET /api/v1/organizations/{organizationId}/roles/templates (the `RolesControllerGetTemplates` operationId).
+func (c *Client) RolesControllerGetTemplates(ctx context.Context, organizationId any, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRolesControllerGetTemplatesRequest(c.Server, organizationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RolesControllerRemove Delete a custom role
+//
+// Corresponds with DELETE /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerRemove` operationId).
+func (c *Client) RolesControllerRemove(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRolesControllerRemoveRequest(c.Server, organizationId, roleId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RolesControllerFindOne Get a specific role
+//
+// Corresponds with GET /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerFindOne` operationId).
+func (c *Client) RolesControllerFindOne(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRolesControllerFindOneRequest(c.Server, organizationId, roleId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RolesControllerUpdateWithBody Update a custom role
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerUpdate` operationId).
+func (c *Client) RolesControllerUpdateWithBody(ctx context.Context, organizationId string, roleId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRolesControllerUpdateRequestWithBody(c.Server, organizationId, roleId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RolesControllerUpdate Update a custom role
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerUpdate` operationId).
+func (c *Client) RolesControllerUpdate(ctx context.Context, organizationId string, roleId string, body RolesControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRolesControllerUpdateRequest(c.Server, organizationId, roleId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RolesControllerDuplicate Duplicate an existing role
+//
+// Corresponds with POST /api/v1/organizations/{organizationId}/roles/{roleId}/duplicate (the `RolesControllerDuplicate` operationId).
+func (c *Client) RolesControllerDuplicate(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRolesControllerDuplicateRequest(c.Server, organizationId, roleId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RolesControllerGetRoleUsage Get role usage statistics
+//
+// Corresponds with GET /api/v1/organizations/{organizationId}/roles/{roleId}/usage (the `RolesControllerGetRoleUsage` operationId).
+func (c *Client) RolesControllerGetRoleUsage(ctx context.Context, organizationId any, roleId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRolesControllerGetRoleUsageRequest(c.Server, organizationId, roleId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // OrganizationSecurityControllerGetPolicy Get the organization's security policy
 //
 // Corresponds with GET /api/v1/organizations/{organizationId}/security (the `OrganizationSecurityControllerGetPolicy` operationId).
@@ -4037,6 +7132,21 @@ func (c *Client) OrganizationSecurityControllerSetPolicyWithBody(ctx context.Con
 // Corresponds with PUT /api/v1/organizations/{organizationId}/security (the `OrganizationSecurityControllerSetPolicy` operationId).
 func (c *Client) OrganizationSecurityControllerSetPolicy(ctx context.Context, organizationId string, body OrganizationSecurityControllerSetPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationSecurityControllerSetPolicyRequest(c.Server, organizationId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PermissionsControllerGetPermissionMetadata Get all available permissions with metadata
+//
+// Corresponds with GET /api/v1/permissions/metadata (the `PermissionsControllerGetPermissionMetadata` operationId).
+func (c *Client) PermissionsControllerGetPermissionMetadata(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPermissionsControllerGetPermissionMetadataRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -4256,6 +7366,2235 @@ func (c *Client) ProjectsControllerAssignTeam(ctx context.Context, id string, bo
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+// ServicesControllerFindAll Get all services
+//
+// Corresponds with GET /api/v1/services (the `ServicesControllerFindAll` operationId).
+func (c *Client) ServicesControllerFindAll(ctx context.Context, params *ServicesControllerFindAllParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerFindAllRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerCreateWithBody Create a new service
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/services (the `ServicesControllerCreate` operationId).
+func (c *Client) ServicesControllerCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerCreate Create a new service
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/services (the `ServicesControllerCreate` operationId).
+func (c *Client) ServicesControllerCreate(ctx context.Context, body ServicesControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerDiscoverWithBody Environment files in a repository, most likely first
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/services/env-sources/discover (the `ServiceVariablesControllerDiscover` operationId).
+func (c *Client) ServiceVariablesControllerDiscoverWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerDiscoverRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerDiscover Environment files in a repository, most likely first
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/services/env-sources/discover (the `ServiceVariablesControllerDiscover` operationId).
+func (c *Client) ServiceVariablesControllerDiscover(ctx context.Context, body ServiceVariablesControllerDiscoverJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerDiscoverRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerPreviewWithBody The variables a file names and which have values (names only)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/services/env-sources/preview (the `ServiceVariablesControllerPreview` operationId).
+func (c *Client) ServiceVariablesControllerPreviewWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerPreviewRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerPreview The variables a file names and which have values (names only)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/services/env-sources/preview (the `ServiceVariablesControllerPreview` operationId).
+func (c *Client) ServiceVariablesControllerPreview(ctx context.Context, body ServiceVariablesControllerPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerPreviewRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerInspectRepositoryWithBody What a repository says about building a service: its Dockerfiles, port and build risks
+//
+// Read before a service is imported, to fill in its build settings and port: every Dockerfile, best first (named like the service, at the root), the port its image exposes or its start script uses, and what will trip a build (SSH mounts, tests in the build).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/services/repository-inspection (the `ServiceVariablesControllerInspectRepository` operationId).
+func (c *Client) ServiceVariablesControllerInspectRepositoryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerInspectRepositoryRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerInspectRepository What a repository says about building a service: its Dockerfiles, port and build risks
+//
+// Read before a service is imported, to fill in its build settings and port: every Dockerfile, best first (named like the service, at the root), the port its image exposes or its start script uses, and what will trip a build (SSH mounts, tests in the build).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/services/repository-inspection (the `ServiceVariablesControllerInspectRepository` operationId).
+func (c *Client) ServiceVariablesControllerInspectRepository(ctx context.Context, body ServiceVariablesControllerInspectRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerInspectRepositoryRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerRemove Delete a service
+//
+// Corresponds with DELETE /api/v1/services/{id} (the `ServicesControllerRemove` operationId).
+func (c *Client) ServicesControllerRemove(ctx context.Context, id string, params *ServicesControllerRemoveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerRemoveRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerFindOne Get service by ID
+//
+// Corresponds with GET /api/v1/services/{id} (the `ServicesControllerFindOne` operationId).
+func (c *Client) ServicesControllerFindOne(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerFindOneRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerUpdateWithBody Update a service
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/services/{id} (the `ServicesControllerUpdate` operationId).
+func (c *Client) ServicesControllerUpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerUpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerUpdate Update a service
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/services/{id} (the `ServicesControllerUpdate` operationId).
+func (c *Client) ServicesControllerUpdate(ctx context.Context, id string, body ServicesControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerUpdateRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerUpdateConfigWithBody Author a service's base deployment config (port, probes, resources)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/services/{id}/config (the `ServicesControllerUpdateConfig` operationId).
+func (c *Client) ServicesControllerUpdateConfigWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerUpdateConfigRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerUpdateConfig Author a service's base deployment config (port, probes, resources)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/services/{id}/config (the `ServicesControllerUpdateConfig` operationId).
+func (c *Client) ServicesControllerUpdateConfig(ctx context.Context, id string, body ServicesControllerUpdateConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerUpdateConfigRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerListSources Files the service's variables are read from, and how the last sync went
+//
+// Corresponds with GET /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerListSources` operationId).
+func (c *Client) ServiceVariablesControllerListSources(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerListSourcesRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerUpsertSourceWithBody Read the defaults (or one environment's overrides) from a file, and sync it now
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerUpsertSource` operationId).
+func (c *Client) ServiceVariablesControllerUpsertSourceWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerUpsertSourceRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerUpsertSource Read the defaults (or one environment's overrides) from a file, and sync it now
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerUpsertSource` operationId).
+func (c *Client) ServiceVariablesControllerUpsertSource(ctx context.Context, id string, body ServiceVariablesControllerUpsertSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerUpsertSourceRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerDeleteSource Stop reading from a file (variables it wrote stay)
+//
+// Corresponds with DELETE /api/v1/services/{id}/env-sources/{sourceId} (the `ServiceVariablesControllerDeleteSource` operationId).
+func (c *Client) ServiceVariablesControllerDeleteSource(ctx context.Context, id string, sourceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerDeleteSourceRequest(c.Server, id, sourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerSyncSource Read the file again now
+//
+// Corresponds with POST /api/v1/services/{id}/env-sources/{sourceId}/sync (the `ServiceVariablesControllerSyncSource` operationId).
+func (c *Client) ServiceVariablesControllerSyncSource(ctx context.Context, id string, sourceId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerSyncSourceRequest(c.Server, id, sourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerListEnvironments List a service's deployment-target environments
+//
+// Corresponds with GET /api/v1/services/{id}/environments (the `ServicesControllerListEnvironments` operationId).
+func (c *Client) ServicesControllerListEnvironments(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerListEnvironmentsRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerAttachEnvironmentWithBody Attach a service to an environment (deployment target)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/services/{id}/environments (the `ServicesControllerAttachEnvironment` operationId).
+func (c *Client) ServicesControllerAttachEnvironmentWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerAttachEnvironmentRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerAttachEnvironment Attach a service to an environment (deployment target)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/services/{id}/environments (the `ServicesControllerAttachEnvironment` operationId).
+func (c *Client) ServicesControllerAttachEnvironment(ctx context.Context, id string, body ServicesControllerAttachEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerAttachEnvironmentRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerDetachEnvironment Detach a service from an environment
+//
+// Corresponds with DELETE /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerDetachEnvironment` operationId).
+func (c *Client) ServicesControllerDetachEnvironment(ctx context.Context, id string, environmentId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerDetachEnvironmentRequest(c.Server, id, environmentId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerUpdateEnvironmentWithBody Update a deployment-target binding (auto-deploy, config override)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerUpdateEnvironment` operationId).
+func (c *Client) ServicesControllerUpdateEnvironmentWithBody(ctx context.Context, id string, environmentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerUpdateEnvironmentRequestWithBody(c.Server, id, environmentId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerUpdateEnvironment Update a deployment-target binding (auto-deploy, config override)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerUpdateEnvironment` operationId).
+func (c *Client) ServicesControllerUpdateEnvironment(ctx context.Context, id string, environmentId string, body ServicesControllerUpdateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerUpdateEnvironmentRequest(c.Server, id, environmentId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerForkRepositoryWithBody Fork the service's GitHub repo and re-point the service at the fork (make independent)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/services/{id}/fork-repository (the `ServicesControllerForkRepository` operationId).
+func (c *Client) ServicesControllerForkRepositoryWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerForkRepositoryRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerForkRepository Fork the service's GitHub repo and re-point the service at the fork (make independent)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/services/{id}/fork-repository (the `ServicesControllerForkRepository` operationId).
+func (c *Client) ServicesControllerForkRepository(ctx context.Context, id string, body ServicesControllerForkRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerForkRepositoryRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerClearPreviewOnly Previews get a variable that is not a credential as the environment does again
+//
+// Corresponds with DELETE /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerClearPreviewOnly` operationId).
+func (c *Client) ServiceVariablesControllerClearPreviewOnly(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerClearPreviewOnlyRequest(c.Server, id, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerSetPreviewOnlyWithBody Give previews their own value of a variable that is not a credential, or leave it out of them
+//
+// For those who make previews but may not manage variables (a workspace editor’s agent): a port, a relative API path, a feature flag. Refused for names that read like credentials and values that carry a password; those need the Secret permission (`variables/previews/:name`).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerSetPreviewOnly` operationId).
+func (c *Client) ServiceVariablesControllerSetPreviewOnlyWithBody(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerSetPreviewOnlyRequestWithBody(c.Server, id, name, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerSetPreviewOnly Give previews their own value of a variable that is not a credential, or leave it out of them
+//
+// For those who make previews but may not manage variables (a workspace editor’s agent): a port, a relative API path, a feature flag. Refused for names that read like credentials and values that carry a password; those need the Secret permission (`variables/previews/:name`).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerSetPreviewOnly` operationId).
+func (c *Client) ServiceVariablesControllerSetPreviewOnly(ctx context.Context, id string, name string, body ServiceVariablesControllerSetPreviewOnlyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerSetPreviewOnlyRequest(c.Server, id, name, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerRepo The service's repository, ready to clone
+//
+// The single-service form of a workspace’s /repos. Carries the slug the platform addresses this repository by, so a checkout made from it is one local agent mode recognises. The URL is returned exactly as configured and never carries credentials.
+//
+// Corresponds with GET /api/v1/services/{id}/repo (the `ServicesControllerRepo` operationId).
+func (c *Client) ServicesControllerRepo(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerRepoRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerInspectService What a service's repository says about building it
+//
+// Its Dockerfiles (best first), whether the one in its build settings is there, the port the app listens on, and build risks. At `ref`, else the service’s branch.
+//
+// Corresponds with GET /api/v1/services/{id}/repository-inspection (the `ServiceVariablesControllerInspectService` operationId).
+func (c *Client) ServiceVariablesControllerInspectService(ctx context.Context, id string, params *ServiceVariablesControllerInspectServiceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerInspectServiceRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerView The service's default variables, and which environments override them
+//
+// Corresponds with GET /api/v1/services/{id}/variables (the `ServiceVariablesControllerView` operationId).
+func (c *Client) ServiceVariablesControllerView(ctx context.Context, id string, params *ServiceVariablesControllerViewParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerViewRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerDeleteDefault Delete a default (overrides of it stay)
+//
+// Corresponds with DELETE /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerDeleteDefault` operationId).
+func (c *Client) ServiceVariablesControllerDeleteDefault(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerDeleteDefaultRequest(c.Server, id, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerSetDefaultWithBody Set a default (creates it if new)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerSetDefault` operationId).
+func (c *Client) ServiceVariablesControllerSetDefaultWithBody(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerSetDefaultRequestWithBody(c.Server, id, name, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerSetDefault Set a default (creates it if new)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerSetDefault` operationId).
+func (c *Client) ServiceVariablesControllerSetDefault(ctx context.Context, id string, name string, body ServiceVariablesControllerSetDefaultJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerSetDefaultRequest(c.Server, id, name, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerSetSourceWithBody Set where a variable takes its value from: its stored value, a dependency or a linked service
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name}/source (the `ServiceVariablesControllerSetSource` operationId).
+func (c *Client) ServiceVariablesControllerSetSourceWithBody(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerSetSourceRequestWithBody(c.Server, id, name, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerSetSource Set where a variable takes its value from: its stored value, a dependency or a linked service
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name}/source (the `ServiceVariablesControllerSetSource` operationId).
+func (c *Client) ServiceVariablesControllerSetSource(ctx context.Context, id string, name string, body ServiceVariablesControllerSetSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerSetSourceRequest(c.Server, id, name, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerDefaultValue Reveal a default's value (audited)
+//
+// Corresponds with GET /api/v1/services/{id}/variables/defaults/{name}/value (the `ServiceVariablesControllerDefaultValue` operationId).
+func (c *Client) ServiceVariablesControllerDefaultValue(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerDefaultValueRequest(c.Server, id, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerDeleteOverride Remove an override: the environment gets the default again
+//
+// Corresponds with DELETE /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerDeleteOverride` operationId).
+func (c *Client) ServiceVariablesControllerDeleteOverride(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerDeleteOverrideRequest(c.Server, id, environmentId, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerSetOverrideWithBody Override a variable in one environment
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerSetOverride` operationId).
+func (c *Client) ServiceVariablesControllerSetOverrideWithBody(ctx context.Context, id string, environmentId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerSetOverrideRequestWithBody(c.Server, id, environmentId, name, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerSetOverride Override a variable in one environment
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerSetOverride` operationId).
+func (c *Client) ServiceVariablesControllerSetOverride(ctx context.Context, id string, environmentId string, name string, body ServiceVariablesControllerSetOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerSetOverrideRequest(c.Server, id, environmentId, name, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerPromote Make an environment's value the default for every environment
+//
+// Corresponds with POST /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name}/promote (the `ServiceVariablesControllerPromote` operationId).
+func (c *Client) ServiceVariablesControllerPromote(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerPromoteRequest(c.Server, id, environmentId, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerOverrideValue Reveal an environment override's value (audited)
+//
+// Corresponds with GET /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name}/value (the `ServiceVariablesControllerOverrideValue` operationId).
+func (c *Client) ServiceVariablesControllerOverrideValue(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerOverrideValueRequest(c.Server, id, environmentId, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerLinkImpact What one of the service's links does to its variables: the stored values it stands in for, which come back when it's removed, and others that point at the service it calls. Names only.
+//
+// Corresponds with GET /api/v1/services/{id}/variables/links/{linkId}/impact (the `ServiceVariablesControllerLinkImpact` operationId).
+func (c *Client) ServiceVariablesControllerLinkImpact(ctx context.Context, id string, linkId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerLinkImpactRequest(c.Server, id, linkId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerApplyPasteWithBody Set the chosen pasted variables (new or changed ones only)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/services/{id}/variables/paste (the `ServiceVariablesControllerApplyPaste` operationId).
+func (c *Client) ServiceVariablesControllerApplyPasteWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerApplyPasteRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerApplyPaste Set the chosen pasted variables (new or changed ones only)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/services/{id}/variables/paste (the `ServiceVariablesControllerApplyPaste` operationId).
+func (c *Client) ServiceVariablesControllerApplyPaste(ctx context.Context, id string, body ServiceVariablesControllerApplyPasteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerApplyPasteRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerPreviewPasteWithBody What pasting this text would set: each variable new, changed, the same or skipped (names only)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/services/{id}/variables/paste/preview (the `ServiceVariablesControllerPreviewPaste` operationId).
+func (c *Client) ServiceVariablesControllerPreviewPasteWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerPreviewPasteRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerPreviewPaste What pasting this text would set: each variable new, changed, the same or skipped (names only)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/services/{id}/variables/paste/preview (the `ServiceVariablesControllerPreviewPaste` operationId).
+func (c *Client) ServiceVariablesControllerPreviewPaste(ctx context.Context, id string, body ServiceVariablesControllerPreviewPasteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerPreviewPasteRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerDeletePreview Previews get the variable as the environment does again
+//
+// Corresponds with DELETE /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerDeletePreview` operationId).
+func (c *Client) ServiceVariablesControllerDeletePreview(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerDeletePreviewRequest(c.Server, id, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerSetPreviewWithBody Give workspace previews their own value of a variable, or leave it out of them
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerSetPreview` operationId).
+func (c *Client) ServiceVariablesControllerSetPreviewWithBody(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerSetPreviewRequestWithBody(c.Server, id, name, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerSetPreview Give workspace previews their own value of a variable, or leave it out of them
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerSetPreview` operationId).
+func (c *Client) ServiceVariablesControllerSetPreview(ctx context.Context, id string, name string, body ServiceVariablesControllerSetPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerSetPreviewRequest(c.Server, id, name, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerPreviewValue Reveal a variable's preview value (audited)
+//
+// Corresponds with GET /api/v1/services/{id}/variables/previews/{name}/value (the `ServiceVariablesControllerPreviewValue` operationId).
+func (c *Client) ServiceVariablesControllerPreviewValue(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerPreviewValueRequest(c.Server, id, name)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerDismissSuggestion Stop suggesting a dependency for this service (key `kind:PREFIX`, from the variables view)
+//
+// Corresponds with POST /api/v1/services/{id}/variables/suggestions/{key}/dismiss (the `ServiceVariablesControllerDismissSuggestion` operationId).
+func (c *Client) ServiceVariablesControllerDismissSuggestion(ctx context.Context, id string, key string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerDismissSuggestionRequest(c.Server, id, key)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceVariablesControllerWiring The service's variables by name and how they are wired (dependencies, links, suggestions, preview settings), without environment overrides
+//
+// Names only, under the Dependency permission rather than Secret: for those (and agents) who wire services but may not reveal values. Workspace editor tokens can read it.
+//
+// Corresponds with GET /api/v1/services/{id}/variables/wiring (the `ServiceVariablesControllerWiring` operationId).
+func (c *Client) ServiceVariablesControllerWiring(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceVariablesControllerWiringRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServicesControllerRegenerateWebhookSecret Generate or regenerate the CI/CD webhook secret for a service (one-time reveal)
+//
+// Corresponds with POST /api/v1/services/{id}/webhook/regenerate (the `ServicesControllerRegenerateWebhookSecret` operationId).
+func (c *Client) ServicesControllerRegenerateWebhookSecret(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServicesControllerRegenerateWebhookSecretRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerCreateWithBody performs a POST /api/v1/teams (the `TeamsControllerCreate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) TeamsControllerCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerCreate performs a POST /api/v1/teams (the `TeamsControllerCreate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) TeamsControllerCreate(ctx context.Context, body TeamsControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerAcceptTeamInvitationWithBody Accept a team invitation
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/teams/invitations/accept (the `TeamsControllerAcceptTeamInvitation` operationId).
+func (c *Client) TeamsControllerAcceptTeamInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerAcceptTeamInvitationRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerAcceptTeamInvitation Accept a team invitation
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/teams/invitations/accept (the `TeamsControllerAcceptTeamInvitation` operationId).
+func (c *Client) TeamsControllerAcceptTeamInvitation(ctx context.Context, body TeamsControllerAcceptTeamInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerAcceptTeamInvitationRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerDeclineTeamInvitationWithBody Decline a team invitation (public)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/teams/invitations/decline (the `TeamsControllerDeclineTeamInvitation` operationId).
+func (c *Client) TeamsControllerDeclineTeamInvitationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerDeclineTeamInvitationRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerDeclineTeamInvitation Decline a team invitation (public)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/teams/invitations/decline (the `TeamsControllerDeclineTeamInvitation` operationId).
+func (c *Client) TeamsControllerDeclineTeamInvitation(ctx context.Context, body TeamsControllerDeclineTeamInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerDeclineTeamInvitationRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerGetTeamInvitationByToken Get team invitation details by token (public)
+//
+// Corresponds with GET /api/v1/teams/invitations/{token} (the `TeamsControllerGetTeamInvitationByToken` operationId).
+func (c *Client) TeamsControllerGetTeamInvitationByToken(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerGetTeamInvitationByTokenRequest(c.Server, token)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerFindAll performs a GET /api/v1/teams/{organizationId} (the `TeamsControllerFindAll` operationId) request.
+func (c *Client) TeamsControllerFindAll(ctx context.Context, organizationId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerFindAllRequest(c.Server, organizationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerRemove performs a DELETE /api/v1/teams/{organizationId}/{id} (the `TeamsControllerRemove` operationId) request.
+func (c *Client) TeamsControllerRemove(ctx context.Context, organizationId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerRemoveRequest(c.Server, organizationId, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerFindOne performs a GET /api/v1/teams/{organizationId}/{id} (the `TeamsControllerFindOne` operationId) request.
+func (c *Client) TeamsControllerFindOne(ctx context.Context, organizationId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerFindOneRequest(c.Server, organizationId, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerUpdateWithBody performs a PATCH /api/v1/teams/{organizationId}/{id} (the `TeamsControllerUpdate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) TeamsControllerUpdateWithBody(ctx context.Context, organizationId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerUpdateRequestWithBody(c.Server, organizationId, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerUpdate performs a PATCH /api/v1/teams/{organizationId}/{id} (the `TeamsControllerUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) TeamsControllerUpdate(ctx context.Context, organizationId string, id string, body TeamsControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerUpdateRequest(c.Server, organizationId, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerGetTeamInvitations Get all pending team invitations
+//
+// Corresponds with GET /api/v1/teams/{organizationId}/{teamId}/invitations (the `TeamsControllerGetTeamInvitations` operationId).
+func (c *Client) TeamsControllerGetTeamInvitations(ctx context.Context, organizationId string, teamId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerGetTeamInvitationsRequest(c.Server, organizationId, teamId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerRevokeInvitation Revoke a pending invitation
+//
+// Corresponds with DELETE /api/v1/teams/{organizationId}/{teamId}/invitations/{invitationId} (the `TeamsControllerRevokeInvitation` operationId).
+func (c *Client) TeamsControllerRevokeInvitation(ctx context.Context, organizationId string, teamId string, invitationId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerRevokeInvitationRequest(c.Server, organizationId, teamId, invitationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerResendInvitation Resend a pending invitation
+//
+// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/invitations/{invitationId}/resend (the `TeamsControllerResendInvitation` operationId).
+func (c *Client) TeamsControllerResendInvitation(ctx context.Context, organizationId string, teamId string, invitationId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerResendInvitationRequest(c.Server, organizationId, teamId, invitationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerGetTeamMembers Get all team members
+//
+// Corresponds with GET /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerGetTeamMembers` operationId).
+func (c *Client) TeamsControllerGetTeamMembers(ctx context.Context, organizationId string, teamId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerGetTeamMembersRequest(c.Server, organizationId, teamId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerAddMemberWithBody Add an existing org member directly to the team
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerAddMember` operationId).
+func (c *Client) TeamsControllerAddMemberWithBody(ctx context.Context, organizationId string, teamId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerAddMemberRequestWithBody(c.Server, organizationId, teamId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerAddMember Add an existing org member directly to the team
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerAddMember` operationId).
+func (c *Client) TeamsControllerAddMember(ctx context.Context, organizationId string, teamId string, body TeamsControllerAddMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerAddMemberRequest(c.Server, organizationId, teamId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerInviteMemberWithBody Invite a new member to the team
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members/invite (the `TeamsControllerInviteMember` operationId).
+func (c *Client) TeamsControllerInviteMemberWithBody(ctx context.Context, organizationId string, teamId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerInviteMemberRequestWithBody(c.Server, organizationId, teamId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerInviteMember Invite a new member to the team
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members/invite (the `TeamsControllerInviteMember` operationId).
+func (c *Client) TeamsControllerInviteMember(ctx context.Context, organizationId string, teamId string, body TeamsControllerInviteMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerInviteMemberRequest(c.Server, organizationId, teamId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerRemoveMember Remove a member from the team
+//
+// Corresponds with DELETE /api/v1/teams/{organizationId}/{teamId}/members/{memberId} (the `TeamsControllerRemoveMember` operationId).
+func (c *Client) TeamsControllerRemoveMember(ctx context.Context, organizationId string, teamId string, memberId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerRemoveMemberRequest(c.Server, organizationId, teamId, memberId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerUpdateMemberRoleWithBody Update a team member's role
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/teams/{organizationId}/{teamId}/members/{memberId}/role (the `TeamsControllerUpdateMemberRole` operationId).
+func (c *Client) TeamsControllerUpdateMemberRoleWithBody(ctx context.Context, organizationId string, teamId string, memberId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerUpdateMemberRoleRequestWithBody(c.Server, organizationId, teamId, memberId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TeamsControllerUpdateMemberRole Update a team member's role
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/teams/{organizationId}/{teamId}/members/{memberId}/role (the `TeamsControllerUpdateMemberRole` operationId).
+func (c *Client) TeamsControllerUpdateMemberRole(ctx context.Context, organizationId string, teamId string, memberId string, body TeamsControllerUpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTeamsControllerUpdateMemberRoleRequest(c.Server, organizationId, teamId, memberId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiTokensControllerListTokens List the current user's API tokens
+//
+// Corresponds with GET /api/v1/users/me/api-tokens (the `ApiTokensControllerListTokens` operationId).
+func (c *Client) ApiTokensControllerListTokens(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiTokensControllerListTokensRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiTokensControllerCreateTokenWithBody Create a new API token
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/users/me/api-tokens (the `ApiTokensControllerCreateToken` operationId).
+func (c *Client) ApiTokensControllerCreateTokenWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiTokensControllerCreateTokenRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiTokensControllerCreateToken Create a new API token
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/users/me/api-tokens (the `ApiTokensControllerCreateToken` operationId).
+func (c *Client) ApiTokensControllerCreateToken(ctx context.Context, body ApiTokensControllerCreateTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiTokensControllerCreateTokenRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiTokensControllerGetAvailableScopes Get available token scopes for token creation
+//
+// Corresponds with GET /api/v1/users/me/api-tokens/scopes (the `ApiTokensControllerGetAvailableScopes` operationId).
+func (c *Client) ApiTokensControllerGetAvailableScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiTokensControllerGetAvailableScopesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiTokensControllerRevokeToken Revoke an API token
+//
+// Corresponds with DELETE /api/v1/users/me/api-tokens/{tokenId} (the `ApiTokensControllerRevokeToken` operationId).
+func (c *Client) ApiTokensControllerRevokeToken(ctx context.Context, tokenId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiTokensControllerRevokeTokenRequest(c.Server, tokenId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// NewDomainsControllerListDomainsRequest constructs an http.Request for the DomainsControllerListDomains method
+func NewDomainsControllerListDomainsRequest(server string, orgId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/organizations/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDomainsControllerCheckAvailabilityRequest calls the generic DomainsControllerCheckAvailability builder with application/json body
+func NewDomainsControllerCheckAvailabilityRequest(server string, orgId string, body DomainsControllerCheckAvailabilityJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsControllerCheckAvailabilityRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewDomainsControllerCheckAvailabilityRequestWithBody constructs an http.Request for the DomainsControllerCheckAvailability method, with any body, and a specified content type
+func NewDomainsControllerCheckAvailabilityRequestWithBody(server string, orgId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/organizations/" + pathParam0 + "/check"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsControllerConnectDomainRequest calls the generic DomainsControllerConnectDomain builder with application/json body
+func NewDomainsControllerConnectDomainRequest(server string, orgId string, body DomainsControllerConnectDomainJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsControllerConnectDomainRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewDomainsControllerConnectDomainRequestWithBody constructs an http.Request for the DomainsControllerConnectDomain method, with any body, and a specified content type
+func NewDomainsControllerConnectDomainRequestWithBody(server string, orgId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/organizations/" + pathParam0 + "/connect"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsControllerImportDomainsRequest calls the generic DomainsControllerImportDomains builder with application/json body
+func NewDomainsControllerImportDomainsRequest(server string, orgId string, body DomainsControllerImportDomainsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsControllerImportDomainsRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewDomainsControllerImportDomainsRequestWithBody constructs an http.Request for the DomainsControllerImportDomains method, with any body, and a specified content type
+func NewDomainsControllerImportDomainsRequestWithBody(server string, orgId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/organizations/" + pathParam0 + "/import"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsControllerRegisterDomainRequest calls the generic DomainsControllerRegisterDomain builder with application/json body
+func NewDomainsControllerRegisterDomainRequest(server string, orgId string, body DomainsControllerRegisterDomainJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsControllerRegisterDomainRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewDomainsControllerRegisterDomainRequestWithBody constructs an http.Request for the DomainsControllerRegisterDomain method, with any body, and a specified content type
+func NewDomainsControllerRegisterDomainRequestWithBody(server string, orgId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orgId", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/organizations/" + pathParam0 + "/register"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsControllerRemoveDomainRequest constructs an http.Request for the DomainsControllerRemoveDomain method
+func NewDomainsControllerRemoveDomainRequest(server string, id string, params *DomainsControllerRemoveDomainParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "orgId", params.OrgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDomainsControllerGetDomainRequest constructs an http.Request for the DomainsControllerGetDomain method
+func NewDomainsControllerGetDomainRequest(server string, id string, params *DomainsControllerGetDomainParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "orgId", params.OrgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDomainsControllerGetDnsRequest constructs an http.Request for the DomainsControllerGetDns method
+func NewDomainsControllerGetDnsRequest(server string, id string, params *DomainsControllerGetDnsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/" + pathParam0 + "/dns"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "orgId", params.OrgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDomainsControllerUpdateDnsRequest calls the generic DomainsControllerUpdateDns builder with application/json body
+func NewDomainsControllerUpdateDnsRequest(server string, id string, params *DomainsControllerUpdateDnsParams, body DomainsControllerUpdateDnsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsControllerUpdateDnsRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewDomainsControllerUpdateDnsRequestWithBody constructs an http.Request for the DomainsControllerUpdateDns method, with any body, and a specified content type
+func NewDomainsControllerUpdateDnsRequestWithBody(server string, id string, params *DomainsControllerUpdateDnsParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/" + pathParam0 + "/dns"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "orgId", params.OrgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsControllerCreateDnsRecordRequest calls the generic DomainsControllerCreateDnsRecord builder with application/json body
+func NewDomainsControllerCreateDnsRecordRequest(server string, id string, params *DomainsControllerCreateDnsRecordParams, body DomainsControllerCreateDnsRecordJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsControllerCreateDnsRecordRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewDomainsControllerCreateDnsRecordRequestWithBody constructs an http.Request for the DomainsControllerCreateDnsRecord method, with any body, and a specified content type
+func NewDomainsControllerCreateDnsRecordRequestWithBody(server string, id string, params *DomainsControllerCreateDnsRecordParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/" + pathParam0 + "/dns/records"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "orgId", params.OrgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsControllerDeleteDnsRecordRequest constructs an http.Request for the DomainsControllerDeleteDnsRecord method
+func NewDomainsControllerDeleteDnsRecordRequest(server string, id string, recordId string, params *DomainsControllerDeleteDnsRecordParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "recordId", recordId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/" + pathParam0 + "/dns/records/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "orgId", params.OrgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDomainsControllerUpdateDnsRecordRequest calls the generic DomainsControllerUpdateDnsRecord builder with application/json body
+func NewDomainsControllerUpdateDnsRecordRequest(server string, id string, recordId string, params *DomainsControllerUpdateDnsRecordParams, body DomainsControllerUpdateDnsRecordJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsControllerUpdateDnsRecordRequestWithBody(server, id, recordId, params, "application/json", bodyReader)
+}
+
+// NewDomainsControllerUpdateDnsRecordRequestWithBody constructs an http.Request for the DomainsControllerUpdateDnsRecord method, with any body, and a specified content type
+func NewDomainsControllerUpdateDnsRecordRequestWithBody(server string, id string, recordId string, params *DomainsControllerUpdateDnsRecordParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "recordId", recordId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/" + pathParam0 + "/dns/records/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "orgId", params.OrgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsControllerCheckRegistrationRequest constructs an http.Request for the DomainsControllerCheckRegistration method
+func NewDomainsControllerCheckRegistrationRequest(server string, id string, params *DomainsControllerCheckRegistrationParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/" + pathParam0 + "/registration/check"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "orgId", params.OrgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDomainsControllerRenewDomainRequest calls the generic DomainsControllerRenewDomain builder with application/json body
+func NewDomainsControllerRenewDomainRequest(server string, id string, params *DomainsControllerRenewDomainParams, body DomainsControllerRenewDomainJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsControllerRenewDomainRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewDomainsControllerRenewDomainRequestWithBody constructs an http.Request for the DomainsControllerRenewDomain method, with any body, and a specified content type
+func NewDomainsControllerRenewDomainRequestWithBody(server string, id string, params *DomainsControllerRenewDomainParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/" + pathParam0 + "/renew"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "orgId", params.OrgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsControllerVerifyDomainRequest constructs an http.Request for the DomainsControllerVerifyDomain method
+func NewDomainsControllerVerifyDomainRequest(server string, id string, params *DomainsControllerVerifyDomainParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/domains/" + pathParam0 + "/verify"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "orgId", params.OrgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
 }
 
 // NewEnvironmentsControllerFindAllRequest constructs an http.Request for the EnvironmentsControllerFindAll method
@@ -5476,6 +10815,339 @@ func NewOrganizationsControllerSuspendMemberRequest(server string, organizationI
 	return req, nil
 }
 
+// NewRolesControllerFindAllRequest constructs an http.Request for the RolesControllerFindAll method
+func NewRolesControllerFindAllRequest(server string, organizationId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/roles"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRolesControllerCreateRequest calls the generic RolesControllerCreate builder with application/json body
+func NewRolesControllerCreateRequest(server string, organizationId string, body RolesControllerCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRolesControllerCreateRequestWithBody(server, organizationId, "application/json", bodyReader)
+}
+
+// NewRolesControllerCreateRequestWithBody constructs an http.Request for the RolesControllerCreate method, with any body, and a specified content type
+func NewRolesControllerCreateRequestWithBody(server string, organizationId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/roles"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRolesControllerGetTemplatesRequest constructs an http.Request for the RolesControllerGetTemplates method
+func NewRolesControllerGetTemplatesRequest(server string, organizationId any) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/roles/templates"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRolesControllerRemoveRequest constructs an http.Request for the RolesControllerRemove method
+func NewRolesControllerRemoveRequest(server string, organizationId string, roleId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "roleId", roleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/roles/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRolesControllerFindOneRequest constructs an http.Request for the RolesControllerFindOne method
+func NewRolesControllerFindOneRequest(server string, organizationId string, roleId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "roleId", roleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/roles/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRolesControllerUpdateRequest calls the generic RolesControllerUpdate builder with application/json body
+func NewRolesControllerUpdateRequest(server string, organizationId string, roleId string, body RolesControllerUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRolesControllerUpdateRequestWithBody(server, organizationId, roleId, "application/json", bodyReader)
+}
+
+// NewRolesControllerUpdateRequestWithBody constructs an http.Request for the RolesControllerUpdate method, with any body, and a specified content type
+func NewRolesControllerUpdateRequestWithBody(server string, organizationId string, roleId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "roleId", roleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/roles/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRolesControllerDuplicateRequest constructs an http.Request for the RolesControllerDuplicate method
+func NewRolesControllerDuplicateRequest(server string, organizationId string, roleId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "roleId", roleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/roles/" + pathParam1 + "/duplicate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRolesControllerGetRoleUsageRequest constructs an http.Request for the RolesControllerGetRoleUsage method
+func NewRolesControllerGetRoleUsageRequest(server string, organizationId any, roleId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "roleId", roleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/organizations/" + pathParam0 + "/roles/" + pathParam1 + "/usage"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewOrganizationSecurityControllerGetPolicyRequest constructs an http.Request for the OrganizationSecurityControllerGetPolicy method
 func NewOrganizationSecurityControllerGetPolicyRequest(server string, organizationId string) (*http.Request, error) {
 	var err error
@@ -5553,6 +11225,33 @@ func NewOrganizationSecurityControllerSetPolicyRequestWithBody(server string, or
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPermissionsControllerGetPermissionMetadataRequest constructs an http.Request for the PermissionsControllerGetPermissionMetadata method
+func NewPermissionsControllerGetPermissionMetadataRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/permissions/metadata"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -5936,6 +11635,2692 @@ func NewProjectsControllerAssignTeamRequestWithBody(server string, id string, co
 	return req, nil
 }
 
+// NewServicesControllerFindAllRequest constructs an http.Request for the ServicesControllerFindAll method
+func NewServicesControllerFindAllRequest(server string, params *ServicesControllerFindAllParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.ProjectId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "projectId", *params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EnvironmentId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environmentId", *params.EnvironmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ClusterId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "clusterId", *params.ClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServicesControllerCreateRequest calls the generic ServicesControllerCreate builder with application/json body
+func NewServicesControllerCreateRequest(server string, body ServicesControllerCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServicesControllerCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewServicesControllerCreateRequestWithBody constructs an http.Request for the ServicesControllerCreate method, with any body, and a specified content type
+func NewServicesControllerCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerDiscoverRequest calls the generic ServiceVariablesControllerDiscover builder with application/json body
+func NewServiceVariablesControllerDiscoverRequest(server string, body ServiceVariablesControllerDiscoverJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceVariablesControllerDiscoverRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewServiceVariablesControllerDiscoverRequestWithBody constructs an http.Request for the ServiceVariablesControllerDiscover method, with any body, and a specified content type
+func NewServiceVariablesControllerDiscoverRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/env-sources/discover"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerPreviewRequest calls the generic ServiceVariablesControllerPreview builder with application/json body
+func NewServiceVariablesControllerPreviewRequest(server string, body ServiceVariablesControllerPreviewJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceVariablesControllerPreviewRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewServiceVariablesControllerPreviewRequestWithBody constructs an http.Request for the ServiceVariablesControllerPreview method, with any body, and a specified content type
+func NewServiceVariablesControllerPreviewRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/env-sources/preview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerInspectRepositoryRequest calls the generic ServiceVariablesControllerInspectRepository builder with application/json body
+func NewServiceVariablesControllerInspectRepositoryRequest(server string, body ServiceVariablesControllerInspectRepositoryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceVariablesControllerInspectRepositoryRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewServiceVariablesControllerInspectRepositoryRequestWithBody constructs an http.Request for the ServiceVariablesControllerInspectRepository method, with any body, and a specified content type
+func NewServiceVariablesControllerInspectRepositoryRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/repository-inspection"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServicesControllerRemoveRequest constructs an http.Request for the ServicesControllerRemove method
+func NewServicesControllerRemoveRequest(server string, id string, params *ServicesControllerRemoveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DeleteRepo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "deleteRepo", *params.DeleteRepo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServicesControllerFindOneRequest constructs an http.Request for the ServicesControllerFindOne method
+func NewServicesControllerFindOneRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServicesControllerUpdateRequest calls the generic ServicesControllerUpdate builder with application/json body
+func NewServicesControllerUpdateRequest(server string, id string, body ServicesControllerUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServicesControllerUpdateRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewServicesControllerUpdateRequestWithBody constructs an http.Request for the ServicesControllerUpdate method, with any body, and a specified content type
+func NewServicesControllerUpdateRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServicesControllerUpdateConfigRequest calls the generic ServicesControllerUpdateConfig builder with application/json body
+func NewServicesControllerUpdateConfigRequest(server string, id string, body ServicesControllerUpdateConfigJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServicesControllerUpdateConfigRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewServicesControllerUpdateConfigRequestWithBody constructs an http.Request for the ServicesControllerUpdateConfig method, with any body, and a specified content type
+func NewServicesControllerUpdateConfigRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/config"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerListSourcesRequest constructs an http.Request for the ServiceVariablesControllerListSources method
+func NewServiceVariablesControllerListSourcesRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/env-sources"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerUpsertSourceRequest calls the generic ServiceVariablesControllerUpsertSource builder with application/json body
+func NewServiceVariablesControllerUpsertSourceRequest(server string, id string, body ServiceVariablesControllerUpsertSourceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceVariablesControllerUpsertSourceRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewServiceVariablesControllerUpsertSourceRequestWithBody constructs an http.Request for the ServiceVariablesControllerUpsertSource method, with any body, and a specified content type
+func NewServiceVariablesControllerUpsertSourceRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/env-sources"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerDeleteSourceRequest constructs an http.Request for the ServiceVariablesControllerDeleteSource method
+func NewServiceVariablesControllerDeleteSourceRequest(server string, id string, sourceId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "sourceId", sourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/env-sources/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerSyncSourceRequest constructs an http.Request for the ServiceVariablesControllerSyncSource method
+func NewServiceVariablesControllerSyncSourceRequest(server string, id string, sourceId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "sourceId", sourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/env-sources/" + pathParam1 + "/sync"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServicesControllerListEnvironmentsRequest constructs an http.Request for the ServicesControllerListEnvironments method
+func NewServicesControllerListEnvironmentsRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/environments"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServicesControllerAttachEnvironmentRequest calls the generic ServicesControllerAttachEnvironment builder with application/json body
+func NewServicesControllerAttachEnvironmentRequest(server string, id string, body ServicesControllerAttachEnvironmentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServicesControllerAttachEnvironmentRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewServicesControllerAttachEnvironmentRequestWithBody constructs an http.Request for the ServicesControllerAttachEnvironment method, with any body, and a specified content type
+func NewServicesControllerAttachEnvironmentRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/environments"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServicesControllerDetachEnvironmentRequest constructs an http.Request for the ServicesControllerDetachEnvironment method
+func NewServicesControllerDetachEnvironmentRequest(server string, id string, environmentId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environmentId", environmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/environments/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServicesControllerUpdateEnvironmentRequest calls the generic ServicesControllerUpdateEnvironment builder with application/json body
+func NewServicesControllerUpdateEnvironmentRequest(server string, id string, environmentId string, body ServicesControllerUpdateEnvironmentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServicesControllerUpdateEnvironmentRequestWithBody(server, id, environmentId, "application/json", bodyReader)
+}
+
+// NewServicesControllerUpdateEnvironmentRequestWithBody constructs an http.Request for the ServicesControllerUpdateEnvironment method, with any body, and a specified content type
+func NewServicesControllerUpdateEnvironmentRequestWithBody(server string, id string, environmentId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environmentId", environmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/environments/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServicesControllerForkRepositoryRequest calls the generic ServicesControllerForkRepository builder with application/json body
+func NewServicesControllerForkRepositoryRequest(server string, id string, body ServicesControllerForkRepositoryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServicesControllerForkRepositoryRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewServicesControllerForkRepositoryRequestWithBody constructs an http.Request for the ServicesControllerForkRepository method, with any body, and a specified content type
+func NewServicesControllerForkRepositoryRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/fork-repository"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerClearPreviewOnlyRequest constructs an http.Request for the ServiceVariablesControllerClearPreviewOnly method
+func NewServiceVariablesControllerClearPreviewOnlyRequest(server string, id string, name string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/preview-variables/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerSetPreviewOnlyRequest calls the generic ServiceVariablesControllerSetPreviewOnly builder with application/json body
+func NewServiceVariablesControllerSetPreviewOnlyRequest(server string, id string, name string, body ServiceVariablesControllerSetPreviewOnlyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceVariablesControllerSetPreviewOnlyRequestWithBody(server, id, name, "application/json", bodyReader)
+}
+
+// NewServiceVariablesControllerSetPreviewOnlyRequestWithBody constructs an http.Request for the ServiceVariablesControllerSetPreviewOnly method, with any body, and a specified content type
+func NewServiceVariablesControllerSetPreviewOnlyRequestWithBody(server string, id string, name string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/preview-variables/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServicesControllerRepoRequest constructs an http.Request for the ServicesControllerRepo method
+func NewServicesControllerRepoRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/repo"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerInspectServiceRequest constructs an http.Request for the ServiceVariablesControllerInspectService method
+func NewServiceVariablesControllerInspectServiceRequest(server string, id string, params *ServiceVariablesControllerInspectServiceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/repository-inspection"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Ref != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ref", params.Ref, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerViewRequest constructs an http.Request for the ServiceVariablesControllerView method
+func NewServiceVariablesControllerViewRequest(server string, id string, params *ServiceVariablesControllerViewParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.EnvironmentId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environmentId", params.EnvironmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerDeleteDefaultRequest constructs an http.Request for the ServiceVariablesControllerDeleteDefault method
+func NewServiceVariablesControllerDeleteDefaultRequest(server string, id string, name string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/defaults/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerSetDefaultRequest calls the generic ServiceVariablesControllerSetDefault builder with application/json body
+func NewServiceVariablesControllerSetDefaultRequest(server string, id string, name string, body ServiceVariablesControllerSetDefaultJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceVariablesControllerSetDefaultRequestWithBody(server, id, name, "application/json", bodyReader)
+}
+
+// NewServiceVariablesControllerSetDefaultRequestWithBody constructs an http.Request for the ServiceVariablesControllerSetDefault method, with any body, and a specified content type
+func NewServiceVariablesControllerSetDefaultRequestWithBody(server string, id string, name string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/defaults/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerSetSourceRequest calls the generic ServiceVariablesControllerSetSource builder with application/json body
+func NewServiceVariablesControllerSetSourceRequest(server string, id string, name string, body ServiceVariablesControllerSetSourceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceVariablesControllerSetSourceRequestWithBody(server, id, name, "application/json", bodyReader)
+}
+
+// NewServiceVariablesControllerSetSourceRequestWithBody constructs an http.Request for the ServiceVariablesControllerSetSource method, with any body, and a specified content type
+func NewServiceVariablesControllerSetSourceRequestWithBody(server string, id string, name string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/defaults/" + pathParam1 + "/source"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerDefaultValueRequest constructs an http.Request for the ServiceVariablesControllerDefaultValue method
+func NewServiceVariablesControllerDefaultValueRequest(server string, id string, name string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/defaults/" + pathParam1 + "/value"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerDeleteOverrideRequest constructs an http.Request for the ServiceVariablesControllerDeleteOverride method
+func NewServiceVariablesControllerDeleteOverrideRequest(server string, id string, environmentId string, name string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environmentId", environmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/environments/" + pathParam1 + "/overrides/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerSetOverrideRequest calls the generic ServiceVariablesControllerSetOverride builder with application/json body
+func NewServiceVariablesControllerSetOverrideRequest(server string, id string, environmentId string, name string, body ServiceVariablesControllerSetOverrideJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceVariablesControllerSetOverrideRequestWithBody(server, id, environmentId, name, "application/json", bodyReader)
+}
+
+// NewServiceVariablesControllerSetOverrideRequestWithBody constructs an http.Request for the ServiceVariablesControllerSetOverride method, with any body, and a specified content type
+func NewServiceVariablesControllerSetOverrideRequestWithBody(server string, id string, environmentId string, name string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environmentId", environmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/environments/" + pathParam1 + "/overrides/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerPromoteRequest constructs an http.Request for the ServiceVariablesControllerPromote method
+func NewServiceVariablesControllerPromoteRequest(server string, id string, environmentId string, name string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environmentId", environmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/environments/" + pathParam1 + "/overrides/" + pathParam2 + "/promote"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerOverrideValueRequest constructs an http.Request for the ServiceVariablesControllerOverrideValue method
+func NewServiceVariablesControllerOverrideValueRequest(server string, id string, environmentId string, name string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "environmentId", environmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/environments/" + pathParam1 + "/overrides/" + pathParam2 + "/value"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerLinkImpactRequest constructs an http.Request for the ServiceVariablesControllerLinkImpact method
+func NewServiceVariablesControllerLinkImpactRequest(server string, id string, linkId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "linkId", linkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/links/" + pathParam1 + "/impact"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerApplyPasteRequest calls the generic ServiceVariablesControllerApplyPaste builder with application/json body
+func NewServiceVariablesControllerApplyPasteRequest(server string, id string, body ServiceVariablesControllerApplyPasteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceVariablesControllerApplyPasteRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewServiceVariablesControllerApplyPasteRequestWithBody constructs an http.Request for the ServiceVariablesControllerApplyPaste method, with any body, and a specified content type
+func NewServiceVariablesControllerApplyPasteRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/paste"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerPreviewPasteRequest calls the generic ServiceVariablesControllerPreviewPaste builder with application/json body
+func NewServiceVariablesControllerPreviewPasteRequest(server string, id string, body ServiceVariablesControllerPreviewPasteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceVariablesControllerPreviewPasteRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewServiceVariablesControllerPreviewPasteRequestWithBody constructs an http.Request for the ServiceVariablesControllerPreviewPaste method, with any body, and a specified content type
+func NewServiceVariablesControllerPreviewPasteRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/paste/preview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerDeletePreviewRequest constructs an http.Request for the ServiceVariablesControllerDeletePreview method
+func NewServiceVariablesControllerDeletePreviewRequest(server string, id string, name string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/previews/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerSetPreviewRequest calls the generic ServiceVariablesControllerSetPreview builder with application/json body
+func NewServiceVariablesControllerSetPreviewRequest(server string, id string, name string, body ServiceVariablesControllerSetPreviewJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceVariablesControllerSetPreviewRequestWithBody(server, id, name, "application/json", bodyReader)
+}
+
+// NewServiceVariablesControllerSetPreviewRequestWithBody constructs an http.Request for the ServiceVariablesControllerSetPreview method, with any body, and a specified content type
+func NewServiceVariablesControllerSetPreviewRequestWithBody(server string, id string, name string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/previews/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerPreviewValueRequest constructs an http.Request for the ServiceVariablesControllerPreviewValue method
+func NewServiceVariablesControllerPreviewValueRequest(server string, id string, name string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/previews/" + pathParam1 + "/value"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerDismissSuggestionRequest constructs an http.Request for the ServiceVariablesControllerDismissSuggestion method
+func NewServiceVariablesControllerDismissSuggestionRequest(server string, id string, key string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "key", key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/suggestions/" + pathParam1 + "/dismiss"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceVariablesControllerWiringRequest constructs an http.Request for the ServiceVariablesControllerWiring method
+func NewServiceVariablesControllerWiringRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/variables/wiring"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServicesControllerRegenerateWebhookSecretRequest constructs an http.Request for the ServicesControllerRegenerateWebhookSecret method
+func NewServicesControllerRegenerateWebhookSecretRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/services/" + pathParam0 + "/webhook/regenerate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamsControllerCreateRequest calls the generic TeamsControllerCreate builder with application/json body
+func NewTeamsControllerCreateRequest(server string, body TeamsControllerCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTeamsControllerCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewTeamsControllerCreateRequestWithBody constructs an http.Request for the TeamsControllerCreate method, with any body, and a specified content type
+func NewTeamsControllerCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewTeamsControllerAcceptTeamInvitationRequest calls the generic TeamsControllerAcceptTeamInvitation builder with application/json body
+func NewTeamsControllerAcceptTeamInvitationRequest(server string, body TeamsControllerAcceptTeamInvitationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTeamsControllerAcceptTeamInvitationRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewTeamsControllerAcceptTeamInvitationRequestWithBody constructs an http.Request for the TeamsControllerAcceptTeamInvitation method, with any body, and a specified content type
+func NewTeamsControllerAcceptTeamInvitationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/invitations/accept"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewTeamsControllerDeclineTeamInvitationRequest calls the generic TeamsControllerDeclineTeamInvitation builder with application/json body
+func NewTeamsControllerDeclineTeamInvitationRequest(server string, body TeamsControllerDeclineTeamInvitationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTeamsControllerDeclineTeamInvitationRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewTeamsControllerDeclineTeamInvitationRequestWithBody constructs an http.Request for the TeamsControllerDeclineTeamInvitation method, with any body, and a specified content type
+func NewTeamsControllerDeclineTeamInvitationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/invitations/decline"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewTeamsControllerGetTeamInvitationByTokenRequest constructs an http.Request for the TeamsControllerGetTeamInvitationByToken method
+func NewTeamsControllerGetTeamInvitationByTokenRequest(server string, token string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "token", token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/invitations/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamsControllerFindAllRequest constructs an http.Request for the TeamsControllerFindAll method
+func NewTeamsControllerFindAllRequest(server string, organizationId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamsControllerRemoveRequest constructs an http.Request for the TeamsControllerRemove method
+func NewTeamsControllerRemoveRequest(server string, organizationId string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0 + "/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamsControllerFindOneRequest constructs an http.Request for the TeamsControllerFindOne method
+func NewTeamsControllerFindOneRequest(server string, organizationId string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0 + "/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamsControllerUpdateRequest calls the generic TeamsControllerUpdate builder with application/json body
+func NewTeamsControllerUpdateRequest(server string, organizationId string, id string, body TeamsControllerUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTeamsControllerUpdateRequestWithBody(server, organizationId, id, "application/json", bodyReader)
+}
+
+// NewTeamsControllerUpdateRequestWithBody constructs an http.Request for the TeamsControllerUpdate method, with any body, and a specified content type
+func NewTeamsControllerUpdateRequestWithBody(server string, organizationId string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0 + "/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewTeamsControllerGetTeamInvitationsRequest constructs an http.Request for the TeamsControllerGetTeamInvitations method
+func NewTeamsControllerGetTeamInvitationsRequest(server string, organizationId string, teamId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0 + "/" + pathParam1 + "/invitations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamsControllerRevokeInvitationRequest constructs an http.Request for the TeamsControllerRevokeInvitation method
+func NewTeamsControllerRevokeInvitationRequest(server string, organizationId string, teamId string, invitationId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "invitationId", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0 + "/" + pathParam1 + "/invitations/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamsControllerResendInvitationRequest constructs an http.Request for the TeamsControllerResendInvitation method
+func NewTeamsControllerResendInvitationRequest(server string, organizationId string, teamId string, invitationId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "invitationId", invitationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0 + "/" + pathParam1 + "/invitations/" + pathParam2 + "/resend"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamsControllerGetTeamMembersRequest constructs an http.Request for the TeamsControllerGetTeamMembers method
+func NewTeamsControllerGetTeamMembersRequest(server string, organizationId string, teamId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0 + "/" + pathParam1 + "/members"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamsControllerAddMemberRequest calls the generic TeamsControllerAddMember builder with application/json body
+func NewTeamsControllerAddMemberRequest(server string, organizationId string, teamId string, body TeamsControllerAddMemberJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTeamsControllerAddMemberRequestWithBody(server, organizationId, teamId, "application/json", bodyReader)
+}
+
+// NewTeamsControllerAddMemberRequestWithBody constructs an http.Request for the TeamsControllerAddMember method, with any body, and a specified content type
+func NewTeamsControllerAddMemberRequestWithBody(server string, organizationId string, teamId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0 + "/" + pathParam1 + "/members"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewTeamsControllerInviteMemberRequest calls the generic TeamsControllerInviteMember builder with application/json body
+func NewTeamsControllerInviteMemberRequest(server string, organizationId string, teamId string, body TeamsControllerInviteMemberJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTeamsControllerInviteMemberRequestWithBody(server, organizationId, teamId, "application/json", bodyReader)
+}
+
+// NewTeamsControllerInviteMemberRequestWithBody constructs an http.Request for the TeamsControllerInviteMember method, with any body, and a specified content type
+func NewTeamsControllerInviteMemberRequestWithBody(server string, organizationId string, teamId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0 + "/" + pathParam1 + "/members/invite"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewTeamsControllerRemoveMemberRequest constructs an http.Request for the TeamsControllerRemoveMember method
+func NewTeamsControllerRemoveMemberRequest(server string, organizationId string, teamId string, memberId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "memberId", memberId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0 + "/" + pathParam1 + "/members/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTeamsControllerUpdateMemberRoleRequest calls the generic TeamsControllerUpdateMemberRole builder with application/json body
+func NewTeamsControllerUpdateMemberRoleRequest(server string, organizationId string, teamId string, memberId string, body TeamsControllerUpdateMemberRoleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTeamsControllerUpdateMemberRoleRequestWithBody(server, organizationId, teamId, memberId, "application/json", bodyReader)
+}
+
+// NewTeamsControllerUpdateMemberRoleRequestWithBody constructs an http.Request for the TeamsControllerUpdateMemberRole method, with any body, and a specified content type
+func NewTeamsControllerUpdateMemberRoleRequestWithBody(server string, organizationId string, teamId string, memberId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "organizationId", organizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "memberId", memberId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/teams/" + pathParam0 + "/" + pathParam1 + "/members/" + pathParam2 + "/role"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewApiTokensControllerListTokensRequest constructs an http.Request for the ApiTokensControllerListTokens method
+func NewApiTokensControllerListTokensRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/users/me/api-tokens"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewApiTokensControllerCreateTokenRequest calls the generic ApiTokensControllerCreateToken builder with application/json body
+func NewApiTokensControllerCreateTokenRequest(server string, body ApiTokensControllerCreateTokenJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewApiTokensControllerCreateTokenRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewApiTokensControllerCreateTokenRequestWithBody constructs an http.Request for the ApiTokensControllerCreateToken method, with any body, and a specified content type
+func NewApiTokensControllerCreateTokenRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/users/me/api-tokens"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewApiTokensControllerGetAvailableScopesRequest constructs an http.Request for the ApiTokensControllerGetAvailableScopes method
+func NewApiTokensControllerGetAvailableScopesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/users/me/api-tokens/scopes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewApiTokensControllerRevokeTokenRequest constructs an http.Request for the ApiTokensControllerRevokeToken method
+func NewApiTokensControllerRevokeTokenRequest(server string, tokenId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "tokenId", tokenId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/users/me/api-tokens/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -5979,6 +14364,167 @@ func WithBaseURL(baseURL string) ClientOption {
 
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
+
+	// DomainsControllerListDomainsWithResponse List all domains for an organization
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/domains/organizations/{orgId} (the `DomainsControllerListDomains` operationId).
+	DomainsControllerListDomainsWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*DomainsControllerListDomainsResponse, error)
+
+	// DomainsControllerCheckAvailabilityWithBodyWithResponse Check domain name availability and pricing
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/check (the `DomainsControllerCheckAvailability` operationId).
+	DomainsControllerCheckAvailabilityWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerCheckAvailabilityResponse, error)
+
+	// DomainsControllerCheckAvailabilityWithResponse Check domain name availability and pricing
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/check (the `DomainsControllerCheckAvailability` operationId).
+	DomainsControllerCheckAvailabilityWithResponse(ctx context.Context, orgId string, body DomainsControllerCheckAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerCheckAvailabilityResponse, error)
+
+	// DomainsControllerConnectDomainWithBodyWithResponse Connect an existing domain (returns verification TXT record)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/connect (the `DomainsControllerConnectDomain` operationId).
+	DomainsControllerConnectDomainWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerConnectDomainResponse, error)
+
+	// DomainsControllerConnectDomainWithResponse Connect an existing domain (returns verification TXT record)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/connect (the `DomainsControllerConnectDomain` operationId).
+	DomainsControllerConnectDomainWithResponse(ctx context.Context, orgId string, body DomainsControllerConnectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerConnectDomainResponse, error)
+
+	// DomainsControllerImportDomainsWithBodyWithResponse Import domains from the connected Cloudflare account (verified by the zone)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/import (the `DomainsControllerImportDomains` operationId).
+	DomainsControllerImportDomainsWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerImportDomainsResponse, error)
+
+	// DomainsControllerImportDomainsWithResponse Import domains from the connected Cloudflare account (verified by the zone)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/import (the `DomainsControllerImportDomains` operationId).
+	DomainsControllerImportDomainsWithResponse(ctx context.Context, orgId string, body DomainsControllerImportDomainsJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerImportDomainsResponse, error)
+
+	// DomainsControllerRegisterDomainWithBodyWithResponse Purchase and register a new domain
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/register (the `DomainsControllerRegisterDomain` operationId).
+	DomainsControllerRegisterDomainWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerRegisterDomainResponse, error)
+
+	// DomainsControllerRegisterDomainWithResponse Purchase and register a new domain
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/organizations/{orgId}/register (the `DomainsControllerRegisterDomain` operationId).
+	DomainsControllerRegisterDomainWithResponse(ctx context.Context, orgId string, body DomainsControllerRegisterDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerRegisterDomainResponse, error)
+
+	// DomainsControllerRemoveDomainWithResponse Remove a domain from the organization
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/domains/{id} (the `DomainsControllerRemoveDomain` operationId).
+	DomainsControllerRemoveDomainWithResponse(ctx context.Context, id string, params *DomainsControllerRemoveDomainParams, reqEditors ...RequestEditorFn) (*DomainsControllerRemoveDomainResponse, error)
+
+	// DomainsControllerGetDomainWithResponse Get a single domain
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/domains/{id} (the `DomainsControllerGetDomain` operationId).
+	DomainsControllerGetDomainWithResponse(ctx context.Context, id string, params *DomainsControllerGetDomainParams, reqEditors ...RequestEditorFn) (*DomainsControllerGetDomainResponse, error)
+
+	// DomainsControllerGetDnsWithResponse Get DNS records for a domain
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/domains/{id}/dns (the `DomainsControllerGetDns` operationId).
+	DomainsControllerGetDnsWithResponse(ctx context.Context, id string, params *DomainsControllerGetDnsParams, reqEditors ...RequestEditorFn) (*DomainsControllerGetDnsResponse, error)
+
+	// DomainsControllerUpdateDnsWithBodyWithResponse Update DNS records for a domain (full replace)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/domains/{id}/dns (the `DomainsControllerUpdateDns` operationId).
+	DomainsControllerUpdateDnsWithBodyWithResponse(ctx context.Context, id string, params *DomainsControllerUpdateDnsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerUpdateDnsResponse, error)
+
+	// DomainsControllerUpdateDnsWithResponse Update DNS records for a domain (full replace)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/domains/{id}/dns (the `DomainsControllerUpdateDns` operationId).
+	DomainsControllerUpdateDnsWithResponse(ctx context.Context, id string, params *DomainsControllerUpdateDnsParams, body DomainsControllerUpdateDnsJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerUpdateDnsResponse, error)
+
+	// DomainsControllerCreateDnsRecordWithBodyWithResponse Add one DNS record
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/{id}/dns/records (the `DomainsControllerCreateDnsRecord` operationId).
+	DomainsControllerCreateDnsRecordWithBodyWithResponse(ctx context.Context, id string, params *DomainsControllerCreateDnsRecordParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerCreateDnsRecordResponse, error)
+
+	// DomainsControllerCreateDnsRecordWithResponse Add one DNS record
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/{id}/dns/records (the `DomainsControllerCreateDnsRecord` operationId).
+	DomainsControllerCreateDnsRecordWithResponse(ctx context.Context, id string, params *DomainsControllerCreateDnsRecordParams, body DomainsControllerCreateDnsRecordJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerCreateDnsRecordResponse, error)
+
+	// DomainsControllerDeleteDnsRecordWithResponse Delete one DNS record
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerDeleteDnsRecord` operationId).
+	DomainsControllerDeleteDnsRecordWithResponse(ctx context.Context, id string, recordId string, params *DomainsControllerDeleteDnsRecordParams, reqEditors ...RequestEditorFn) (*DomainsControllerDeleteDnsRecordResponse, error)
+
+	// DomainsControllerUpdateDnsRecordWithBodyWithResponse Change one DNS record
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerUpdateDnsRecord` operationId).
+	DomainsControllerUpdateDnsRecordWithBodyWithResponse(ctx context.Context, id string, recordId string, params *DomainsControllerUpdateDnsRecordParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerUpdateDnsRecordResponse, error)
+
+	// DomainsControllerUpdateDnsRecordWithResponse Change one DNS record
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerUpdateDnsRecord` operationId).
+	DomainsControllerUpdateDnsRecordWithResponse(ctx context.Context, id string, recordId string, params *DomainsControllerUpdateDnsRecordParams, body DomainsControllerUpdateDnsRecordJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerUpdateDnsRecordResponse, error)
+
+	// DomainsControllerCheckRegistrationWithResponse Ask Cloudflare again how a registration is going
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/{id}/registration/check (the `DomainsControllerCheckRegistration` operationId).
+	DomainsControllerCheckRegistrationWithResponse(ctx context.Context, id string, params *DomainsControllerCheckRegistrationParams, reqEditors ...RequestEditorFn) (*DomainsControllerCheckRegistrationResponse, error)
+
+	// DomainsControllerRenewDomainWithBodyWithResponse Renew a purchased domain
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/{id}/renew (the `DomainsControllerRenewDomain` operationId).
+	DomainsControllerRenewDomainWithBodyWithResponse(ctx context.Context, id string, params *DomainsControllerRenewDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerRenewDomainResponse, error)
+
+	// DomainsControllerRenewDomainWithResponse Renew a purchased domain
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/{id}/renew (the `DomainsControllerRenewDomain` operationId).
+	DomainsControllerRenewDomainWithResponse(ctx context.Context, id string, params *DomainsControllerRenewDomainParams, body DomainsControllerRenewDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerRenewDomainResponse, error)
+
+	// DomainsControllerVerifyDomainWithResponse Verify domain ownership via TXT record
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/domains/{id}/verify (the `DomainsControllerVerifyDomain` operationId).
+	DomainsControllerVerifyDomainWithResponse(ctx context.Context, id string, params *DomainsControllerVerifyDomainParams, reqEditors ...RequestEditorFn) (*DomainsControllerVerifyDomainResponse, error)
 
 	// EnvironmentsControllerFindAllWithResponse Get all environments
 	//
@@ -6261,6 +14807,76 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/v1/organizations/{organizationId}/members/{memberId}/suspend (the `OrganizationsControllerSuspendMember` operationId).
 	OrganizationsControllerSuspendMemberWithResponse(ctx context.Context, organizationId string, memberId string, reqEditors ...RequestEditorFn) (*OrganizationsControllerSuspendMemberResponse, error)
 
+	// RolesControllerFindAllWithResponse Get all roles for an organization
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{organizationId}/roles (the `RolesControllerFindAll` operationId).
+	RolesControllerFindAllWithResponse(ctx context.Context, organizationId string, reqEditors ...RequestEditorFn) (*RolesControllerFindAllResponse, error)
+
+	// RolesControllerCreateWithBodyWithResponse Create a new custom role
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{organizationId}/roles (the `RolesControllerCreate` operationId).
+	RolesControllerCreateWithBodyWithResponse(ctx context.Context, organizationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RolesControllerCreateResponse, error)
+
+	// RolesControllerCreateWithResponse Create a new custom role
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{organizationId}/roles (the `RolesControllerCreate` operationId).
+	RolesControllerCreateWithResponse(ctx context.Context, organizationId string, body RolesControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*RolesControllerCreateResponse, error)
+
+	// RolesControllerGetTemplatesWithResponse Get default role templates
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{organizationId}/roles/templates (the `RolesControllerGetTemplates` operationId).
+	RolesControllerGetTemplatesWithResponse(ctx context.Context, organizationId any, reqEditors ...RequestEditorFn) (*RolesControllerGetTemplatesResponse, error)
+
+	// RolesControllerRemoveWithResponse Delete a custom role
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerRemove` operationId).
+	RolesControllerRemoveWithResponse(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*RolesControllerRemoveResponse, error)
+
+	// RolesControllerFindOneWithResponse Get a specific role
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerFindOne` operationId).
+	RolesControllerFindOneWithResponse(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*RolesControllerFindOneResponse, error)
+
+	// RolesControllerUpdateWithBodyWithResponse Update a custom role
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerUpdate` operationId).
+	RolesControllerUpdateWithBodyWithResponse(ctx context.Context, organizationId string, roleId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RolesControllerUpdateResponse, error)
+
+	// RolesControllerUpdateWithResponse Update a custom role
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerUpdate` operationId).
+	RolesControllerUpdateWithResponse(ctx context.Context, organizationId string, roleId string, body RolesControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*RolesControllerUpdateResponse, error)
+
+	// RolesControllerDuplicateWithResponse Duplicate an existing role
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/organizations/{organizationId}/roles/{roleId}/duplicate (the `RolesControllerDuplicate` operationId).
+	RolesControllerDuplicateWithResponse(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*RolesControllerDuplicateResponse, error)
+
+	// RolesControllerGetRoleUsageWithResponse Get role usage statistics
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/organizations/{organizationId}/roles/{roleId}/usage (the `RolesControllerGetRoleUsage` operationId).
+	RolesControllerGetRoleUsageWithResponse(ctx context.Context, organizationId any, roleId string, reqEditors ...RequestEditorFn) (*RolesControllerGetRoleUsageResponse, error)
+
 	// OrganizationSecurityControllerGetPolicyWithResponse Get the organization's security policy
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -6281,6 +14897,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/v1/organizations/{organizationId}/security (the `OrganizationSecurityControllerSetPolicy` operationId).
 	OrganizationSecurityControllerSetPolicyWithResponse(ctx context.Context, organizationId string, body OrganizationSecurityControllerSetPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationSecurityControllerSetPolicyResponse, error)
+
+	// PermissionsControllerGetPermissionMetadataWithResponse Get all available permissions with metadata
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/permissions/metadata (the `PermissionsControllerGetPermissionMetadata` operationId).
+	PermissionsControllerGetPermissionMetadataWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*PermissionsControllerGetPermissionMetadataResponse, error)
 
 	// ProjectsControllerFindAllWithResponse Get all projects
 	//
@@ -6372,6 +14995,1209 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /api/v1/projects/{id}/team (the `ProjectsControllerAssignTeam` operationId).
 	ProjectsControllerAssignTeamWithResponse(ctx context.Context, id string, body ProjectsControllerAssignTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*ProjectsControllerAssignTeamResponse, error)
+
+	// ServicesControllerFindAllWithResponse Get all services
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services (the `ServicesControllerFindAll` operationId).
+	ServicesControllerFindAllWithResponse(ctx context.Context, params *ServicesControllerFindAllParams, reqEditors ...RequestEditorFn) (*ServicesControllerFindAllResponse, error)
+
+	// ServicesControllerCreateWithBodyWithResponse Create a new service
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services (the `ServicesControllerCreate` operationId).
+	ServicesControllerCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerCreateResponse, error)
+
+	// ServicesControllerCreateWithResponse Create a new service
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services (the `ServicesControllerCreate` operationId).
+	ServicesControllerCreateWithResponse(ctx context.Context, body ServicesControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerCreateResponse, error)
+
+	// ServiceVariablesControllerDiscoverWithBodyWithResponse Environment files in a repository, most likely first
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/env-sources/discover (the `ServiceVariablesControllerDiscover` operationId).
+	ServiceVariablesControllerDiscoverWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDiscoverResponse, error)
+
+	// ServiceVariablesControllerDiscoverWithResponse Environment files in a repository, most likely first
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/env-sources/discover (the `ServiceVariablesControllerDiscover` operationId).
+	ServiceVariablesControllerDiscoverWithResponse(ctx context.Context, body ServiceVariablesControllerDiscoverJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDiscoverResponse, error)
+
+	// ServiceVariablesControllerPreviewWithBodyWithResponse The variables a file names and which have values (names only)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/env-sources/preview (the `ServiceVariablesControllerPreview` operationId).
+	ServiceVariablesControllerPreviewWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPreviewResponse, error)
+
+	// ServiceVariablesControllerPreviewWithResponse The variables a file names and which have values (names only)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/env-sources/preview (the `ServiceVariablesControllerPreview` operationId).
+	ServiceVariablesControllerPreviewWithResponse(ctx context.Context, body ServiceVariablesControllerPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPreviewResponse, error)
+
+	// ServiceVariablesControllerInspectRepositoryWithBodyWithResponse What a repository says about building a service: its Dockerfiles, port and build risks
+	//
+	// Read before a service is imported, to fill in its build settings and port: every Dockerfile, best first (named like the service, at the root), the port its image exposes or its start script uses, and what will trip a build (SSH mounts, tests in the build).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/repository-inspection (the `ServiceVariablesControllerInspectRepository` operationId).
+	ServiceVariablesControllerInspectRepositoryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerInspectRepositoryResponse, error)
+
+	// ServiceVariablesControllerInspectRepositoryWithResponse What a repository says about building a service: its Dockerfiles, port and build risks
+	//
+	// Read before a service is imported, to fill in its build settings and port: every Dockerfile, best first (named like the service, at the root), the port its image exposes or its start script uses, and what will trip a build (SSH mounts, tests in the build).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/repository-inspection (the `ServiceVariablesControllerInspectRepository` operationId).
+	ServiceVariablesControllerInspectRepositoryWithResponse(ctx context.Context, body ServiceVariablesControllerInspectRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerInspectRepositoryResponse, error)
+
+	// ServicesControllerRemoveWithResponse Delete a service
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/services/{id} (the `ServicesControllerRemove` operationId).
+	ServicesControllerRemoveWithResponse(ctx context.Context, id string, params *ServicesControllerRemoveParams, reqEditors ...RequestEditorFn) (*ServicesControllerRemoveResponse, error)
+
+	// ServicesControllerFindOneWithResponse Get service by ID
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services/{id} (the `ServicesControllerFindOne` operationId).
+	ServicesControllerFindOneWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServicesControllerFindOneResponse, error)
+
+	// ServicesControllerUpdateWithBodyWithResponse Update a service
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/services/{id} (the `ServicesControllerUpdate` operationId).
+	ServicesControllerUpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateResponse, error)
+
+	// ServicesControllerUpdateWithResponse Update a service
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/services/{id} (the `ServicesControllerUpdate` operationId).
+	ServicesControllerUpdateWithResponse(ctx context.Context, id string, body ServicesControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateResponse, error)
+
+	// ServicesControllerUpdateConfigWithBodyWithResponse Author a service's base deployment config (port, probes, resources)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/services/{id}/config (the `ServicesControllerUpdateConfig` operationId).
+	ServicesControllerUpdateConfigWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateConfigResponse, error)
+
+	// ServicesControllerUpdateConfigWithResponse Author a service's base deployment config (port, probes, resources)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/services/{id}/config (the `ServicesControllerUpdateConfig` operationId).
+	ServicesControllerUpdateConfigWithResponse(ctx context.Context, id string, body ServicesControllerUpdateConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateConfigResponse, error)
+
+	// ServiceVariablesControllerListSourcesWithResponse Files the service's variables are read from, and how the last sync went
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerListSources` operationId).
+	ServiceVariablesControllerListSourcesWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerListSourcesResponse, error)
+
+	// ServiceVariablesControllerUpsertSourceWithBodyWithResponse Read the defaults (or one environment's overrides) from a file, and sync it now
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerUpsertSource` operationId).
+	ServiceVariablesControllerUpsertSourceWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerUpsertSourceResponse, error)
+
+	// ServiceVariablesControllerUpsertSourceWithResponse Read the defaults (or one environment's overrides) from a file, and sync it now
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerUpsertSource` operationId).
+	ServiceVariablesControllerUpsertSourceWithResponse(ctx context.Context, id string, body ServiceVariablesControllerUpsertSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerUpsertSourceResponse, error)
+
+	// ServiceVariablesControllerDeleteSourceWithResponse Stop reading from a file (variables it wrote stay)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/env-sources/{sourceId} (the `ServiceVariablesControllerDeleteSource` operationId).
+	ServiceVariablesControllerDeleteSourceWithResponse(ctx context.Context, id string, sourceId string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDeleteSourceResponse, error)
+
+	// ServiceVariablesControllerSyncSourceWithResponse Read the file again now
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/env-sources/{sourceId}/sync (the `ServiceVariablesControllerSyncSource` operationId).
+	ServiceVariablesControllerSyncSourceWithResponse(ctx context.Context, id string, sourceId string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSyncSourceResponse, error)
+
+	// ServicesControllerListEnvironmentsWithResponse List a service's deployment-target environments
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services/{id}/environments (the `ServicesControllerListEnvironments` operationId).
+	ServicesControllerListEnvironmentsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServicesControllerListEnvironmentsResponse, error)
+
+	// ServicesControllerAttachEnvironmentWithBodyWithResponse Attach a service to an environment (deployment target)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/environments (the `ServicesControllerAttachEnvironment` operationId).
+	ServicesControllerAttachEnvironmentWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerAttachEnvironmentResponse, error)
+
+	// ServicesControllerAttachEnvironmentWithResponse Attach a service to an environment (deployment target)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/environments (the `ServicesControllerAttachEnvironment` operationId).
+	ServicesControllerAttachEnvironmentWithResponse(ctx context.Context, id string, body ServicesControllerAttachEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerAttachEnvironmentResponse, error)
+
+	// ServicesControllerDetachEnvironmentWithResponse Detach a service from an environment
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerDetachEnvironment` operationId).
+	ServicesControllerDetachEnvironmentWithResponse(ctx context.Context, id string, environmentId string, reqEditors ...RequestEditorFn) (*ServicesControllerDetachEnvironmentResponse, error)
+
+	// ServicesControllerUpdateEnvironmentWithBodyWithResponse Update a deployment-target binding (auto-deploy, config override)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerUpdateEnvironment` operationId).
+	ServicesControllerUpdateEnvironmentWithBodyWithResponse(ctx context.Context, id string, environmentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateEnvironmentResponse, error)
+
+	// ServicesControllerUpdateEnvironmentWithResponse Update a deployment-target binding (auto-deploy, config override)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerUpdateEnvironment` operationId).
+	ServicesControllerUpdateEnvironmentWithResponse(ctx context.Context, id string, environmentId string, body ServicesControllerUpdateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateEnvironmentResponse, error)
+
+	// ServicesControllerForkRepositoryWithBodyWithResponse Fork the service's GitHub repo and re-point the service at the fork (make independent)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/fork-repository (the `ServicesControllerForkRepository` operationId).
+	ServicesControllerForkRepositoryWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerForkRepositoryResponse, error)
+
+	// ServicesControllerForkRepositoryWithResponse Fork the service's GitHub repo and re-point the service at the fork (make independent)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/fork-repository (the `ServicesControllerForkRepository` operationId).
+	ServicesControllerForkRepositoryWithResponse(ctx context.Context, id string, body ServicesControllerForkRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerForkRepositoryResponse, error)
+
+	// ServiceVariablesControllerClearPreviewOnlyWithResponse Previews get a variable that is not a credential as the environment does again
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerClearPreviewOnly` operationId).
+	ServiceVariablesControllerClearPreviewOnlyWithResponse(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerClearPreviewOnlyResponse, error)
+
+	// ServiceVariablesControllerSetPreviewOnlyWithBodyWithResponse Give previews their own value of a variable that is not a credential, or leave it out of them
+	//
+	// For those who make previews but may not manage variables (a workspace editor’s agent): a port, a relative API path, a feature flag. Refused for names that read like credentials and values that carry a password; those need the Secret permission (`variables/previews/:name`).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerSetPreviewOnly` operationId).
+	ServiceVariablesControllerSetPreviewOnlyWithBodyWithResponse(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetPreviewOnlyResponse, error)
+
+	// ServiceVariablesControllerSetPreviewOnlyWithResponse Give previews their own value of a variable that is not a credential, or leave it out of them
+	//
+	// For those who make previews but may not manage variables (a workspace editor’s agent): a port, a relative API path, a feature flag. Refused for names that read like credentials and values that carry a password; those need the Secret permission (`variables/previews/:name`).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerSetPreviewOnly` operationId).
+	ServiceVariablesControllerSetPreviewOnlyWithResponse(ctx context.Context, id string, name string, body ServiceVariablesControllerSetPreviewOnlyJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetPreviewOnlyResponse, error)
+
+	// ServicesControllerRepoWithResponse The service's repository, ready to clone
+	//
+	// The single-service form of a workspace’s /repos. Carries the slug the platform addresses this repository by, so a checkout made from it is one local agent mode recognises. The URL is returned exactly as configured and never carries credentials.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services/{id}/repo (the `ServicesControllerRepo` operationId).
+	ServicesControllerRepoWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServicesControllerRepoResponse, error)
+
+	// ServiceVariablesControllerInspectServiceWithResponse What a service's repository says about building it
+	//
+	// Its Dockerfiles (best first), whether the one in its build settings is there, the port the app listens on, and build risks. At `ref`, else the service’s branch.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services/{id}/repository-inspection (the `ServiceVariablesControllerInspectService` operationId).
+	ServiceVariablesControllerInspectServiceWithResponse(ctx context.Context, id string, params *ServiceVariablesControllerInspectServiceParams, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerInspectServiceResponse, error)
+
+	// ServiceVariablesControllerViewWithResponse The service's default variables, and which environments override them
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables (the `ServiceVariablesControllerView` operationId).
+	ServiceVariablesControllerViewWithResponse(ctx context.Context, id string, params *ServiceVariablesControllerViewParams, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerViewResponse, error)
+
+	// ServiceVariablesControllerDeleteDefaultWithResponse Delete a default (overrides of it stay)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerDeleteDefault` operationId).
+	ServiceVariablesControllerDeleteDefaultWithResponse(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDeleteDefaultResponse, error)
+
+	// ServiceVariablesControllerSetDefaultWithBodyWithResponse Set a default (creates it if new)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerSetDefault` operationId).
+	ServiceVariablesControllerSetDefaultWithBodyWithResponse(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetDefaultResponse, error)
+
+	// ServiceVariablesControllerSetDefaultWithResponse Set a default (creates it if new)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerSetDefault` operationId).
+	ServiceVariablesControllerSetDefaultWithResponse(ctx context.Context, id string, name string, body ServiceVariablesControllerSetDefaultJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetDefaultResponse, error)
+
+	// ServiceVariablesControllerSetSourceWithBodyWithResponse Set where a variable takes its value from: its stored value, a dependency or a linked service
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name}/source (the `ServiceVariablesControllerSetSource` operationId).
+	ServiceVariablesControllerSetSourceWithBodyWithResponse(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetSourceResponse, error)
+
+	// ServiceVariablesControllerSetSourceWithResponse Set where a variable takes its value from: its stored value, a dependency or a linked service
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name}/source (the `ServiceVariablesControllerSetSource` operationId).
+	ServiceVariablesControllerSetSourceWithResponse(ctx context.Context, id string, name string, body ServiceVariablesControllerSetSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetSourceResponse, error)
+
+	// ServiceVariablesControllerDefaultValueWithResponse Reveal a default's value (audited)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables/defaults/{name}/value (the `ServiceVariablesControllerDefaultValue` operationId).
+	ServiceVariablesControllerDefaultValueWithResponse(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDefaultValueResponse, error)
+
+	// ServiceVariablesControllerDeleteOverrideWithResponse Remove an override: the environment gets the default again
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerDeleteOverride` operationId).
+	ServiceVariablesControllerDeleteOverrideWithResponse(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDeleteOverrideResponse, error)
+
+	// ServiceVariablesControllerSetOverrideWithBodyWithResponse Override a variable in one environment
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerSetOverride` operationId).
+	ServiceVariablesControllerSetOverrideWithBodyWithResponse(ctx context.Context, id string, environmentId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetOverrideResponse, error)
+
+	// ServiceVariablesControllerSetOverrideWithResponse Override a variable in one environment
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerSetOverride` operationId).
+	ServiceVariablesControllerSetOverrideWithResponse(ctx context.Context, id string, environmentId string, name string, body ServiceVariablesControllerSetOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetOverrideResponse, error)
+
+	// ServiceVariablesControllerPromoteWithResponse Make an environment's value the default for every environment
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name}/promote (the `ServiceVariablesControllerPromote` operationId).
+	ServiceVariablesControllerPromoteWithResponse(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPromoteResponse, error)
+
+	// ServiceVariablesControllerOverrideValueWithResponse Reveal an environment override's value (audited)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name}/value (the `ServiceVariablesControllerOverrideValue` operationId).
+	ServiceVariablesControllerOverrideValueWithResponse(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerOverrideValueResponse, error)
+
+	// ServiceVariablesControllerLinkImpactWithResponse What one of the service's links does to its variables: the stored values it stands in for, which come back when it's removed, and others that point at the service it calls. Names only.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables/links/{linkId}/impact (the `ServiceVariablesControllerLinkImpact` operationId).
+	ServiceVariablesControllerLinkImpactWithResponse(ctx context.Context, id string, linkId string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerLinkImpactResponse, error)
+
+	// ServiceVariablesControllerApplyPasteWithBodyWithResponse Set the chosen pasted variables (new or changed ones only)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/paste (the `ServiceVariablesControllerApplyPaste` operationId).
+	ServiceVariablesControllerApplyPasteWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerApplyPasteResponse, error)
+
+	// ServiceVariablesControllerApplyPasteWithResponse Set the chosen pasted variables (new or changed ones only)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/paste (the `ServiceVariablesControllerApplyPaste` operationId).
+	ServiceVariablesControllerApplyPasteWithResponse(ctx context.Context, id string, body ServiceVariablesControllerApplyPasteJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerApplyPasteResponse, error)
+
+	// ServiceVariablesControllerPreviewPasteWithBodyWithResponse What pasting this text would set: each variable new, changed, the same or skipped (names only)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/paste/preview (the `ServiceVariablesControllerPreviewPaste` operationId).
+	ServiceVariablesControllerPreviewPasteWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPreviewPasteResponse, error)
+
+	// ServiceVariablesControllerPreviewPasteWithResponse What pasting this text would set: each variable new, changed, the same or skipped (names only)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/paste/preview (the `ServiceVariablesControllerPreviewPaste` operationId).
+	ServiceVariablesControllerPreviewPasteWithResponse(ctx context.Context, id string, body ServiceVariablesControllerPreviewPasteJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPreviewPasteResponse, error)
+
+	// ServiceVariablesControllerDeletePreviewWithResponse Previews get the variable as the environment does again
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerDeletePreview` operationId).
+	ServiceVariablesControllerDeletePreviewWithResponse(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDeletePreviewResponse, error)
+
+	// ServiceVariablesControllerSetPreviewWithBodyWithResponse Give workspace previews their own value of a variable, or leave it out of them
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerSetPreview` operationId).
+	ServiceVariablesControllerSetPreviewWithBodyWithResponse(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetPreviewResponse, error)
+
+	// ServiceVariablesControllerSetPreviewWithResponse Give workspace previews their own value of a variable, or leave it out of them
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerSetPreview` operationId).
+	ServiceVariablesControllerSetPreviewWithResponse(ctx context.Context, id string, name string, body ServiceVariablesControllerSetPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetPreviewResponse, error)
+
+	// ServiceVariablesControllerPreviewValueWithResponse Reveal a variable's preview value (audited)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables/previews/{name}/value (the `ServiceVariablesControllerPreviewValue` operationId).
+	ServiceVariablesControllerPreviewValueWithResponse(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPreviewValueResponse, error)
+
+	// ServiceVariablesControllerDismissSuggestionWithResponse Stop suggesting a dependency for this service (key `kind:PREFIX`, from the variables view)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/variables/suggestions/{key}/dismiss (the `ServiceVariablesControllerDismissSuggestion` operationId).
+	ServiceVariablesControllerDismissSuggestionWithResponse(ctx context.Context, id string, key string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDismissSuggestionResponse, error)
+
+	// ServiceVariablesControllerWiringWithResponse The service's variables by name and how they are wired (dependencies, links, suggestions, preview settings), without environment overrides
+	//
+	// Names only, under the Dependency permission rather than Secret: for those (and agents) who wire services but may not reveal values. Workspace editor tokens can read it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/services/{id}/variables/wiring (the `ServiceVariablesControllerWiring` operationId).
+	ServiceVariablesControllerWiringWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerWiringResponse, error)
+
+	// ServicesControllerRegenerateWebhookSecretWithResponse Generate or regenerate the CI/CD webhook secret for a service (one-time reveal)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/services/{id}/webhook/regenerate (the `ServicesControllerRegenerateWebhookSecret` operationId).
+	ServicesControllerRegenerateWebhookSecretWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServicesControllerRegenerateWebhookSecretResponse, error)
+
+	// TeamsControllerCreateWithBodyWithResponse performs a POST /api/v1/teams (the `TeamsControllerCreate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	TeamsControllerCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerCreateResponse, error)
+
+	// TeamsControllerCreateWithResponse performs a POST /api/v1/teams (the `TeamsControllerCreate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	TeamsControllerCreateWithResponse(ctx context.Context, body TeamsControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerCreateResponse, error)
+
+	// TeamsControllerAcceptTeamInvitationWithBodyWithResponse Accept a team invitation
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/teams/invitations/accept (the `TeamsControllerAcceptTeamInvitation` operationId).
+	TeamsControllerAcceptTeamInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerAcceptTeamInvitationResponse, error)
+
+	// TeamsControllerAcceptTeamInvitationWithResponse Accept a team invitation
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/teams/invitations/accept (the `TeamsControllerAcceptTeamInvitation` operationId).
+	TeamsControllerAcceptTeamInvitationWithResponse(ctx context.Context, body TeamsControllerAcceptTeamInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerAcceptTeamInvitationResponse, error)
+
+	// TeamsControllerDeclineTeamInvitationWithBodyWithResponse Decline a team invitation (public)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/teams/invitations/decline (the `TeamsControllerDeclineTeamInvitation` operationId).
+	TeamsControllerDeclineTeamInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerDeclineTeamInvitationResponse, error)
+
+	// TeamsControllerDeclineTeamInvitationWithResponse Decline a team invitation (public)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/teams/invitations/decline (the `TeamsControllerDeclineTeamInvitation` operationId).
+	TeamsControllerDeclineTeamInvitationWithResponse(ctx context.Context, body TeamsControllerDeclineTeamInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerDeclineTeamInvitationResponse, error)
+
+	// TeamsControllerGetTeamInvitationByTokenWithResponse Get team invitation details by token (public)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/teams/invitations/{token} (the `TeamsControllerGetTeamInvitationByToken` operationId).
+	TeamsControllerGetTeamInvitationByTokenWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*TeamsControllerGetTeamInvitationByTokenResponse, error)
+
+	// TeamsControllerFindAllWithResponse performs a GET /api/v1/teams/{organizationId} (the `TeamsControllerFindAll` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	TeamsControllerFindAllWithResponse(ctx context.Context, organizationId string, reqEditors ...RequestEditorFn) (*TeamsControllerFindAllResponse, error)
+
+	// TeamsControllerRemoveWithResponse performs a DELETE /api/v1/teams/{organizationId}/{id} (the `TeamsControllerRemove` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	TeamsControllerRemoveWithResponse(ctx context.Context, organizationId string, id string, reqEditors ...RequestEditorFn) (*TeamsControllerRemoveResponse, error)
+
+	// TeamsControllerFindOneWithResponse performs a GET /api/v1/teams/{organizationId}/{id} (the `TeamsControllerFindOne` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	TeamsControllerFindOneWithResponse(ctx context.Context, organizationId string, id string, reqEditors ...RequestEditorFn) (*TeamsControllerFindOneResponse, error)
+
+	// TeamsControllerUpdateWithBodyWithResponse performs a PATCH /api/v1/teams/{organizationId}/{id} (the `TeamsControllerUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	TeamsControllerUpdateWithBodyWithResponse(ctx context.Context, organizationId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerUpdateResponse, error)
+
+	// TeamsControllerUpdateWithResponse performs a PATCH /api/v1/teams/{organizationId}/{id} (the `TeamsControllerUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	TeamsControllerUpdateWithResponse(ctx context.Context, organizationId string, id string, body TeamsControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerUpdateResponse, error)
+
+	// TeamsControllerGetTeamInvitationsWithResponse Get all pending team invitations
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/teams/{organizationId}/{teamId}/invitations (the `TeamsControllerGetTeamInvitations` operationId).
+	TeamsControllerGetTeamInvitationsWithResponse(ctx context.Context, organizationId string, teamId string, reqEditors ...RequestEditorFn) (*TeamsControllerGetTeamInvitationsResponse, error)
+
+	// TeamsControllerRevokeInvitationWithResponse Revoke a pending invitation
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/teams/{organizationId}/{teamId}/invitations/{invitationId} (the `TeamsControllerRevokeInvitation` operationId).
+	TeamsControllerRevokeInvitationWithResponse(ctx context.Context, organizationId string, teamId string, invitationId string, reqEditors ...RequestEditorFn) (*TeamsControllerRevokeInvitationResponse, error)
+
+	// TeamsControllerResendInvitationWithResponse Resend a pending invitation
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/invitations/{invitationId}/resend (the `TeamsControllerResendInvitation` operationId).
+	TeamsControllerResendInvitationWithResponse(ctx context.Context, organizationId string, teamId string, invitationId string, reqEditors ...RequestEditorFn) (*TeamsControllerResendInvitationResponse, error)
+
+	// TeamsControllerGetTeamMembersWithResponse Get all team members
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerGetTeamMembers` operationId).
+	TeamsControllerGetTeamMembersWithResponse(ctx context.Context, organizationId string, teamId string, reqEditors ...RequestEditorFn) (*TeamsControllerGetTeamMembersResponse, error)
+
+	// TeamsControllerAddMemberWithBodyWithResponse Add an existing org member directly to the team
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerAddMember` operationId).
+	TeamsControllerAddMemberWithBodyWithResponse(ctx context.Context, organizationId string, teamId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerAddMemberResponse, error)
+
+	// TeamsControllerAddMemberWithResponse Add an existing org member directly to the team
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerAddMember` operationId).
+	TeamsControllerAddMemberWithResponse(ctx context.Context, organizationId string, teamId string, body TeamsControllerAddMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerAddMemberResponse, error)
+
+	// TeamsControllerInviteMemberWithBodyWithResponse Invite a new member to the team
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members/invite (the `TeamsControllerInviteMember` operationId).
+	TeamsControllerInviteMemberWithBodyWithResponse(ctx context.Context, organizationId string, teamId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerInviteMemberResponse, error)
+
+	// TeamsControllerInviteMemberWithResponse Invite a new member to the team
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members/invite (the `TeamsControllerInviteMember` operationId).
+	TeamsControllerInviteMemberWithResponse(ctx context.Context, organizationId string, teamId string, body TeamsControllerInviteMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerInviteMemberResponse, error)
+
+	// TeamsControllerRemoveMemberWithResponse Remove a member from the team
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/teams/{organizationId}/{teamId}/members/{memberId} (the `TeamsControllerRemoveMember` operationId).
+	TeamsControllerRemoveMemberWithResponse(ctx context.Context, organizationId string, teamId string, memberId string, reqEditors ...RequestEditorFn) (*TeamsControllerRemoveMemberResponse, error)
+
+	// TeamsControllerUpdateMemberRoleWithBodyWithResponse Update a team member's role
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/teams/{organizationId}/{teamId}/members/{memberId}/role (the `TeamsControllerUpdateMemberRole` operationId).
+	TeamsControllerUpdateMemberRoleWithBodyWithResponse(ctx context.Context, organizationId string, teamId string, memberId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerUpdateMemberRoleResponse, error)
+
+	// TeamsControllerUpdateMemberRoleWithResponse Update a team member's role
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/teams/{organizationId}/{teamId}/members/{memberId}/role (the `TeamsControllerUpdateMemberRole` operationId).
+	TeamsControllerUpdateMemberRoleWithResponse(ctx context.Context, organizationId string, teamId string, memberId string, body TeamsControllerUpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerUpdateMemberRoleResponse, error)
+
+	// ApiTokensControllerListTokensWithResponse List the current user's API tokens
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/users/me/api-tokens (the `ApiTokensControllerListTokens` operationId).
+	ApiTokensControllerListTokensWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ApiTokensControllerListTokensResponse, error)
+
+	// ApiTokensControllerCreateTokenWithBodyWithResponse Create a new API token
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/users/me/api-tokens (the `ApiTokensControllerCreateToken` operationId).
+	ApiTokensControllerCreateTokenWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiTokensControllerCreateTokenResponse, error)
+
+	// ApiTokensControllerCreateTokenWithResponse Create a new API token
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/users/me/api-tokens (the `ApiTokensControllerCreateToken` operationId).
+	ApiTokensControllerCreateTokenWithResponse(ctx context.Context, body ApiTokensControllerCreateTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiTokensControllerCreateTokenResponse, error)
+
+	// ApiTokensControllerGetAvailableScopesWithResponse Get available token scopes for token creation
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/users/me/api-tokens/scopes (the `ApiTokensControllerGetAvailableScopes` operationId).
+	ApiTokensControllerGetAvailableScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ApiTokensControllerGetAvailableScopesResponse, error)
+
+	// ApiTokensControllerRevokeTokenWithResponse Revoke an API token
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/users/me/api-tokens/{tokenId} (the `ApiTokensControllerRevokeToken` operationId).
+	ApiTokensControllerRevokeTokenWithResponse(ctx context.Context, tokenId string, reqEditors ...RequestEditorFn) (*ApiTokensControllerRevokeTokenResponse, error)
+}
+
+type DomainsControllerListDomainsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainListResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsControllerListDomainsResponse) GetJSON200() *DomainListResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerListDomainsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerListDomainsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerListDomainsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerListDomainsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerCheckAvailabilityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerCheckAvailabilityResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerCheckAvailabilityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerCheckAvailabilityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerCheckAvailabilityResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerConnectDomainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DomainConnectResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r DomainsControllerConnectDomainResponse) GetJSON201() *DomainConnectResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerConnectDomainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerConnectDomainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerConnectDomainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerConnectDomainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerImportDomainsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DomainListResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r DomainsControllerImportDomainsResponse) GetJSON201() *DomainListResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerImportDomainsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerImportDomainsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerImportDomainsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerImportDomainsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerRegisterDomainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DomainResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r DomainsControllerRegisterDomainResponse) GetJSON201() *DomainResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerRegisterDomainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerRegisterDomainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerRegisterDomainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerRegisterDomainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerRemoveDomainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainSuccessResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsControllerRemoveDomainResponse) GetJSON200() *DomainSuccessResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerRemoveDomainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerRemoveDomainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerRemoveDomainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerRemoveDomainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerGetDomainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsControllerGetDomainResponse) GetJSON200() *DomainResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerGetDomainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerGetDomainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerGetDomainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerGetDomainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerGetDnsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DnsRecordListResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsControllerGetDnsResponse) GetJSON200() *DnsRecordListResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerGetDnsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerGetDnsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerGetDnsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerGetDnsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerUpdateDnsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainSuccessResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsControllerUpdateDnsResponse) GetJSON200() *DomainSuccessResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerUpdateDnsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerUpdateDnsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerUpdateDnsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerUpdateDnsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerCreateDnsRecordResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DnsRecordResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r DomainsControllerCreateDnsRecordResponse) GetJSON201() *DnsRecordResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerCreateDnsRecordResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerCreateDnsRecordResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerCreateDnsRecordResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerCreateDnsRecordResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerDeleteDnsRecordResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainSuccessResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsControllerDeleteDnsRecordResponse) GetJSON200() *DomainSuccessResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerDeleteDnsRecordResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerDeleteDnsRecordResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerDeleteDnsRecordResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerDeleteDnsRecordResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerUpdateDnsRecordResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DnsRecordResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsControllerUpdateDnsRecordResponse) GetJSON200() *DnsRecordResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerUpdateDnsRecordResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerUpdateDnsRecordResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerUpdateDnsRecordResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerUpdateDnsRecordResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerCheckRegistrationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DomainResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r DomainsControllerCheckRegistrationResponse) GetJSON201() *DomainResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerCheckRegistrationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerCheckRegistrationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerCheckRegistrationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerCheckRegistrationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerRenewDomainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DomainResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r DomainsControllerRenewDomainResponse) GetJSON201() *DomainResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerRenewDomainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerRenewDomainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerRenewDomainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerRenewDomainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsControllerVerifyDomainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DomainResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r DomainsControllerVerifyDomainResponse) GetJSON201() *DomainResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsControllerVerifyDomainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsControllerVerifyDomainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsControllerVerifyDomainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsControllerVerifyDomainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type EnvironmentsControllerFindAllResponse struct {
@@ -7541,6 +17367,320 @@ func (r OrganizationsControllerSuspendMemberResponse) ContentType() string {
 	return ""
 }
 
+type RolesControllerFindAllResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]RoleResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RolesControllerFindAllResponse) GetJSON200() *[]RoleResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r RolesControllerFindAllResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RolesControllerFindAllResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RolesControllerFindAllResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RolesControllerFindAllResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RolesControllerCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *RoleResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r RolesControllerCreateResponse) GetJSON201() *RoleResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r RolesControllerCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RolesControllerCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RolesControllerCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RolesControllerCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RolesControllerGetTemplatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r RolesControllerGetTemplatesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RolesControllerGetTemplatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RolesControllerGetTemplatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RolesControllerGetTemplatesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RolesControllerRemoveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r RolesControllerRemoveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RolesControllerRemoveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RolesControllerRemoveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RolesControllerRemoveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RolesControllerFindOneResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RoleResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RolesControllerFindOneResponse) GetJSON200() *RoleResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r RolesControllerFindOneResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RolesControllerFindOneResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RolesControllerFindOneResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RolesControllerFindOneResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RolesControllerUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RoleResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RolesControllerUpdateResponse) GetJSON200() *RoleResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r RolesControllerUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RolesControllerUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RolesControllerUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RolesControllerUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RolesControllerDuplicateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *RoleResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r RolesControllerDuplicateResponse) GetJSON201() *RoleResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r RolesControllerDuplicateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RolesControllerDuplicateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RolesControllerDuplicateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RolesControllerDuplicateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RolesControllerGetRoleUsageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RoleUsageDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RolesControllerGetRoleUsageResponse) GetJSON200() *RoleUsageDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r RolesControllerGetRoleUsageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RolesControllerGetRoleUsageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RolesControllerGetRoleUsageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RolesControllerGetRoleUsageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type OrganizationSecurityControllerGetPolicyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -7603,6 +17743,47 @@ func (r OrganizationSecurityControllerSetPolicyResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r OrganizationSecurityControllerSetPolicyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PermissionsControllerGetPermissionMetadataResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]PermissionGroupDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PermissionsControllerGetPermissionMetadataResponse) GetJSON200() *[]PermissionGroupDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r PermissionsControllerGetPermissionMetadataResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PermissionsControllerGetPermissionMetadataResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PermissionsControllerGetPermissionMetadataResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PermissionsControllerGetPermissionMetadataResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -7941,6 +18122,2583 @@ func (r ProjectsControllerAssignTeamResponse) ContentType() string {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
+}
+
+type ServicesControllerFindAllResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]Service
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServicesControllerFindAllResponse) GetJSON200() *[]Service {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerFindAllResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerFindAllResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerFindAllResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerFindAllResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Service
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ServicesControllerCreateResponse) GetJSON201() *Service {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerDiscoverResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]map[string]any
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceVariablesControllerDiscoverResponse) GetJSON200() *[]map[string]any {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerDiscoverResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerDiscoverResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerDiscoverResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerDiscoverResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerPreviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]any
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceVariablesControllerPreviewResponse) GetJSON200() *map[string]any {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerPreviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerPreviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerPreviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerPreviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerInspectRepositoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]any
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceVariablesControllerInspectRepositoryResponse) GetJSON200() *map[string]any {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerInspectRepositoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerInspectRepositoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerInspectRepositoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerInspectRepositoryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerRemoveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerRemoveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerRemoveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerRemoveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerRemoveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerFindOneResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Service
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServicesControllerFindOneResponse) GetJSON200() *Service {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerFindOneResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerFindOneResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerFindOneResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerFindOneResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Service
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServicesControllerUpdateResponse) GetJSON200() *Service {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerUpdateConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Service
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServicesControllerUpdateConfigResponse) GetJSON200() *Service {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerUpdateConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerUpdateConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerUpdateConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerUpdateConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerListSourcesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]map[string]any
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceVariablesControllerListSourcesResponse) GetJSON200() *[]map[string]any {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerListSourcesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerListSourcesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerListSourcesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerListSourcesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerUpsertSourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerUpsertSourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerUpsertSourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerUpsertSourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerUpsertSourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerDeleteSourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerDeleteSourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerDeleteSourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerDeleteSourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerDeleteSourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerSyncSourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerSyncSourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerSyncSourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerSyncSourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerSyncSourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerListEnvironmentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ServiceEnvironment
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServicesControllerListEnvironmentsResponse) GetJSON200() *[]ServiceEnvironment {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerListEnvironmentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerListEnvironmentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerListEnvironmentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerListEnvironmentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerAttachEnvironmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ServiceEnvironment
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ServicesControllerAttachEnvironmentResponse) GetJSON201() *ServiceEnvironment {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerAttachEnvironmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerAttachEnvironmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerAttachEnvironmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerAttachEnvironmentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerDetachEnvironmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerDetachEnvironmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerDetachEnvironmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerDetachEnvironmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerDetachEnvironmentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerUpdateEnvironmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ServiceEnvironment
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServicesControllerUpdateEnvironmentResponse) GetJSON200() *ServiceEnvironment {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerUpdateEnvironmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerUpdateEnvironmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerUpdateEnvironmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerUpdateEnvironmentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerForkRepositoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerForkRepositoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerForkRepositoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerForkRepositoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerForkRepositoryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerClearPreviewOnlyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerClearPreviewOnlyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerClearPreviewOnlyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerClearPreviewOnlyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerClearPreviewOnlyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerSetPreviewOnlyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerSetPreviewOnlyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerSetPreviewOnlyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerSetPreviewOnlyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerSetPreviewOnlyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerRepoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CloneTargetDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServicesControllerRepoResponse) GetJSON200() *CloneTargetDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerRepoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerRepoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerRepoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerRepoResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerInspectServiceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]any
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceVariablesControllerInspectServiceResponse) GetJSON200() *map[string]any {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerInspectServiceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerInspectServiceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerInspectServiceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerInspectServiceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerViewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]any
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceVariablesControllerViewResponse) GetJSON200() *map[string]any {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerViewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerViewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerViewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerViewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerDeleteDefaultResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerDeleteDefaultResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerDeleteDefaultResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerDeleteDefaultResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerDeleteDefaultResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerSetDefaultResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SetVariableResultDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceVariablesControllerSetDefaultResponse) GetJSON200() *SetVariableResultDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerSetDefaultResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerSetDefaultResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerSetDefaultResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerSetDefaultResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerSetSourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerSetSourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerSetSourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerSetSourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerSetSourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerDefaultValueResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VariableValueDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceVariablesControllerDefaultValueResponse) GetJSON200() *VariableValueDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerDefaultValueResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerDefaultValueResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerDefaultValueResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerDefaultValueResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerDeleteOverrideResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerDeleteOverrideResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerDeleteOverrideResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerDeleteOverrideResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerDeleteOverrideResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerSetOverrideResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerSetOverrideResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerSetOverrideResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerSetOverrideResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerSetOverrideResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerPromoteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerPromoteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerPromoteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerPromoteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerPromoteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerOverrideValueResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerOverrideValueResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerOverrideValueResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerOverrideValueResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerOverrideValueResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerLinkImpactResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]any
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceVariablesControllerLinkImpactResponse) GetJSON200() *map[string]any {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerLinkImpactResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerLinkImpactResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerLinkImpactResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerLinkImpactResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerApplyPasteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerApplyPasteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerApplyPasteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerApplyPasteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerApplyPasteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerPreviewPasteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]any
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceVariablesControllerPreviewPasteResponse) GetJSON200() *map[string]any {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerPreviewPasteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerPreviewPasteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerPreviewPasteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerPreviewPasteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerDeletePreviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerDeletePreviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerDeletePreviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerDeletePreviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerDeletePreviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerSetPreviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerSetPreviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerSetPreviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerSetPreviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerSetPreviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerPreviewValueResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerPreviewValueResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerPreviewValueResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerPreviewValueResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerPreviewValueResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerDismissSuggestionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerDismissSuggestionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerDismissSuggestionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerDismissSuggestionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerDismissSuggestionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceVariablesControllerWiringResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]any
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceVariablesControllerWiringResponse) GetJSON200() *map[string]any {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceVariablesControllerWiringResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceVariablesControllerWiringResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceVariablesControllerWiringResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceVariablesControllerWiringResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServicesControllerRegenerateWebhookSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServicesControllerRegenerateWebhookSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServicesControllerRegenerateWebhookSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServicesControllerRegenerateWebhookSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServicesControllerRegenerateWebhookSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Team
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r TeamsControllerCreateResponse) GetJSON201() *Team {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerAcceptTeamInvitationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *TeamMemberResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r TeamsControllerAcceptTeamInvitationResponse) GetJSON201() *TeamMemberResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerAcceptTeamInvitationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerAcceptTeamInvitationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerAcceptTeamInvitationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerAcceptTeamInvitationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerDeclineTeamInvitationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerDeclineTeamInvitationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerDeclineTeamInvitationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerDeclineTeamInvitationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerDeclineTeamInvitationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerGetTeamInvitationByTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TeamInvitationPublicResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TeamsControllerGetTeamInvitationByTokenResponse) GetJSON200() *TeamInvitationPublicResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerGetTeamInvitationByTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerGetTeamInvitationByTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerGetTeamInvitationByTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerGetTeamInvitationByTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerFindAllResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]TeamsResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TeamsControllerFindAllResponse) GetJSON200() *[]TeamsResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerFindAllResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerFindAllResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerFindAllResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerFindAllResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerRemoveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerRemoveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerRemoveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerRemoveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerRemoveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerFindOneResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TeamsResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TeamsControllerFindOneResponse) GetJSON200() *TeamsResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerFindOneResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerFindOneResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerFindOneResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerFindOneResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerGetTeamInvitationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]TeamInvitationResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TeamsControllerGetTeamInvitationsResponse) GetJSON200() *[]TeamInvitationResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerGetTeamInvitationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerGetTeamInvitationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerGetTeamInvitationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerGetTeamInvitationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerRevokeInvitationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerRevokeInvitationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerRevokeInvitationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerRevokeInvitationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerRevokeInvitationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerResendInvitationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TeamInvitationResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TeamsControllerResendInvitationResponse) GetJSON200() *TeamInvitationResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerResendInvitationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerResendInvitationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerResendInvitationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerResendInvitationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerGetTeamMembersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]TeamMemberResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TeamsControllerGetTeamMembersResponse) GetJSON200() *[]TeamMemberResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerGetTeamMembersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerGetTeamMembersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerGetTeamMembersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerGetTeamMembersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerAddMemberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *TeamMemberResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r TeamsControllerAddMemberResponse) GetJSON201() *TeamMemberResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerAddMemberResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerAddMemberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerAddMemberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerAddMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerInviteMemberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *TeamInvitationResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r TeamsControllerInviteMemberResponse) GetJSON201() *TeamInvitationResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerInviteMemberResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerInviteMemberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerInviteMemberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerInviteMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerRemoveMemberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerRemoveMemberResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerRemoveMemberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerRemoveMemberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerRemoveMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TeamsControllerUpdateMemberRoleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TeamMemberResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TeamsControllerUpdateMemberRoleResponse) GetJSON200() *TeamMemberResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r TeamsControllerUpdateMemberRoleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TeamsControllerUpdateMemberRoleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TeamsControllerUpdateMemberRoleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TeamsControllerUpdateMemberRoleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApiTokensControllerListTokensResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ApiTokenResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ApiTokensControllerListTokensResponse) GetJSON200() *[]ApiTokenResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ApiTokensControllerListTokensResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApiTokensControllerListTokensResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApiTokensControllerListTokensResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApiTokensControllerListTokensResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApiTokensControllerCreateTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *CreateApiTokenResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ApiTokensControllerCreateTokenResponse) GetJSON201() *CreateApiTokenResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r ApiTokensControllerCreateTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApiTokensControllerCreateTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApiTokensControllerCreateTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApiTokensControllerCreateTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApiTokensControllerGetAvailableScopesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]TokenScopeGroupDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ApiTokensControllerGetAvailableScopesResponse) GetJSON200() *[]TokenScopeGroupDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ApiTokensControllerGetAvailableScopesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApiTokensControllerGetAvailableScopesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApiTokensControllerGetAvailableScopesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApiTokensControllerGetAvailableScopesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApiTokensControllerRevokeTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ApiTokensControllerRevokeTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApiTokensControllerRevokeTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApiTokensControllerRevokeTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApiTokensControllerRevokeTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// DomainsControllerListDomainsWithResponse List all domains for an organization
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/domains/organizations/{orgId} (the `DomainsControllerListDomains` operationId).
+func (c *ClientWithResponses) DomainsControllerListDomainsWithResponse(ctx context.Context, orgId string, reqEditors ...RequestEditorFn) (*DomainsControllerListDomainsResponse, error) {
+	rsp, err := c.DomainsControllerListDomains(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerListDomainsResponse(rsp)
+}
+
+// DomainsControllerCheckAvailabilityWithBodyWithResponse Check domain name availability and pricing
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/check (the `DomainsControllerCheckAvailability` operationId).
+func (c *ClientWithResponses) DomainsControllerCheckAvailabilityWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerCheckAvailabilityResponse, error) {
+	rsp, err := c.DomainsControllerCheckAvailabilityWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerCheckAvailabilityResponse(rsp)
+}
+
+// DomainsControllerCheckAvailabilityWithResponse Check domain name availability and pricing
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/check (the `DomainsControllerCheckAvailability` operationId).
+func (c *ClientWithResponses) DomainsControllerCheckAvailabilityWithResponse(ctx context.Context, orgId string, body DomainsControllerCheckAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerCheckAvailabilityResponse, error) {
+	rsp, err := c.DomainsControllerCheckAvailability(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerCheckAvailabilityResponse(rsp)
+}
+
+// DomainsControllerConnectDomainWithBodyWithResponse Connect an existing domain (returns verification TXT record)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/connect (the `DomainsControllerConnectDomain` operationId).
+func (c *ClientWithResponses) DomainsControllerConnectDomainWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerConnectDomainResponse, error) {
+	rsp, err := c.DomainsControllerConnectDomainWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerConnectDomainResponse(rsp)
+}
+
+// DomainsControllerConnectDomainWithResponse Connect an existing domain (returns verification TXT record)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/connect (the `DomainsControllerConnectDomain` operationId).
+func (c *ClientWithResponses) DomainsControllerConnectDomainWithResponse(ctx context.Context, orgId string, body DomainsControllerConnectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerConnectDomainResponse, error) {
+	rsp, err := c.DomainsControllerConnectDomain(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerConnectDomainResponse(rsp)
+}
+
+// DomainsControllerImportDomainsWithBodyWithResponse Import domains from the connected Cloudflare account (verified by the zone)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/import (the `DomainsControllerImportDomains` operationId).
+func (c *ClientWithResponses) DomainsControllerImportDomainsWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerImportDomainsResponse, error) {
+	rsp, err := c.DomainsControllerImportDomainsWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerImportDomainsResponse(rsp)
+}
+
+// DomainsControllerImportDomainsWithResponse Import domains from the connected Cloudflare account (verified by the zone)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/import (the `DomainsControllerImportDomains` operationId).
+func (c *ClientWithResponses) DomainsControllerImportDomainsWithResponse(ctx context.Context, orgId string, body DomainsControllerImportDomainsJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerImportDomainsResponse, error) {
+	rsp, err := c.DomainsControllerImportDomains(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerImportDomainsResponse(rsp)
+}
+
+// DomainsControllerRegisterDomainWithBodyWithResponse Purchase and register a new domain
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/register (the `DomainsControllerRegisterDomain` operationId).
+func (c *ClientWithResponses) DomainsControllerRegisterDomainWithBodyWithResponse(ctx context.Context, orgId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerRegisterDomainResponse, error) {
+	rsp, err := c.DomainsControllerRegisterDomainWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerRegisterDomainResponse(rsp)
+}
+
+// DomainsControllerRegisterDomainWithResponse Purchase and register a new domain
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/organizations/{orgId}/register (the `DomainsControllerRegisterDomain` operationId).
+func (c *ClientWithResponses) DomainsControllerRegisterDomainWithResponse(ctx context.Context, orgId string, body DomainsControllerRegisterDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerRegisterDomainResponse, error) {
+	rsp, err := c.DomainsControllerRegisterDomain(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerRegisterDomainResponse(rsp)
+}
+
+// DomainsControllerRemoveDomainWithResponse Remove a domain from the organization
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/domains/{id} (the `DomainsControllerRemoveDomain` operationId).
+func (c *ClientWithResponses) DomainsControllerRemoveDomainWithResponse(ctx context.Context, id string, params *DomainsControllerRemoveDomainParams, reqEditors ...RequestEditorFn) (*DomainsControllerRemoveDomainResponse, error) {
+	rsp, err := c.DomainsControllerRemoveDomain(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerRemoveDomainResponse(rsp)
+}
+
+// DomainsControllerGetDomainWithResponse Get a single domain
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/domains/{id} (the `DomainsControllerGetDomain` operationId).
+func (c *ClientWithResponses) DomainsControllerGetDomainWithResponse(ctx context.Context, id string, params *DomainsControllerGetDomainParams, reqEditors ...RequestEditorFn) (*DomainsControllerGetDomainResponse, error) {
+	rsp, err := c.DomainsControllerGetDomain(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerGetDomainResponse(rsp)
+}
+
+// DomainsControllerGetDnsWithResponse Get DNS records for a domain
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/domains/{id}/dns (the `DomainsControllerGetDns` operationId).
+func (c *ClientWithResponses) DomainsControllerGetDnsWithResponse(ctx context.Context, id string, params *DomainsControllerGetDnsParams, reqEditors ...RequestEditorFn) (*DomainsControllerGetDnsResponse, error) {
+	rsp, err := c.DomainsControllerGetDns(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerGetDnsResponse(rsp)
+}
+
+// DomainsControllerUpdateDnsWithBodyWithResponse Update DNS records for a domain (full replace)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/domains/{id}/dns (the `DomainsControllerUpdateDns` operationId).
+func (c *ClientWithResponses) DomainsControllerUpdateDnsWithBodyWithResponse(ctx context.Context, id string, params *DomainsControllerUpdateDnsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerUpdateDnsResponse, error) {
+	rsp, err := c.DomainsControllerUpdateDnsWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerUpdateDnsResponse(rsp)
+}
+
+// DomainsControllerUpdateDnsWithResponse Update DNS records for a domain (full replace)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/domains/{id}/dns (the `DomainsControllerUpdateDns` operationId).
+func (c *ClientWithResponses) DomainsControllerUpdateDnsWithResponse(ctx context.Context, id string, params *DomainsControllerUpdateDnsParams, body DomainsControllerUpdateDnsJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerUpdateDnsResponse, error) {
+	rsp, err := c.DomainsControllerUpdateDns(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerUpdateDnsResponse(rsp)
+}
+
+// DomainsControllerCreateDnsRecordWithBodyWithResponse Add one DNS record
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/{id}/dns/records (the `DomainsControllerCreateDnsRecord` operationId).
+func (c *ClientWithResponses) DomainsControllerCreateDnsRecordWithBodyWithResponse(ctx context.Context, id string, params *DomainsControllerCreateDnsRecordParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerCreateDnsRecordResponse, error) {
+	rsp, err := c.DomainsControllerCreateDnsRecordWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerCreateDnsRecordResponse(rsp)
+}
+
+// DomainsControllerCreateDnsRecordWithResponse Add one DNS record
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/{id}/dns/records (the `DomainsControllerCreateDnsRecord` operationId).
+func (c *ClientWithResponses) DomainsControllerCreateDnsRecordWithResponse(ctx context.Context, id string, params *DomainsControllerCreateDnsRecordParams, body DomainsControllerCreateDnsRecordJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerCreateDnsRecordResponse, error) {
+	rsp, err := c.DomainsControllerCreateDnsRecord(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerCreateDnsRecordResponse(rsp)
+}
+
+// DomainsControllerDeleteDnsRecordWithResponse Delete one DNS record
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerDeleteDnsRecord` operationId).
+func (c *ClientWithResponses) DomainsControllerDeleteDnsRecordWithResponse(ctx context.Context, id string, recordId string, params *DomainsControllerDeleteDnsRecordParams, reqEditors ...RequestEditorFn) (*DomainsControllerDeleteDnsRecordResponse, error) {
+	rsp, err := c.DomainsControllerDeleteDnsRecord(ctx, id, recordId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerDeleteDnsRecordResponse(rsp)
+}
+
+// DomainsControllerUpdateDnsRecordWithBodyWithResponse Change one DNS record
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerUpdateDnsRecord` operationId).
+func (c *ClientWithResponses) DomainsControllerUpdateDnsRecordWithBodyWithResponse(ctx context.Context, id string, recordId string, params *DomainsControllerUpdateDnsRecordParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerUpdateDnsRecordResponse, error) {
+	rsp, err := c.DomainsControllerUpdateDnsRecordWithBody(ctx, id, recordId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerUpdateDnsRecordResponse(rsp)
+}
+
+// DomainsControllerUpdateDnsRecordWithResponse Change one DNS record
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/domains/{id}/dns/records/{recordId} (the `DomainsControllerUpdateDnsRecord` operationId).
+func (c *ClientWithResponses) DomainsControllerUpdateDnsRecordWithResponse(ctx context.Context, id string, recordId string, params *DomainsControllerUpdateDnsRecordParams, body DomainsControllerUpdateDnsRecordJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerUpdateDnsRecordResponse, error) {
+	rsp, err := c.DomainsControllerUpdateDnsRecord(ctx, id, recordId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerUpdateDnsRecordResponse(rsp)
+}
+
+// DomainsControllerCheckRegistrationWithResponse Ask Cloudflare again how a registration is going
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/{id}/registration/check (the `DomainsControllerCheckRegistration` operationId).
+func (c *ClientWithResponses) DomainsControllerCheckRegistrationWithResponse(ctx context.Context, id string, params *DomainsControllerCheckRegistrationParams, reqEditors ...RequestEditorFn) (*DomainsControllerCheckRegistrationResponse, error) {
+	rsp, err := c.DomainsControllerCheckRegistration(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerCheckRegistrationResponse(rsp)
+}
+
+// DomainsControllerRenewDomainWithBodyWithResponse Renew a purchased domain
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/{id}/renew (the `DomainsControllerRenewDomain` operationId).
+func (c *ClientWithResponses) DomainsControllerRenewDomainWithBodyWithResponse(ctx context.Context, id string, params *DomainsControllerRenewDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsControllerRenewDomainResponse, error) {
+	rsp, err := c.DomainsControllerRenewDomainWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerRenewDomainResponse(rsp)
+}
+
+// DomainsControllerRenewDomainWithResponse Renew a purchased domain
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/{id}/renew (the `DomainsControllerRenewDomain` operationId).
+func (c *ClientWithResponses) DomainsControllerRenewDomainWithResponse(ctx context.Context, id string, params *DomainsControllerRenewDomainParams, body DomainsControllerRenewDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsControllerRenewDomainResponse, error) {
+	rsp, err := c.DomainsControllerRenewDomain(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerRenewDomainResponse(rsp)
+}
+
+// DomainsControllerVerifyDomainWithResponse Verify domain ownership via TXT record
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/domains/{id}/verify (the `DomainsControllerVerifyDomain` operationId).
+func (c *ClientWithResponses) DomainsControllerVerifyDomainWithResponse(ctx context.Context, id string, params *DomainsControllerVerifyDomainParams, reqEditors ...RequestEditorFn) (*DomainsControllerVerifyDomainResponse, error) {
+	rsp, err := c.DomainsControllerVerifyDomain(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsControllerVerifyDomainResponse(rsp)
 }
 
 // EnvironmentsControllerFindAllWithResponse Get all environments
@@ -8458,6 +21216,136 @@ func (c *ClientWithResponses) OrganizationsControllerSuspendMemberWithResponse(c
 	return ParseOrganizationsControllerSuspendMemberResponse(rsp)
 }
 
+// RolesControllerFindAllWithResponse Get all roles for an organization
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{organizationId}/roles (the `RolesControllerFindAll` operationId).
+func (c *ClientWithResponses) RolesControllerFindAllWithResponse(ctx context.Context, organizationId string, reqEditors ...RequestEditorFn) (*RolesControllerFindAllResponse, error) {
+	rsp, err := c.RolesControllerFindAll(ctx, organizationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRolesControllerFindAllResponse(rsp)
+}
+
+// RolesControllerCreateWithBodyWithResponse Create a new custom role
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{organizationId}/roles (the `RolesControllerCreate` operationId).
+func (c *ClientWithResponses) RolesControllerCreateWithBodyWithResponse(ctx context.Context, organizationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RolesControllerCreateResponse, error) {
+	rsp, err := c.RolesControllerCreateWithBody(ctx, organizationId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRolesControllerCreateResponse(rsp)
+}
+
+// RolesControllerCreateWithResponse Create a new custom role
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{organizationId}/roles (the `RolesControllerCreate` operationId).
+func (c *ClientWithResponses) RolesControllerCreateWithResponse(ctx context.Context, organizationId string, body RolesControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*RolesControllerCreateResponse, error) {
+	rsp, err := c.RolesControllerCreate(ctx, organizationId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRolesControllerCreateResponse(rsp)
+}
+
+// RolesControllerGetTemplatesWithResponse Get default role templates
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{organizationId}/roles/templates (the `RolesControllerGetTemplates` operationId).
+func (c *ClientWithResponses) RolesControllerGetTemplatesWithResponse(ctx context.Context, organizationId any, reqEditors ...RequestEditorFn) (*RolesControllerGetTemplatesResponse, error) {
+	rsp, err := c.RolesControllerGetTemplates(ctx, organizationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRolesControllerGetTemplatesResponse(rsp)
+}
+
+// RolesControllerRemoveWithResponse Delete a custom role
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerRemove` operationId).
+func (c *ClientWithResponses) RolesControllerRemoveWithResponse(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*RolesControllerRemoveResponse, error) {
+	rsp, err := c.RolesControllerRemove(ctx, organizationId, roleId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRolesControllerRemoveResponse(rsp)
+}
+
+// RolesControllerFindOneWithResponse Get a specific role
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerFindOne` operationId).
+func (c *ClientWithResponses) RolesControllerFindOneWithResponse(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*RolesControllerFindOneResponse, error) {
+	rsp, err := c.RolesControllerFindOne(ctx, organizationId, roleId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRolesControllerFindOneResponse(rsp)
+}
+
+// RolesControllerUpdateWithBodyWithResponse Update a custom role
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerUpdate` operationId).
+func (c *ClientWithResponses) RolesControllerUpdateWithBodyWithResponse(ctx context.Context, organizationId string, roleId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RolesControllerUpdateResponse, error) {
+	rsp, err := c.RolesControllerUpdateWithBody(ctx, organizationId, roleId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRolesControllerUpdateResponse(rsp)
+}
+
+// RolesControllerUpdateWithResponse Update a custom role
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/organizations/{organizationId}/roles/{roleId} (the `RolesControllerUpdate` operationId).
+func (c *ClientWithResponses) RolesControllerUpdateWithResponse(ctx context.Context, organizationId string, roleId string, body RolesControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*RolesControllerUpdateResponse, error) {
+	rsp, err := c.RolesControllerUpdate(ctx, organizationId, roleId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRolesControllerUpdateResponse(rsp)
+}
+
+// RolesControllerDuplicateWithResponse Duplicate an existing role
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/organizations/{organizationId}/roles/{roleId}/duplicate (the `RolesControllerDuplicate` operationId).
+func (c *ClientWithResponses) RolesControllerDuplicateWithResponse(ctx context.Context, organizationId string, roleId string, reqEditors ...RequestEditorFn) (*RolesControllerDuplicateResponse, error) {
+	rsp, err := c.RolesControllerDuplicate(ctx, organizationId, roleId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRolesControllerDuplicateResponse(rsp)
+}
+
+// RolesControllerGetRoleUsageWithResponse Get role usage statistics
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/organizations/{organizationId}/roles/{roleId}/usage (the `RolesControllerGetRoleUsage` operationId).
+func (c *ClientWithResponses) RolesControllerGetRoleUsageWithResponse(ctx context.Context, organizationId any, roleId string, reqEditors ...RequestEditorFn) (*RolesControllerGetRoleUsageResponse, error) {
+	rsp, err := c.RolesControllerGetRoleUsage(ctx, organizationId, roleId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRolesControllerGetRoleUsageResponse(rsp)
+}
+
 // OrganizationSecurityControllerGetPolicyWithResponse Get the organization's security policy
 //
 // Returns a wrapper object for the known response body format(s).
@@ -8495,6 +21383,19 @@ func (c *ClientWithResponses) OrganizationSecurityControllerSetPolicyWithRespons
 		return nil, err
 	}
 	return ParseOrganizationSecurityControllerSetPolicyResponse(rsp)
+}
+
+// PermissionsControllerGetPermissionMetadataWithResponse Get all available permissions with metadata
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/permissions/metadata (the `PermissionsControllerGetPermissionMetadata` operationId).
+func (c *ClientWithResponses) PermissionsControllerGetPermissionMetadataWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*PermissionsControllerGetPermissionMetadataResponse, error) {
+	rsp, err := c.PermissionsControllerGetPermissionMetadata(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePermissionsControllerGetPermissionMetadataResponse(rsp)
 }
 
 // ProjectsControllerFindAllWithResponse Get all projects
@@ -8664,6 +21565,1491 @@ func (c *ClientWithResponses) ProjectsControllerAssignTeamWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseProjectsControllerAssignTeamResponse(rsp)
+}
+
+// ServicesControllerFindAllWithResponse Get all services
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services (the `ServicesControllerFindAll` operationId).
+func (c *ClientWithResponses) ServicesControllerFindAllWithResponse(ctx context.Context, params *ServicesControllerFindAllParams, reqEditors ...RequestEditorFn) (*ServicesControllerFindAllResponse, error) {
+	rsp, err := c.ServicesControllerFindAll(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerFindAllResponse(rsp)
+}
+
+// ServicesControllerCreateWithBodyWithResponse Create a new service
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services (the `ServicesControllerCreate` operationId).
+func (c *ClientWithResponses) ServicesControllerCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerCreateResponse, error) {
+	rsp, err := c.ServicesControllerCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerCreateResponse(rsp)
+}
+
+// ServicesControllerCreateWithResponse Create a new service
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services (the `ServicesControllerCreate` operationId).
+func (c *ClientWithResponses) ServicesControllerCreateWithResponse(ctx context.Context, body ServicesControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerCreateResponse, error) {
+	rsp, err := c.ServicesControllerCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerCreateResponse(rsp)
+}
+
+// ServiceVariablesControllerDiscoverWithBodyWithResponse Environment files in a repository, most likely first
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/env-sources/discover (the `ServiceVariablesControllerDiscover` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerDiscoverWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDiscoverResponse, error) {
+	rsp, err := c.ServiceVariablesControllerDiscoverWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerDiscoverResponse(rsp)
+}
+
+// ServiceVariablesControllerDiscoverWithResponse Environment files in a repository, most likely first
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/env-sources/discover (the `ServiceVariablesControllerDiscover` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerDiscoverWithResponse(ctx context.Context, body ServiceVariablesControllerDiscoverJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDiscoverResponse, error) {
+	rsp, err := c.ServiceVariablesControllerDiscover(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerDiscoverResponse(rsp)
+}
+
+// ServiceVariablesControllerPreviewWithBodyWithResponse The variables a file names and which have values (names only)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/env-sources/preview (the `ServiceVariablesControllerPreview` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerPreviewWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPreviewResponse, error) {
+	rsp, err := c.ServiceVariablesControllerPreviewWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerPreviewResponse(rsp)
+}
+
+// ServiceVariablesControllerPreviewWithResponse The variables a file names and which have values (names only)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/env-sources/preview (the `ServiceVariablesControllerPreview` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerPreviewWithResponse(ctx context.Context, body ServiceVariablesControllerPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPreviewResponse, error) {
+	rsp, err := c.ServiceVariablesControllerPreview(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerPreviewResponse(rsp)
+}
+
+// ServiceVariablesControllerInspectRepositoryWithBodyWithResponse What a repository says about building a service: its Dockerfiles, port and build risks
+//
+// Read before a service is imported, to fill in its build settings and port: every Dockerfile, best first (named like the service, at the root), the port its image exposes or its start script uses, and what will trip a build (SSH mounts, tests in the build).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/repository-inspection (the `ServiceVariablesControllerInspectRepository` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerInspectRepositoryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerInspectRepositoryResponse, error) {
+	rsp, err := c.ServiceVariablesControllerInspectRepositoryWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerInspectRepositoryResponse(rsp)
+}
+
+// ServiceVariablesControllerInspectRepositoryWithResponse What a repository says about building a service: its Dockerfiles, port and build risks
+//
+// Read before a service is imported, to fill in its build settings and port: every Dockerfile, best first (named like the service, at the root), the port its image exposes or its start script uses, and what will trip a build (SSH mounts, tests in the build).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/repository-inspection (the `ServiceVariablesControllerInspectRepository` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerInspectRepositoryWithResponse(ctx context.Context, body ServiceVariablesControllerInspectRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerInspectRepositoryResponse, error) {
+	rsp, err := c.ServiceVariablesControllerInspectRepository(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerInspectRepositoryResponse(rsp)
+}
+
+// ServicesControllerRemoveWithResponse Delete a service
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/services/{id} (the `ServicesControllerRemove` operationId).
+func (c *ClientWithResponses) ServicesControllerRemoveWithResponse(ctx context.Context, id string, params *ServicesControllerRemoveParams, reqEditors ...RequestEditorFn) (*ServicesControllerRemoveResponse, error) {
+	rsp, err := c.ServicesControllerRemove(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerRemoveResponse(rsp)
+}
+
+// ServicesControllerFindOneWithResponse Get service by ID
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services/{id} (the `ServicesControllerFindOne` operationId).
+func (c *ClientWithResponses) ServicesControllerFindOneWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServicesControllerFindOneResponse, error) {
+	rsp, err := c.ServicesControllerFindOne(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerFindOneResponse(rsp)
+}
+
+// ServicesControllerUpdateWithBodyWithResponse Update a service
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/services/{id} (the `ServicesControllerUpdate` operationId).
+func (c *ClientWithResponses) ServicesControllerUpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateResponse, error) {
+	rsp, err := c.ServicesControllerUpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerUpdateResponse(rsp)
+}
+
+// ServicesControllerUpdateWithResponse Update a service
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/services/{id} (the `ServicesControllerUpdate` operationId).
+func (c *ClientWithResponses) ServicesControllerUpdateWithResponse(ctx context.Context, id string, body ServicesControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateResponse, error) {
+	rsp, err := c.ServicesControllerUpdate(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerUpdateResponse(rsp)
+}
+
+// ServicesControllerUpdateConfigWithBodyWithResponse Author a service's base deployment config (port, probes, resources)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/services/{id}/config (the `ServicesControllerUpdateConfig` operationId).
+func (c *ClientWithResponses) ServicesControllerUpdateConfigWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateConfigResponse, error) {
+	rsp, err := c.ServicesControllerUpdateConfigWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerUpdateConfigResponse(rsp)
+}
+
+// ServicesControllerUpdateConfigWithResponse Author a service's base deployment config (port, probes, resources)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/services/{id}/config (the `ServicesControllerUpdateConfig` operationId).
+func (c *ClientWithResponses) ServicesControllerUpdateConfigWithResponse(ctx context.Context, id string, body ServicesControllerUpdateConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateConfigResponse, error) {
+	rsp, err := c.ServicesControllerUpdateConfig(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerUpdateConfigResponse(rsp)
+}
+
+// ServiceVariablesControllerListSourcesWithResponse Files the service's variables are read from, and how the last sync went
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerListSources` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerListSourcesWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerListSourcesResponse, error) {
+	rsp, err := c.ServiceVariablesControllerListSources(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerListSourcesResponse(rsp)
+}
+
+// ServiceVariablesControllerUpsertSourceWithBodyWithResponse Read the defaults (or one environment's overrides) from a file, and sync it now
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerUpsertSource` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerUpsertSourceWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerUpsertSourceResponse, error) {
+	rsp, err := c.ServiceVariablesControllerUpsertSourceWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerUpsertSourceResponse(rsp)
+}
+
+// ServiceVariablesControllerUpsertSourceWithResponse Read the defaults (or one environment's overrides) from a file, and sync it now
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/env-sources (the `ServiceVariablesControllerUpsertSource` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerUpsertSourceWithResponse(ctx context.Context, id string, body ServiceVariablesControllerUpsertSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerUpsertSourceResponse, error) {
+	rsp, err := c.ServiceVariablesControllerUpsertSource(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerUpsertSourceResponse(rsp)
+}
+
+// ServiceVariablesControllerDeleteSourceWithResponse Stop reading from a file (variables it wrote stay)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/services/{id}/env-sources/{sourceId} (the `ServiceVariablesControllerDeleteSource` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerDeleteSourceWithResponse(ctx context.Context, id string, sourceId string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDeleteSourceResponse, error) {
+	rsp, err := c.ServiceVariablesControllerDeleteSource(ctx, id, sourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerDeleteSourceResponse(rsp)
+}
+
+// ServiceVariablesControllerSyncSourceWithResponse Read the file again now
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/env-sources/{sourceId}/sync (the `ServiceVariablesControllerSyncSource` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerSyncSourceWithResponse(ctx context.Context, id string, sourceId string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSyncSourceResponse, error) {
+	rsp, err := c.ServiceVariablesControllerSyncSource(ctx, id, sourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerSyncSourceResponse(rsp)
+}
+
+// ServicesControllerListEnvironmentsWithResponse List a service's deployment-target environments
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services/{id}/environments (the `ServicesControllerListEnvironments` operationId).
+func (c *ClientWithResponses) ServicesControllerListEnvironmentsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServicesControllerListEnvironmentsResponse, error) {
+	rsp, err := c.ServicesControllerListEnvironments(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerListEnvironmentsResponse(rsp)
+}
+
+// ServicesControllerAttachEnvironmentWithBodyWithResponse Attach a service to an environment (deployment target)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/environments (the `ServicesControllerAttachEnvironment` operationId).
+func (c *ClientWithResponses) ServicesControllerAttachEnvironmentWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerAttachEnvironmentResponse, error) {
+	rsp, err := c.ServicesControllerAttachEnvironmentWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerAttachEnvironmentResponse(rsp)
+}
+
+// ServicesControllerAttachEnvironmentWithResponse Attach a service to an environment (deployment target)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/environments (the `ServicesControllerAttachEnvironment` operationId).
+func (c *ClientWithResponses) ServicesControllerAttachEnvironmentWithResponse(ctx context.Context, id string, body ServicesControllerAttachEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerAttachEnvironmentResponse, error) {
+	rsp, err := c.ServicesControllerAttachEnvironment(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerAttachEnvironmentResponse(rsp)
+}
+
+// ServicesControllerDetachEnvironmentWithResponse Detach a service from an environment
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerDetachEnvironment` operationId).
+func (c *ClientWithResponses) ServicesControllerDetachEnvironmentWithResponse(ctx context.Context, id string, environmentId string, reqEditors ...RequestEditorFn) (*ServicesControllerDetachEnvironmentResponse, error) {
+	rsp, err := c.ServicesControllerDetachEnvironment(ctx, id, environmentId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerDetachEnvironmentResponse(rsp)
+}
+
+// ServicesControllerUpdateEnvironmentWithBodyWithResponse Update a deployment-target binding (auto-deploy, config override)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerUpdateEnvironment` operationId).
+func (c *ClientWithResponses) ServicesControllerUpdateEnvironmentWithBodyWithResponse(ctx context.Context, id string, environmentId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateEnvironmentResponse, error) {
+	rsp, err := c.ServicesControllerUpdateEnvironmentWithBody(ctx, id, environmentId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerUpdateEnvironmentResponse(rsp)
+}
+
+// ServicesControllerUpdateEnvironmentWithResponse Update a deployment-target binding (auto-deploy, config override)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/services/{id}/environments/{environmentId} (the `ServicesControllerUpdateEnvironment` operationId).
+func (c *ClientWithResponses) ServicesControllerUpdateEnvironmentWithResponse(ctx context.Context, id string, environmentId string, body ServicesControllerUpdateEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerUpdateEnvironmentResponse, error) {
+	rsp, err := c.ServicesControllerUpdateEnvironment(ctx, id, environmentId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerUpdateEnvironmentResponse(rsp)
+}
+
+// ServicesControllerForkRepositoryWithBodyWithResponse Fork the service's GitHub repo and re-point the service at the fork (make independent)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/fork-repository (the `ServicesControllerForkRepository` operationId).
+func (c *ClientWithResponses) ServicesControllerForkRepositoryWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServicesControllerForkRepositoryResponse, error) {
+	rsp, err := c.ServicesControllerForkRepositoryWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerForkRepositoryResponse(rsp)
+}
+
+// ServicesControllerForkRepositoryWithResponse Fork the service's GitHub repo and re-point the service at the fork (make independent)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/fork-repository (the `ServicesControllerForkRepository` operationId).
+func (c *ClientWithResponses) ServicesControllerForkRepositoryWithResponse(ctx context.Context, id string, body ServicesControllerForkRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*ServicesControllerForkRepositoryResponse, error) {
+	rsp, err := c.ServicesControllerForkRepository(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerForkRepositoryResponse(rsp)
+}
+
+// ServiceVariablesControllerClearPreviewOnlyWithResponse Previews get a variable that is not a credential as the environment does again
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerClearPreviewOnly` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerClearPreviewOnlyWithResponse(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerClearPreviewOnlyResponse, error) {
+	rsp, err := c.ServiceVariablesControllerClearPreviewOnly(ctx, id, name, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerClearPreviewOnlyResponse(rsp)
+}
+
+// ServiceVariablesControllerSetPreviewOnlyWithBodyWithResponse Give previews their own value of a variable that is not a credential, or leave it out of them
+//
+// For those who make previews but may not manage variables (a workspace editor’s agent): a port, a relative API path, a feature flag. Refused for names that read like credentials and values that carry a password; those need the Secret permission (`variables/previews/:name`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerSetPreviewOnly` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerSetPreviewOnlyWithBodyWithResponse(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetPreviewOnlyResponse, error) {
+	rsp, err := c.ServiceVariablesControllerSetPreviewOnlyWithBody(ctx, id, name, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerSetPreviewOnlyResponse(rsp)
+}
+
+// ServiceVariablesControllerSetPreviewOnlyWithResponse Give previews their own value of a variable that is not a credential, or leave it out of them
+//
+// For those who make previews but may not manage variables (a workspace editor’s agent): a port, a relative API path, a feature flag. Refused for names that read like credentials and values that carry a password; those need the Secret permission (`variables/previews/:name`).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/preview-variables/{name} (the `ServiceVariablesControllerSetPreviewOnly` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerSetPreviewOnlyWithResponse(ctx context.Context, id string, name string, body ServiceVariablesControllerSetPreviewOnlyJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetPreviewOnlyResponse, error) {
+	rsp, err := c.ServiceVariablesControllerSetPreviewOnly(ctx, id, name, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerSetPreviewOnlyResponse(rsp)
+}
+
+// ServicesControllerRepoWithResponse The service's repository, ready to clone
+//
+// The single-service form of a workspace’s /repos. Carries the slug the platform addresses this repository by, so a checkout made from it is one local agent mode recognises. The URL is returned exactly as configured and never carries credentials.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services/{id}/repo (the `ServicesControllerRepo` operationId).
+func (c *ClientWithResponses) ServicesControllerRepoWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServicesControllerRepoResponse, error) {
+	rsp, err := c.ServicesControllerRepo(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerRepoResponse(rsp)
+}
+
+// ServiceVariablesControllerInspectServiceWithResponse What a service's repository says about building it
+//
+// Its Dockerfiles (best first), whether the one in its build settings is there, the port the app listens on, and build risks. At `ref`, else the service’s branch.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services/{id}/repository-inspection (the `ServiceVariablesControllerInspectService` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerInspectServiceWithResponse(ctx context.Context, id string, params *ServiceVariablesControllerInspectServiceParams, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerInspectServiceResponse, error) {
+	rsp, err := c.ServiceVariablesControllerInspectService(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerInspectServiceResponse(rsp)
+}
+
+// ServiceVariablesControllerViewWithResponse The service's default variables, and which environments override them
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services/{id}/variables (the `ServiceVariablesControllerView` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerViewWithResponse(ctx context.Context, id string, params *ServiceVariablesControllerViewParams, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerViewResponse, error) {
+	rsp, err := c.ServiceVariablesControllerView(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerViewResponse(rsp)
+}
+
+// ServiceVariablesControllerDeleteDefaultWithResponse Delete a default (overrides of it stay)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerDeleteDefault` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerDeleteDefaultWithResponse(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDeleteDefaultResponse, error) {
+	rsp, err := c.ServiceVariablesControllerDeleteDefault(ctx, id, name, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerDeleteDefaultResponse(rsp)
+}
+
+// ServiceVariablesControllerSetDefaultWithBodyWithResponse Set a default (creates it if new)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerSetDefault` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerSetDefaultWithBodyWithResponse(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetDefaultResponse, error) {
+	rsp, err := c.ServiceVariablesControllerSetDefaultWithBody(ctx, id, name, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerSetDefaultResponse(rsp)
+}
+
+// ServiceVariablesControllerSetDefaultWithResponse Set a default (creates it if new)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name} (the `ServiceVariablesControllerSetDefault` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerSetDefaultWithResponse(ctx context.Context, id string, name string, body ServiceVariablesControllerSetDefaultJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetDefaultResponse, error) {
+	rsp, err := c.ServiceVariablesControllerSetDefault(ctx, id, name, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerSetDefaultResponse(rsp)
+}
+
+// ServiceVariablesControllerSetSourceWithBodyWithResponse Set where a variable takes its value from: its stored value, a dependency or a linked service
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name}/source (the `ServiceVariablesControllerSetSource` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerSetSourceWithBodyWithResponse(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetSourceResponse, error) {
+	rsp, err := c.ServiceVariablesControllerSetSourceWithBody(ctx, id, name, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerSetSourceResponse(rsp)
+}
+
+// ServiceVariablesControllerSetSourceWithResponse Set where a variable takes its value from: its stored value, a dependency or a linked service
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/defaults/{name}/source (the `ServiceVariablesControllerSetSource` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerSetSourceWithResponse(ctx context.Context, id string, name string, body ServiceVariablesControllerSetSourceJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetSourceResponse, error) {
+	rsp, err := c.ServiceVariablesControllerSetSource(ctx, id, name, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerSetSourceResponse(rsp)
+}
+
+// ServiceVariablesControllerDefaultValueWithResponse Reveal a default's value (audited)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services/{id}/variables/defaults/{name}/value (the `ServiceVariablesControllerDefaultValue` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerDefaultValueWithResponse(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDefaultValueResponse, error) {
+	rsp, err := c.ServiceVariablesControllerDefaultValue(ctx, id, name, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerDefaultValueResponse(rsp)
+}
+
+// ServiceVariablesControllerDeleteOverrideWithResponse Remove an override: the environment gets the default again
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerDeleteOverride` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerDeleteOverrideWithResponse(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDeleteOverrideResponse, error) {
+	rsp, err := c.ServiceVariablesControllerDeleteOverride(ctx, id, environmentId, name, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerDeleteOverrideResponse(rsp)
+}
+
+// ServiceVariablesControllerSetOverrideWithBodyWithResponse Override a variable in one environment
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerSetOverride` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerSetOverrideWithBodyWithResponse(ctx context.Context, id string, environmentId string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetOverrideResponse, error) {
+	rsp, err := c.ServiceVariablesControllerSetOverrideWithBody(ctx, id, environmentId, name, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerSetOverrideResponse(rsp)
+}
+
+// ServiceVariablesControllerSetOverrideWithResponse Override a variable in one environment
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name} (the `ServiceVariablesControllerSetOverride` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerSetOverrideWithResponse(ctx context.Context, id string, environmentId string, name string, body ServiceVariablesControllerSetOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetOverrideResponse, error) {
+	rsp, err := c.ServiceVariablesControllerSetOverride(ctx, id, environmentId, name, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerSetOverrideResponse(rsp)
+}
+
+// ServiceVariablesControllerPromoteWithResponse Make an environment's value the default for every environment
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name}/promote (the `ServiceVariablesControllerPromote` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerPromoteWithResponse(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPromoteResponse, error) {
+	rsp, err := c.ServiceVariablesControllerPromote(ctx, id, environmentId, name, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerPromoteResponse(rsp)
+}
+
+// ServiceVariablesControllerOverrideValueWithResponse Reveal an environment override's value (audited)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name}/value (the `ServiceVariablesControllerOverrideValue` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerOverrideValueWithResponse(ctx context.Context, id string, environmentId string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerOverrideValueResponse, error) {
+	rsp, err := c.ServiceVariablesControllerOverrideValue(ctx, id, environmentId, name, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerOverrideValueResponse(rsp)
+}
+
+// ServiceVariablesControllerLinkImpactWithResponse What one of the service's links does to its variables: the stored values it stands in for, which come back when it's removed, and others that point at the service it calls. Names only.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services/{id}/variables/links/{linkId}/impact (the `ServiceVariablesControllerLinkImpact` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerLinkImpactWithResponse(ctx context.Context, id string, linkId string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerLinkImpactResponse, error) {
+	rsp, err := c.ServiceVariablesControllerLinkImpact(ctx, id, linkId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerLinkImpactResponse(rsp)
+}
+
+// ServiceVariablesControllerApplyPasteWithBodyWithResponse Set the chosen pasted variables (new or changed ones only)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/variables/paste (the `ServiceVariablesControllerApplyPaste` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerApplyPasteWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerApplyPasteResponse, error) {
+	rsp, err := c.ServiceVariablesControllerApplyPasteWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerApplyPasteResponse(rsp)
+}
+
+// ServiceVariablesControllerApplyPasteWithResponse Set the chosen pasted variables (new or changed ones only)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/variables/paste (the `ServiceVariablesControllerApplyPaste` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerApplyPasteWithResponse(ctx context.Context, id string, body ServiceVariablesControllerApplyPasteJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerApplyPasteResponse, error) {
+	rsp, err := c.ServiceVariablesControllerApplyPaste(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerApplyPasteResponse(rsp)
+}
+
+// ServiceVariablesControllerPreviewPasteWithBodyWithResponse What pasting this text would set: each variable new, changed, the same or skipped (names only)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/variables/paste/preview (the `ServiceVariablesControllerPreviewPaste` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerPreviewPasteWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPreviewPasteResponse, error) {
+	rsp, err := c.ServiceVariablesControllerPreviewPasteWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerPreviewPasteResponse(rsp)
+}
+
+// ServiceVariablesControllerPreviewPasteWithResponse What pasting this text would set: each variable new, changed, the same or skipped (names only)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/variables/paste/preview (the `ServiceVariablesControllerPreviewPaste` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerPreviewPasteWithResponse(ctx context.Context, id string, body ServiceVariablesControllerPreviewPasteJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPreviewPasteResponse, error) {
+	rsp, err := c.ServiceVariablesControllerPreviewPaste(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerPreviewPasteResponse(rsp)
+}
+
+// ServiceVariablesControllerDeletePreviewWithResponse Previews get the variable as the environment does again
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerDeletePreview` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerDeletePreviewWithResponse(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDeletePreviewResponse, error) {
+	rsp, err := c.ServiceVariablesControllerDeletePreview(ctx, id, name, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerDeletePreviewResponse(rsp)
+}
+
+// ServiceVariablesControllerSetPreviewWithBodyWithResponse Give workspace previews their own value of a variable, or leave it out of them
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerSetPreview` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerSetPreviewWithBodyWithResponse(ctx context.Context, id string, name string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetPreviewResponse, error) {
+	rsp, err := c.ServiceVariablesControllerSetPreviewWithBody(ctx, id, name, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerSetPreviewResponse(rsp)
+}
+
+// ServiceVariablesControllerSetPreviewWithResponse Give workspace previews their own value of a variable, or leave it out of them
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/v1/services/{id}/variables/previews/{name} (the `ServiceVariablesControllerSetPreview` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerSetPreviewWithResponse(ctx context.Context, id string, name string, body ServiceVariablesControllerSetPreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerSetPreviewResponse, error) {
+	rsp, err := c.ServiceVariablesControllerSetPreview(ctx, id, name, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerSetPreviewResponse(rsp)
+}
+
+// ServiceVariablesControllerPreviewValueWithResponse Reveal a variable's preview value (audited)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services/{id}/variables/previews/{name}/value (the `ServiceVariablesControllerPreviewValue` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerPreviewValueWithResponse(ctx context.Context, id string, name string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerPreviewValueResponse, error) {
+	rsp, err := c.ServiceVariablesControllerPreviewValue(ctx, id, name, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerPreviewValueResponse(rsp)
+}
+
+// ServiceVariablesControllerDismissSuggestionWithResponse Stop suggesting a dependency for this service (key `kind:PREFIX`, from the variables view)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/variables/suggestions/{key}/dismiss (the `ServiceVariablesControllerDismissSuggestion` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerDismissSuggestionWithResponse(ctx context.Context, id string, key string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerDismissSuggestionResponse, error) {
+	rsp, err := c.ServiceVariablesControllerDismissSuggestion(ctx, id, key, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerDismissSuggestionResponse(rsp)
+}
+
+// ServiceVariablesControllerWiringWithResponse The service's variables by name and how they are wired (dependencies, links, suggestions, preview settings), without environment overrides
+//
+// Names only, under the Dependency permission rather than Secret: for those (and agents) who wire services but may not reveal values. Workspace editor tokens can read it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/services/{id}/variables/wiring (the `ServiceVariablesControllerWiring` operationId).
+func (c *ClientWithResponses) ServiceVariablesControllerWiringWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServiceVariablesControllerWiringResponse, error) {
+	rsp, err := c.ServiceVariablesControllerWiring(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceVariablesControllerWiringResponse(rsp)
+}
+
+// ServicesControllerRegenerateWebhookSecretWithResponse Generate or regenerate the CI/CD webhook secret for a service (one-time reveal)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/services/{id}/webhook/regenerate (the `ServicesControllerRegenerateWebhookSecret` operationId).
+func (c *ClientWithResponses) ServicesControllerRegenerateWebhookSecretWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ServicesControllerRegenerateWebhookSecretResponse, error) {
+	rsp, err := c.ServicesControllerRegenerateWebhookSecret(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServicesControllerRegenerateWebhookSecretResponse(rsp)
+}
+
+// TeamsControllerCreateWithBodyWithResponse performs a POST /api/v1/teams (the `TeamsControllerCreate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TeamsControllerCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerCreateResponse, error) {
+	rsp, err := c.TeamsControllerCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerCreateResponse(rsp)
+}
+
+// TeamsControllerCreateWithResponse performs a POST /api/v1/teams (the `TeamsControllerCreate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TeamsControllerCreateWithResponse(ctx context.Context, body TeamsControllerCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerCreateResponse, error) {
+	rsp, err := c.TeamsControllerCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerCreateResponse(rsp)
+}
+
+// TeamsControllerAcceptTeamInvitationWithBodyWithResponse Accept a team invitation
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/teams/invitations/accept (the `TeamsControllerAcceptTeamInvitation` operationId).
+func (c *ClientWithResponses) TeamsControllerAcceptTeamInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerAcceptTeamInvitationResponse, error) {
+	rsp, err := c.TeamsControllerAcceptTeamInvitationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerAcceptTeamInvitationResponse(rsp)
+}
+
+// TeamsControllerAcceptTeamInvitationWithResponse Accept a team invitation
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/teams/invitations/accept (the `TeamsControllerAcceptTeamInvitation` operationId).
+func (c *ClientWithResponses) TeamsControllerAcceptTeamInvitationWithResponse(ctx context.Context, body TeamsControllerAcceptTeamInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerAcceptTeamInvitationResponse, error) {
+	rsp, err := c.TeamsControllerAcceptTeamInvitation(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerAcceptTeamInvitationResponse(rsp)
+}
+
+// TeamsControllerDeclineTeamInvitationWithBodyWithResponse Decline a team invitation (public)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/teams/invitations/decline (the `TeamsControllerDeclineTeamInvitation` operationId).
+func (c *ClientWithResponses) TeamsControllerDeclineTeamInvitationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerDeclineTeamInvitationResponse, error) {
+	rsp, err := c.TeamsControllerDeclineTeamInvitationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerDeclineTeamInvitationResponse(rsp)
+}
+
+// TeamsControllerDeclineTeamInvitationWithResponse Decline a team invitation (public)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/teams/invitations/decline (the `TeamsControllerDeclineTeamInvitation` operationId).
+func (c *ClientWithResponses) TeamsControllerDeclineTeamInvitationWithResponse(ctx context.Context, body TeamsControllerDeclineTeamInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerDeclineTeamInvitationResponse, error) {
+	rsp, err := c.TeamsControllerDeclineTeamInvitation(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerDeclineTeamInvitationResponse(rsp)
+}
+
+// TeamsControllerGetTeamInvitationByTokenWithResponse Get team invitation details by token (public)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/teams/invitations/{token} (the `TeamsControllerGetTeamInvitationByToken` operationId).
+func (c *ClientWithResponses) TeamsControllerGetTeamInvitationByTokenWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*TeamsControllerGetTeamInvitationByTokenResponse, error) {
+	rsp, err := c.TeamsControllerGetTeamInvitationByToken(ctx, token, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerGetTeamInvitationByTokenResponse(rsp)
+}
+
+// TeamsControllerFindAllWithResponse performs a GET /api/v1/teams/{organizationId} (the `TeamsControllerFindAll` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TeamsControllerFindAllWithResponse(ctx context.Context, organizationId string, reqEditors ...RequestEditorFn) (*TeamsControllerFindAllResponse, error) {
+	rsp, err := c.TeamsControllerFindAll(ctx, organizationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerFindAllResponse(rsp)
+}
+
+// TeamsControllerRemoveWithResponse performs a DELETE /api/v1/teams/{organizationId}/{id} (the `TeamsControllerRemove` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TeamsControllerRemoveWithResponse(ctx context.Context, organizationId string, id string, reqEditors ...RequestEditorFn) (*TeamsControllerRemoveResponse, error) {
+	rsp, err := c.TeamsControllerRemove(ctx, organizationId, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerRemoveResponse(rsp)
+}
+
+// TeamsControllerFindOneWithResponse performs a GET /api/v1/teams/{organizationId}/{id} (the `TeamsControllerFindOne` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TeamsControllerFindOneWithResponse(ctx context.Context, organizationId string, id string, reqEditors ...RequestEditorFn) (*TeamsControllerFindOneResponse, error) {
+	rsp, err := c.TeamsControllerFindOne(ctx, organizationId, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerFindOneResponse(rsp)
+}
+
+// TeamsControllerUpdateWithBodyWithResponse performs a PATCH /api/v1/teams/{organizationId}/{id} (the `TeamsControllerUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TeamsControllerUpdateWithBodyWithResponse(ctx context.Context, organizationId string, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerUpdateResponse, error) {
+	rsp, err := c.TeamsControllerUpdateWithBody(ctx, organizationId, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerUpdateResponse(rsp)
+}
+
+// TeamsControllerUpdateWithResponse performs a PATCH /api/v1/teams/{organizationId}/{id} (the `TeamsControllerUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) TeamsControllerUpdateWithResponse(ctx context.Context, organizationId string, id string, body TeamsControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerUpdateResponse, error) {
+	rsp, err := c.TeamsControllerUpdate(ctx, organizationId, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerUpdateResponse(rsp)
+}
+
+// TeamsControllerGetTeamInvitationsWithResponse Get all pending team invitations
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/teams/{organizationId}/{teamId}/invitations (the `TeamsControllerGetTeamInvitations` operationId).
+func (c *ClientWithResponses) TeamsControllerGetTeamInvitationsWithResponse(ctx context.Context, organizationId string, teamId string, reqEditors ...RequestEditorFn) (*TeamsControllerGetTeamInvitationsResponse, error) {
+	rsp, err := c.TeamsControllerGetTeamInvitations(ctx, organizationId, teamId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerGetTeamInvitationsResponse(rsp)
+}
+
+// TeamsControllerRevokeInvitationWithResponse Revoke a pending invitation
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/teams/{organizationId}/{teamId}/invitations/{invitationId} (the `TeamsControllerRevokeInvitation` operationId).
+func (c *ClientWithResponses) TeamsControllerRevokeInvitationWithResponse(ctx context.Context, organizationId string, teamId string, invitationId string, reqEditors ...RequestEditorFn) (*TeamsControllerRevokeInvitationResponse, error) {
+	rsp, err := c.TeamsControllerRevokeInvitation(ctx, organizationId, teamId, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerRevokeInvitationResponse(rsp)
+}
+
+// TeamsControllerResendInvitationWithResponse Resend a pending invitation
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/invitations/{invitationId}/resend (the `TeamsControllerResendInvitation` operationId).
+func (c *ClientWithResponses) TeamsControllerResendInvitationWithResponse(ctx context.Context, organizationId string, teamId string, invitationId string, reqEditors ...RequestEditorFn) (*TeamsControllerResendInvitationResponse, error) {
+	rsp, err := c.TeamsControllerResendInvitation(ctx, organizationId, teamId, invitationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerResendInvitationResponse(rsp)
+}
+
+// TeamsControllerGetTeamMembersWithResponse Get all team members
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerGetTeamMembers` operationId).
+func (c *ClientWithResponses) TeamsControllerGetTeamMembersWithResponse(ctx context.Context, organizationId string, teamId string, reqEditors ...RequestEditorFn) (*TeamsControllerGetTeamMembersResponse, error) {
+	rsp, err := c.TeamsControllerGetTeamMembers(ctx, organizationId, teamId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerGetTeamMembersResponse(rsp)
+}
+
+// TeamsControllerAddMemberWithBodyWithResponse Add an existing org member directly to the team
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerAddMember` operationId).
+func (c *ClientWithResponses) TeamsControllerAddMemberWithBodyWithResponse(ctx context.Context, organizationId string, teamId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerAddMemberResponse, error) {
+	rsp, err := c.TeamsControllerAddMemberWithBody(ctx, organizationId, teamId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerAddMemberResponse(rsp)
+}
+
+// TeamsControllerAddMemberWithResponse Add an existing org member directly to the team
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members (the `TeamsControllerAddMember` operationId).
+func (c *ClientWithResponses) TeamsControllerAddMemberWithResponse(ctx context.Context, organizationId string, teamId string, body TeamsControllerAddMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerAddMemberResponse, error) {
+	rsp, err := c.TeamsControllerAddMember(ctx, organizationId, teamId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerAddMemberResponse(rsp)
+}
+
+// TeamsControllerInviteMemberWithBodyWithResponse Invite a new member to the team
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members/invite (the `TeamsControllerInviteMember` operationId).
+func (c *ClientWithResponses) TeamsControllerInviteMemberWithBodyWithResponse(ctx context.Context, organizationId string, teamId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerInviteMemberResponse, error) {
+	rsp, err := c.TeamsControllerInviteMemberWithBody(ctx, organizationId, teamId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerInviteMemberResponse(rsp)
+}
+
+// TeamsControllerInviteMemberWithResponse Invite a new member to the team
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/teams/{organizationId}/{teamId}/members/invite (the `TeamsControllerInviteMember` operationId).
+func (c *ClientWithResponses) TeamsControllerInviteMemberWithResponse(ctx context.Context, organizationId string, teamId string, body TeamsControllerInviteMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerInviteMemberResponse, error) {
+	rsp, err := c.TeamsControllerInviteMember(ctx, organizationId, teamId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerInviteMemberResponse(rsp)
+}
+
+// TeamsControllerRemoveMemberWithResponse Remove a member from the team
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/teams/{organizationId}/{teamId}/members/{memberId} (the `TeamsControllerRemoveMember` operationId).
+func (c *ClientWithResponses) TeamsControllerRemoveMemberWithResponse(ctx context.Context, organizationId string, teamId string, memberId string, reqEditors ...RequestEditorFn) (*TeamsControllerRemoveMemberResponse, error) {
+	rsp, err := c.TeamsControllerRemoveMember(ctx, organizationId, teamId, memberId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerRemoveMemberResponse(rsp)
+}
+
+// TeamsControllerUpdateMemberRoleWithBodyWithResponse Update a team member's role
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/teams/{organizationId}/{teamId}/members/{memberId}/role (the `TeamsControllerUpdateMemberRole` operationId).
+func (c *ClientWithResponses) TeamsControllerUpdateMemberRoleWithBodyWithResponse(ctx context.Context, organizationId string, teamId string, memberId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TeamsControllerUpdateMemberRoleResponse, error) {
+	rsp, err := c.TeamsControllerUpdateMemberRoleWithBody(ctx, organizationId, teamId, memberId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerUpdateMemberRoleResponse(rsp)
+}
+
+// TeamsControllerUpdateMemberRoleWithResponse Update a team member's role
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/teams/{organizationId}/{teamId}/members/{memberId}/role (the `TeamsControllerUpdateMemberRole` operationId).
+func (c *ClientWithResponses) TeamsControllerUpdateMemberRoleWithResponse(ctx context.Context, organizationId string, teamId string, memberId string, body TeamsControllerUpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*TeamsControllerUpdateMemberRoleResponse, error) {
+	rsp, err := c.TeamsControllerUpdateMemberRole(ctx, organizationId, teamId, memberId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTeamsControllerUpdateMemberRoleResponse(rsp)
+}
+
+// ApiTokensControllerListTokensWithResponse List the current user's API tokens
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/users/me/api-tokens (the `ApiTokensControllerListTokens` operationId).
+func (c *ClientWithResponses) ApiTokensControllerListTokensWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ApiTokensControllerListTokensResponse, error) {
+	rsp, err := c.ApiTokensControllerListTokens(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiTokensControllerListTokensResponse(rsp)
+}
+
+// ApiTokensControllerCreateTokenWithBodyWithResponse Create a new API token
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/users/me/api-tokens (the `ApiTokensControllerCreateToken` operationId).
+func (c *ClientWithResponses) ApiTokensControllerCreateTokenWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiTokensControllerCreateTokenResponse, error) {
+	rsp, err := c.ApiTokensControllerCreateTokenWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiTokensControllerCreateTokenResponse(rsp)
+}
+
+// ApiTokensControllerCreateTokenWithResponse Create a new API token
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/users/me/api-tokens (the `ApiTokensControllerCreateToken` operationId).
+func (c *ClientWithResponses) ApiTokensControllerCreateTokenWithResponse(ctx context.Context, body ApiTokensControllerCreateTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiTokensControllerCreateTokenResponse, error) {
+	rsp, err := c.ApiTokensControllerCreateToken(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiTokensControllerCreateTokenResponse(rsp)
+}
+
+// ApiTokensControllerGetAvailableScopesWithResponse Get available token scopes for token creation
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/users/me/api-tokens/scopes (the `ApiTokensControllerGetAvailableScopes` operationId).
+func (c *ClientWithResponses) ApiTokensControllerGetAvailableScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ApiTokensControllerGetAvailableScopesResponse, error) {
+	rsp, err := c.ApiTokensControllerGetAvailableScopes(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiTokensControllerGetAvailableScopesResponse(rsp)
+}
+
+// ApiTokensControllerRevokeTokenWithResponse Revoke an API token
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/users/me/api-tokens/{tokenId} (the `ApiTokensControllerRevokeToken` operationId).
+func (c *ClientWithResponses) ApiTokensControllerRevokeTokenWithResponse(ctx context.Context, tokenId string, reqEditors ...RequestEditorFn) (*ApiTokensControllerRevokeTokenResponse, error) {
+	rsp, err := c.ApiTokensControllerRevokeToken(ctx, tokenId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiTokensControllerRevokeTokenResponse(rsp)
+}
+
+// ParseDomainsControllerListDomainsResponse parses an HTTP response from a DomainsControllerListDomainsWithResponse call
+func ParseDomainsControllerListDomainsResponse(rsp *http.Response) (*DomainsControllerListDomainsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerListDomainsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainListResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerCheckAvailabilityResponse parses an HTTP response from a DomainsControllerCheckAvailabilityWithResponse call
+func ParseDomainsControllerCheckAvailabilityResponse(rsp *http.Response) (*DomainsControllerCheckAvailabilityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerCheckAvailabilityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerConnectDomainResponse parses an HTTP response from a DomainsControllerConnectDomainWithResponse call
+func ParseDomainsControllerConnectDomainResponse(rsp *http.Response) (*DomainsControllerConnectDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerConnectDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DomainConnectResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerImportDomainsResponse parses an HTTP response from a DomainsControllerImportDomainsWithResponse call
+func ParseDomainsControllerImportDomainsResponse(rsp *http.Response) (*DomainsControllerImportDomainsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerImportDomainsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DomainListResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerRegisterDomainResponse parses an HTTP response from a DomainsControllerRegisterDomainWithResponse call
+func ParseDomainsControllerRegisterDomainResponse(rsp *http.Response) (*DomainsControllerRegisterDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerRegisterDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DomainResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerRemoveDomainResponse parses an HTTP response from a DomainsControllerRemoveDomainWithResponse call
+func ParseDomainsControllerRemoveDomainResponse(rsp *http.Response) (*DomainsControllerRemoveDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerRemoveDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainSuccessResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerGetDomainResponse parses an HTTP response from a DomainsControllerGetDomainWithResponse call
+func ParseDomainsControllerGetDomainResponse(rsp *http.Response) (*DomainsControllerGetDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerGetDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerGetDnsResponse parses an HTTP response from a DomainsControllerGetDnsWithResponse call
+func ParseDomainsControllerGetDnsResponse(rsp *http.Response) (*DomainsControllerGetDnsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerGetDnsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DnsRecordListResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerUpdateDnsResponse parses an HTTP response from a DomainsControllerUpdateDnsWithResponse call
+func ParseDomainsControllerUpdateDnsResponse(rsp *http.Response) (*DomainsControllerUpdateDnsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerUpdateDnsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainSuccessResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerCreateDnsRecordResponse parses an HTTP response from a DomainsControllerCreateDnsRecordWithResponse call
+func ParseDomainsControllerCreateDnsRecordResponse(rsp *http.Response) (*DomainsControllerCreateDnsRecordResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerCreateDnsRecordResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DnsRecordResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerDeleteDnsRecordResponse parses an HTTP response from a DomainsControllerDeleteDnsRecordWithResponse call
+func ParseDomainsControllerDeleteDnsRecordResponse(rsp *http.Response) (*DomainsControllerDeleteDnsRecordResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerDeleteDnsRecordResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainSuccessResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerUpdateDnsRecordResponse parses an HTTP response from a DomainsControllerUpdateDnsRecordWithResponse call
+func ParseDomainsControllerUpdateDnsRecordResponse(rsp *http.Response) (*DomainsControllerUpdateDnsRecordResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerUpdateDnsRecordResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DnsRecordResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerCheckRegistrationResponse parses an HTTP response from a DomainsControllerCheckRegistrationWithResponse call
+func ParseDomainsControllerCheckRegistrationResponse(rsp *http.Response) (*DomainsControllerCheckRegistrationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerCheckRegistrationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DomainResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerRenewDomainResponse parses an HTTP response from a DomainsControllerRenewDomainWithResponse call
+func ParseDomainsControllerRenewDomainResponse(rsp *http.Response) (*DomainsControllerRenewDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerRenewDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DomainResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsControllerVerifyDomainResponse parses an HTTP response from a DomainsControllerVerifyDomainWithResponse call
+func ParseDomainsControllerVerifyDomainResponse(rsp *http.Response) (*DomainsControllerVerifyDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsControllerVerifyDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DomainResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParseEnvironmentsControllerFindAllResponse parses an HTTP response from a EnvironmentsControllerFindAllWithResponse call
@@ -9368,6 +23754,215 @@ func ParseOrganizationsControllerSuspendMemberResponse(rsp *http.Response) (*Org
 	return response, nil
 }
 
+// ParseRolesControllerFindAllResponse parses an HTTP response from a RolesControllerFindAllWithResponse call
+func ParseRolesControllerFindAllResponse(rsp *http.Response) (*RolesControllerFindAllResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RolesControllerFindAllResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []RoleResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRolesControllerCreateResponse parses an HTTP response from a RolesControllerCreateWithResponse call
+func ParseRolesControllerCreateResponse(rsp *http.Response) (*RolesControllerCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RolesControllerCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest RoleResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseRolesControllerGetTemplatesResponse parses an HTTP response from a RolesControllerGetTemplatesWithResponse call
+func ParseRolesControllerGetTemplatesResponse(rsp *http.Response) (*RolesControllerGetTemplatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RolesControllerGetTemplatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseRolesControllerRemoveResponse parses an HTTP response from a RolesControllerRemoveWithResponse call
+func ParseRolesControllerRemoveResponse(rsp *http.Response) (*RolesControllerRemoveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RolesControllerRemoveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseRolesControllerFindOneResponse parses an HTTP response from a RolesControllerFindOneWithResponse call
+func ParseRolesControllerFindOneResponse(rsp *http.Response) (*RolesControllerFindOneResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RolesControllerFindOneResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RoleResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseRolesControllerUpdateResponse parses an HTTP response from a RolesControllerUpdateWithResponse call
+func ParseRolesControllerUpdateResponse(rsp *http.Response) (*RolesControllerUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RolesControllerUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RoleResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseRolesControllerDuplicateResponse parses an HTTP response from a RolesControllerDuplicateWithResponse call
+func ParseRolesControllerDuplicateResponse(rsp *http.Response) (*RolesControllerDuplicateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RolesControllerDuplicateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest RoleResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseRolesControllerGetRoleUsageResponse parses an HTTP response from a RolesControllerGetRoleUsageWithResponse call
+func ParseRolesControllerGetRoleUsageResponse(rsp *http.Response) (*RolesControllerGetRoleUsageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RolesControllerGetRoleUsageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RoleUsageDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationSecurityControllerGetPolicyResponse parses an HTTP response from a OrganizationSecurityControllerGetPolicyWithResponse call
 func ParseOrganizationSecurityControllerGetPolicyResponse(rsp *http.Response) (*OrganizationSecurityControllerGetPolicyResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -9395,6 +23990,32 @@ func ParseOrganizationSecurityControllerSetPolicyResponse(rsp *http.Response) (*
 	response := &OrganizationSecurityControllerSetPolicyResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParsePermissionsControllerGetPermissionMetadataResponse parses an HTTP response from a PermissionsControllerGetPermissionMetadataWithResponse call
+func ParsePermissionsControllerGetPermissionMetadataResponse(rsp *http.Response) (*PermissionsControllerGetPermissionMetadataResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PermissionsControllerGetPermissionMetadataResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []PermissionGroupDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -9589,6 +24210,1336 @@ func ParseProjectsControllerAssignTeamResponse(rsp *http.Response) (*ProjectsCon
 	}
 
 	response := &ProjectsControllerAssignTeamResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerFindAllResponse parses an HTTP response from a ServicesControllerFindAllWithResponse call
+func ParseServicesControllerFindAllResponse(rsp *http.Response) (*ServicesControllerFindAllResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerFindAllResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []Service
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerCreateResponse parses an HTTP response from a ServicesControllerCreateWithResponse call
+func ParseServicesControllerCreateResponse(rsp *http.Response) (*ServicesControllerCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Service
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerDiscoverResponse parses an HTTP response from a ServiceVariablesControllerDiscoverWithResponse call
+func ParseServiceVariablesControllerDiscoverResponse(rsp *http.Response) (*ServiceVariablesControllerDiscoverResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerDiscoverResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []map[string]any
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerPreviewResponse parses an HTTP response from a ServiceVariablesControllerPreviewWithResponse call
+func ParseServiceVariablesControllerPreviewResponse(rsp *http.Response) (*ServiceVariablesControllerPreviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerPreviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]any
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerInspectRepositoryResponse parses an HTTP response from a ServiceVariablesControllerInspectRepositoryWithResponse call
+func ParseServiceVariablesControllerInspectRepositoryResponse(rsp *http.Response) (*ServiceVariablesControllerInspectRepositoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerInspectRepositoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]any
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerRemoveResponse parses an HTTP response from a ServicesControllerRemoveWithResponse call
+func ParseServicesControllerRemoveResponse(rsp *http.Response) (*ServicesControllerRemoveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerRemoveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerFindOneResponse parses an HTTP response from a ServicesControllerFindOneWithResponse call
+func ParseServicesControllerFindOneResponse(rsp *http.Response) (*ServicesControllerFindOneResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerFindOneResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Service
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerUpdateResponse parses an HTTP response from a ServicesControllerUpdateWithResponse call
+func ParseServicesControllerUpdateResponse(rsp *http.Response) (*ServicesControllerUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Service
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerUpdateConfigResponse parses an HTTP response from a ServicesControllerUpdateConfigWithResponse call
+func ParseServicesControllerUpdateConfigResponse(rsp *http.Response) (*ServicesControllerUpdateConfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerUpdateConfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Service
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerListSourcesResponse parses an HTTP response from a ServiceVariablesControllerListSourcesWithResponse call
+func ParseServiceVariablesControllerListSourcesResponse(rsp *http.Response) (*ServiceVariablesControllerListSourcesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerListSourcesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []map[string]any
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerUpsertSourceResponse parses an HTTP response from a ServiceVariablesControllerUpsertSourceWithResponse call
+func ParseServiceVariablesControllerUpsertSourceResponse(rsp *http.Response) (*ServiceVariablesControllerUpsertSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerUpsertSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerDeleteSourceResponse parses an HTTP response from a ServiceVariablesControllerDeleteSourceWithResponse call
+func ParseServiceVariablesControllerDeleteSourceResponse(rsp *http.Response) (*ServiceVariablesControllerDeleteSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerDeleteSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerSyncSourceResponse parses an HTTP response from a ServiceVariablesControllerSyncSourceWithResponse call
+func ParseServiceVariablesControllerSyncSourceResponse(rsp *http.Response) (*ServiceVariablesControllerSyncSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerSyncSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerListEnvironmentsResponse parses an HTTP response from a ServicesControllerListEnvironmentsWithResponse call
+func ParseServicesControllerListEnvironmentsResponse(rsp *http.Response) (*ServicesControllerListEnvironmentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerListEnvironmentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ServiceEnvironment
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerAttachEnvironmentResponse parses an HTTP response from a ServicesControllerAttachEnvironmentWithResponse call
+func ParseServicesControllerAttachEnvironmentResponse(rsp *http.Response) (*ServicesControllerAttachEnvironmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerAttachEnvironmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ServiceEnvironment
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerDetachEnvironmentResponse parses an HTTP response from a ServicesControllerDetachEnvironmentWithResponse call
+func ParseServicesControllerDetachEnvironmentResponse(rsp *http.Response) (*ServicesControllerDetachEnvironmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerDetachEnvironmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerUpdateEnvironmentResponse parses an HTTP response from a ServicesControllerUpdateEnvironmentWithResponse call
+func ParseServicesControllerUpdateEnvironmentResponse(rsp *http.Response) (*ServicesControllerUpdateEnvironmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerUpdateEnvironmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServiceEnvironment
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerForkRepositoryResponse parses an HTTP response from a ServicesControllerForkRepositoryWithResponse call
+func ParseServicesControllerForkRepositoryResponse(rsp *http.Response) (*ServicesControllerForkRepositoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerForkRepositoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerClearPreviewOnlyResponse parses an HTTP response from a ServiceVariablesControllerClearPreviewOnlyWithResponse call
+func ParseServiceVariablesControllerClearPreviewOnlyResponse(rsp *http.Response) (*ServiceVariablesControllerClearPreviewOnlyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerClearPreviewOnlyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerSetPreviewOnlyResponse parses an HTTP response from a ServiceVariablesControllerSetPreviewOnlyWithResponse call
+func ParseServiceVariablesControllerSetPreviewOnlyResponse(rsp *http.Response) (*ServiceVariablesControllerSetPreviewOnlyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerSetPreviewOnlyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerRepoResponse parses an HTTP response from a ServicesControllerRepoWithResponse call
+func ParseServicesControllerRepoResponse(rsp *http.Response) (*ServicesControllerRepoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerRepoResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CloneTargetDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerInspectServiceResponse parses an HTTP response from a ServiceVariablesControllerInspectServiceWithResponse call
+func ParseServiceVariablesControllerInspectServiceResponse(rsp *http.Response) (*ServiceVariablesControllerInspectServiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerInspectServiceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]any
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerViewResponse parses an HTTP response from a ServiceVariablesControllerViewWithResponse call
+func ParseServiceVariablesControllerViewResponse(rsp *http.Response) (*ServiceVariablesControllerViewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerViewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]any
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerDeleteDefaultResponse parses an HTTP response from a ServiceVariablesControllerDeleteDefaultWithResponse call
+func ParseServiceVariablesControllerDeleteDefaultResponse(rsp *http.Response) (*ServiceVariablesControllerDeleteDefaultResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerDeleteDefaultResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerSetDefaultResponse parses an HTTP response from a ServiceVariablesControllerSetDefaultWithResponse call
+func ParseServiceVariablesControllerSetDefaultResponse(rsp *http.Response) (*ServiceVariablesControllerSetDefaultResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerSetDefaultResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SetVariableResultDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerSetSourceResponse parses an HTTP response from a ServiceVariablesControllerSetSourceWithResponse call
+func ParseServiceVariablesControllerSetSourceResponse(rsp *http.Response) (*ServiceVariablesControllerSetSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerSetSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerDefaultValueResponse parses an HTTP response from a ServiceVariablesControllerDefaultValueWithResponse call
+func ParseServiceVariablesControllerDefaultValueResponse(rsp *http.Response) (*ServiceVariablesControllerDefaultValueResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerDefaultValueResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VariableValueDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerDeleteOverrideResponse parses an HTTP response from a ServiceVariablesControllerDeleteOverrideWithResponse call
+func ParseServiceVariablesControllerDeleteOverrideResponse(rsp *http.Response) (*ServiceVariablesControllerDeleteOverrideResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerDeleteOverrideResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerSetOverrideResponse parses an HTTP response from a ServiceVariablesControllerSetOverrideWithResponse call
+func ParseServiceVariablesControllerSetOverrideResponse(rsp *http.Response) (*ServiceVariablesControllerSetOverrideResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerSetOverrideResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerPromoteResponse parses an HTTP response from a ServiceVariablesControllerPromoteWithResponse call
+func ParseServiceVariablesControllerPromoteResponse(rsp *http.Response) (*ServiceVariablesControllerPromoteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerPromoteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerOverrideValueResponse parses an HTTP response from a ServiceVariablesControllerOverrideValueWithResponse call
+func ParseServiceVariablesControllerOverrideValueResponse(rsp *http.Response) (*ServiceVariablesControllerOverrideValueResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerOverrideValueResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerLinkImpactResponse parses an HTTP response from a ServiceVariablesControllerLinkImpactWithResponse call
+func ParseServiceVariablesControllerLinkImpactResponse(rsp *http.Response) (*ServiceVariablesControllerLinkImpactResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerLinkImpactResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]any
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerApplyPasteResponse parses an HTTP response from a ServiceVariablesControllerApplyPasteWithResponse call
+func ParseServiceVariablesControllerApplyPasteResponse(rsp *http.Response) (*ServiceVariablesControllerApplyPasteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerApplyPasteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerPreviewPasteResponse parses an HTTP response from a ServiceVariablesControllerPreviewPasteWithResponse call
+func ParseServiceVariablesControllerPreviewPasteResponse(rsp *http.Response) (*ServiceVariablesControllerPreviewPasteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerPreviewPasteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]any
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerDeletePreviewResponse parses an HTTP response from a ServiceVariablesControllerDeletePreviewWithResponse call
+func ParseServiceVariablesControllerDeletePreviewResponse(rsp *http.Response) (*ServiceVariablesControllerDeletePreviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerDeletePreviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerSetPreviewResponse parses an HTTP response from a ServiceVariablesControllerSetPreviewWithResponse call
+func ParseServiceVariablesControllerSetPreviewResponse(rsp *http.Response) (*ServiceVariablesControllerSetPreviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerSetPreviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerPreviewValueResponse parses an HTTP response from a ServiceVariablesControllerPreviewValueWithResponse call
+func ParseServiceVariablesControllerPreviewValueResponse(rsp *http.Response) (*ServiceVariablesControllerPreviewValueResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerPreviewValueResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerDismissSuggestionResponse parses an HTTP response from a ServiceVariablesControllerDismissSuggestionWithResponse call
+func ParseServiceVariablesControllerDismissSuggestionResponse(rsp *http.Response) (*ServiceVariablesControllerDismissSuggestionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerDismissSuggestionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceVariablesControllerWiringResponse parses an HTTP response from a ServiceVariablesControllerWiringWithResponse call
+func ParseServiceVariablesControllerWiringResponse(rsp *http.Response) (*ServiceVariablesControllerWiringResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceVariablesControllerWiringResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]any
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServicesControllerRegenerateWebhookSecretResponse parses an HTTP response from a ServicesControllerRegenerateWebhookSecretWithResponse call
+func ParseServicesControllerRegenerateWebhookSecretResponse(rsp *http.Response) (*ServicesControllerRegenerateWebhookSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServicesControllerRegenerateWebhookSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerCreateResponse parses an HTTP response from a TeamsControllerCreateWithResponse call
+func ParseTeamsControllerCreateResponse(rsp *http.Response) (*TeamsControllerCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Team
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerAcceptTeamInvitationResponse parses an HTTP response from a TeamsControllerAcceptTeamInvitationWithResponse call
+func ParseTeamsControllerAcceptTeamInvitationResponse(rsp *http.Response) (*TeamsControllerAcceptTeamInvitationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerAcceptTeamInvitationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest TeamMemberResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerDeclineTeamInvitationResponse parses an HTTP response from a TeamsControllerDeclineTeamInvitationWithResponse call
+func ParseTeamsControllerDeclineTeamInvitationResponse(rsp *http.Response) (*TeamsControllerDeclineTeamInvitationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerDeclineTeamInvitationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerGetTeamInvitationByTokenResponse parses an HTTP response from a TeamsControllerGetTeamInvitationByTokenWithResponse call
+func ParseTeamsControllerGetTeamInvitationByTokenResponse(rsp *http.Response) (*TeamsControllerGetTeamInvitationByTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerGetTeamInvitationByTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamInvitationPublicResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerFindAllResponse parses an HTTP response from a TeamsControllerFindAllWithResponse call
+func ParseTeamsControllerFindAllResponse(rsp *http.Response) (*TeamsControllerFindAllResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerFindAllResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []TeamsResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerRemoveResponse parses an HTTP response from a TeamsControllerRemoveWithResponse call
+func ParseTeamsControllerRemoveResponse(rsp *http.Response) (*TeamsControllerRemoveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerRemoveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerFindOneResponse parses an HTTP response from a TeamsControllerFindOneWithResponse call
+func ParseTeamsControllerFindOneResponse(rsp *http.Response) (*TeamsControllerFindOneResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerFindOneResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamsResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerUpdateResponse parses an HTTP response from a TeamsControllerUpdateWithResponse call
+func ParseTeamsControllerUpdateResponse(rsp *http.Response) (*TeamsControllerUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerGetTeamInvitationsResponse parses an HTTP response from a TeamsControllerGetTeamInvitationsWithResponse call
+func ParseTeamsControllerGetTeamInvitationsResponse(rsp *http.Response) (*TeamsControllerGetTeamInvitationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerGetTeamInvitationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []TeamInvitationResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerRevokeInvitationResponse parses an HTTP response from a TeamsControllerRevokeInvitationWithResponse call
+func ParseTeamsControllerRevokeInvitationResponse(rsp *http.Response) (*TeamsControllerRevokeInvitationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerRevokeInvitationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerResendInvitationResponse parses an HTTP response from a TeamsControllerResendInvitationWithResponse call
+func ParseTeamsControllerResendInvitationResponse(rsp *http.Response) (*TeamsControllerResendInvitationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerResendInvitationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamInvitationResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerGetTeamMembersResponse parses an HTTP response from a TeamsControllerGetTeamMembersWithResponse call
+func ParseTeamsControllerGetTeamMembersResponse(rsp *http.Response) (*TeamsControllerGetTeamMembersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerGetTeamMembersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []TeamMemberResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerAddMemberResponse parses an HTTP response from a TeamsControllerAddMemberWithResponse call
+func ParseTeamsControllerAddMemberResponse(rsp *http.Response) (*TeamsControllerAddMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerAddMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest TeamMemberResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerInviteMemberResponse parses an HTTP response from a TeamsControllerInviteMemberWithResponse call
+func ParseTeamsControllerInviteMemberResponse(rsp *http.Response) (*TeamsControllerInviteMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerInviteMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest TeamInvitationResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerRemoveMemberResponse parses an HTTP response from a TeamsControllerRemoveMemberWithResponse call
+func ParseTeamsControllerRemoveMemberResponse(rsp *http.Response) (*TeamsControllerRemoveMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerRemoveMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseTeamsControllerUpdateMemberRoleResponse parses an HTTP response from a TeamsControllerUpdateMemberRoleWithResponse call
+func ParseTeamsControllerUpdateMemberRoleResponse(rsp *http.Response) (*TeamsControllerUpdateMemberRoleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TeamsControllerUpdateMemberRoleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamMemberResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseApiTokensControllerListTokensResponse parses an HTTP response from a ApiTokensControllerListTokensWithResponse call
+func ParseApiTokensControllerListTokensResponse(rsp *http.Response) (*ApiTokensControllerListTokensResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApiTokensControllerListTokensResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ApiTokenResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseApiTokensControllerCreateTokenResponse parses an HTTP response from a ApiTokensControllerCreateTokenWithResponse call
+func ParseApiTokensControllerCreateTokenResponse(rsp *http.Response) (*ApiTokensControllerCreateTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApiTokensControllerCreateTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CreateApiTokenResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseApiTokensControllerGetAvailableScopesResponse parses an HTTP response from a ApiTokensControllerGetAvailableScopesWithResponse call
+func ParseApiTokensControllerGetAvailableScopesResponse(rsp *http.Response) (*ApiTokensControllerGetAvailableScopesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApiTokensControllerGetAvailableScopesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []TokenScopeGroupDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseApiTokensControllerRevokeTokenResponse parses an HTTP response from a ApiTokensControllerRevokeTokenWithResponse call
+func ParseApiTokensControllerRevokeTokenResponse(rsp *http.Response) (*ApiTokensControllerRevokeTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApiTokensControllerRevokeTokenResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

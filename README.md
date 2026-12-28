@@ -141,11 +141,15 @@ use the locally built binary instead of a published release.
 
 ## Roadmap
 
-Planned, roughly in order:
+Done:
 
+- `workshop_organization`, `workshop_project`, `workshop_environment`
 - `workshop_service`, `workshop_service_environment`, `workshop_service_variable`
 - `workshop_domain`, `workshop_domain_dns_record`
-- `workshop_api_token`, `workshop_team` (+ member), `workshop_role`
+- `workshop_api_token`, `workshop_team` (+ `workshop_team_member`), `workshop_role`
+
+Planned, roughly in order:
+
 - `workshop_cluster` (register/import existing infrastructure only — not
   full provisioning orchestration)
 - Data sources: `workshop_organization`, `workshop_project`, `workshop_secret`
@@ -173,3 +177,86 @@ explicitly out of scope until the above is stable.
   return the full updated entity) — `workshop_organization`'s `Update`
   works around this with a follow-up `Read`, but the underlying backend
   endpoint is arguably worth fixing to match the other two.
+- **`workshop_domain` purchases real money when `source = "register"`.**
+  `POST /organizations/:orgId/domains/register` buys a real domain through a
+  real registrar — Workshop's own Namecheap account, or the organization's
+  own connected Cloudflare account — and for Cloudflare the purchase is
+  explicitly non-refundable (`domains.service.ts`'s `registerDomain`/
+  `registerWithCloudflare`, which requires repeating the domain name as
+  `confirm` for exactly this reason). This provider does not add any extra
+  safety rail beyond passing the request straight through: running
+  `terraform apply` on a `workshop_domain` resource with `source =
+  "register"` against real credentials spends real money, with no dry-run.
+  Treat it like any other spend-triggering resource (billing alerts, a
+  review step, or simply not using `source = "register"` outside of a
+  controlled, intentional purchase). `terraform destroy` on a registered
+  domain only removes Workshop's record of it (`DELETE /domains/:id` →
+  `removeDomain`) — it does not and cannot cancel the purchase or get a
+  refund from the registrar. Neither this milestone's acceptance tests nor
+  its manual smoke test exercise `source = "register"`; both use `source =
+  "connect"` (or `"import"`), which touch no money.
+- **`workshop_service`'s full deployment config (replicas, ingress,
+  autoscaling, raw `envVars`) is still not modeled.** The
+  port/healthCheckPath/resources *shorthand* is (`port`,
+  `health_check_path`, `resource_request_cpu`, `resource_request_memory`,
+  `resource_limit_cpu`, `resource_limit_memory` on `workshop_service`) — an
+  earlier milestone found that `PATCH /services/:id` silently dropped these
+  on update (`services.service.ts`'s `update()` did a plain `Object.assign`
+  and skipped the translation `buildBaseConfig()` performs on `create()`);
+  that backend bug is now fixed (`update()` shares `buildBaseConfig()`,
+  merging the shorthand onto the existing config instead of a fresh
+  default), so the shorthand is fully supported here. The real per-field
+  route for everything else is `PATCH /services/:id/config`
+  (`updateDeploymentConfig`, a full `DeploymentConfigDto` replace), which
+  looks like the right shape for a dedicated `workshop_service_config`
+  resource (or a `deployment_config` block on `workshop_service` backed by
+  that endpoint specifically).
+- **`workshop_service_variable`'s `description` cannot be read back.**
+  `GET /services/:id/variables/defaults/:name/value` returns only
+  `{name, value}` — `description` is accepted by `PUT
+  .../defaults/:name` (`SetVariableDto`) but never returned by any GET
+  route. The resource keeps whatever `description` was last set in
+  Terraform state rather than refreshing it, so drift in the description
+  alone (edited directly in the Workshop UI, say) will not be detected.
+- **`DomainsController`'s `{success, data}` envelope.** Every route on this
+  controller answers `{success: boolean, data: ...}` rather than the bare
+  resource, unlike organizations/projects/environments/services. The
+  typing fix in this milestone added small envelope DTOs
+  (`domains/dto/domain-response.dto.ts`) so the generated OpenAPI document
+  — and so the Go client — carry the envelope's real shape; the resource
+  implementations unwrap `.Data` themselves. No backend behavior changed.
+- **`workshop_api_token`'s `secret` cannot be read back, ever.** Like an AWS
+  access key, `POST users/me/api-tokens` returns the raw secret exactly
+  once; no GET route (list or otherwise) returns it again. The resource
+  carries the secret forward from prior state rather than refreshing it,
+  and `terraform import` can never populate it at all — an imported
+  token's `secret` stays null until the resource is tainted and re-created.
+  There is also no update route: every attribute is `RequiresReplace`.
+- **`Team.name` is globally unique, not just within the organization.**
+  `teams.service.ts`'s `create()` enforces this at the database level
+  (not scoped by `organizationId`) — a quirk of the schema, not something
+  this provider works around. Two organizations cannot both have a team
+  named e.g. `"platform"`.
+- **`workshop_team_member` only models the direct-add flow**
+  (`POST teams/:orgId/:teamId/members` with a known `userId`). Inviting
+  someone by email who is not yet an organization member is a materially
+  different, asynchronous flow backed by a separate `TeamInvitation`
+  entity (pending/accepted/declined/revoked, token-based) that never
+  becomes a `TeamMember` row until accepted — it is out of scope here.
+  There is also no single-binding GET for a team member; `Read()` lists
+  all of a team's members and scans for the one with a matching ID, the
+  same pattern `workshop_service_environment` already uses.
+- **`workshop_role` is a full CRUD resource, not a read-only data source.**
+  The `Role` entity's `isSystemRole` column is hardcoded `false`
+  everywhere a role is created (`create()`, `createDefaultRoles()`,
+  `duplicate()` in `roles.service.ts`) — there is no code path that ever
+  sets it `true`. The real fixed/non-deletable roles are a separate
+  concept entirely: the `SystemRole` enum (`OWNER`/`ADMIN` only), stored
+  directly on `OrganizationMember`/`TeamMember` and never exposed through
+  `/organizations/:organizationId/roles` at all. Every role reachable
+  through this API is, in practice, an equally mutable custom role, so
+  full CRUD is the correct shape. `GET .../roles/templates` (a static,
+  unparameterized catalog) is deliberately not modeled. Deleting a role
+  still assigned to a member is rejected by the API (`RoleUsageDto.
+  canDelete == false`); `workshop_role`'s `Delete()` surfaces that as a
+  normal Terraform error rather than silently ignoring it.

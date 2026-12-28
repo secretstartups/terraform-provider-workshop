@@ -1597,6 +1597,3628 @@
           "organizations"
         ]
       }
+    },
+    "/api/v1/services": {
+      "post": {
+        "operationId": "ServicesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateServiceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Service created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Service"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Service already exists"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new service",
+        "tags": [
+          "services"
+        ]
+      },
+      "get": {
+        "operationId": "ServicesController_findAll",
+        "parameters": [
+          {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by project ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by deployment-target environment ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "clusterId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by cluster ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Services retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Service"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all services",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/api/v1/services/{id}": {
+      "get": {
+        "operationId": "ServicesController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Service retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Service"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Service not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get service by ID",
+        "tags": [
+          "services"
+        ]
+      },
+      "patch": {
+        "operationId": "ServicesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServiceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Service updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Service"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Service not found"
+          },
+          "409": {
+            "description": "Service name already exists"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a service",
+        "tags": [
+          "services"
+        ]
+      },
+      "delete": {
+        "operationId": "ServicesController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleteRepo",
+            "required": false,
+            "in": "query",
+            "description": "Also delete the linked GitHub repository",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Service deleted successfully"
+          },
+          "404": {
+            "description": "Service not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete a service",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/repo": {
+      "get": {
+        "description": "The single-service form of a workspace’s /repos. Carries the slug the platform addresses this repository by, so a checkout made from it is one local agent mode recognises. The URL is returned exactly as configured and never carries credentials.",
+        "operationId": "ServicesController_repo",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CloneTargetDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No repository linked"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The service's repository, ready to clone",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/environments": {
+      "get": {
+        "operationId": "ServicesController_listEnvironments",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bindings retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ServiceEnvironment"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Service not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List a service's deployment-target environments",
+        "tags": [
+          "services"
+        ]
+      },
+      "post": {
+        "operationId": "ServicesController_attachEnvironment",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttachEnvironmentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Service attached to environment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceEnvironment"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Service or environment not found"
+          },
+          "409": {
+            "description": "Service already attached"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Attach a service to an environment (deployment target)",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/environments/{environmentId}": {
+      "patch": {
+        "operationId": "ServicesController_updateEnvironment",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEnvironmentBindingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Binding updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceEnvironment"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Binding not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a deployment-target binding (auto-deploy, config override)",
+        "tags": [
+          "services"
+        ]
+      },
+      "delete": {
+        "operationId": "ServicesController_detachEnvironment",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Service detached from environment"
+          },
+          "404": {
+            "description": "Binding not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Detach a service from an environment",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/config": {
+      "patch": {
+        "operationId": "ServicesController_updateConfig",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeploymentConfigDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Config updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Service"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Service not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Author a service's base deployment config (port, probes, resources)",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/webhook/regenerate": {
+      "post": {
+        "operationId": "ServicesController_regenerateWebhookSecret",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Webhook secret generated"
+          },
+          "404": {
+            "description": "Service not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Generate or regenerate the CI/CD webhook secret for a service (one-time reveal)",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/fork-repository": {
+      "post": {
+        "operationId": "ServicesController_forkRepository",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForkServiceRepositoryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Repository forked and service re-pointed"
+          },
+          "400": {
+            "description": "Service has no GitHub repo, or GitHub not connected"
+          },
+          "404": {
+            "description": "Service or repository not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Fork the service's GitHub repo and re-point the service at the fork (make independent)",
+        "tags": [
+          "services"
+        ]
+      }
+    },
+    "/api/v1/domains/organizations/{orgId}": {
+      "get": {
+        "operationId": "DomainsController_listDomains",
+        "parameters": [
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List all domains for an organization",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/domains/{id}": {
+      "get": {
+        "operationId": "DomainsController_getDomain",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a single domain",
+        "tags": [
+          "Domains"
+        ]
+      },
+      "delete": {
+        "operationId": "DomainsController_removeDomain",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainSuccessResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove a domain from the organization",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/domains/organizations/{orgId}/check": {
+      "post": {
+        "operationId": "DomainsController_checkAvailability",
+        "parameters": [
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckAvailabilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Check domain name availability and pricing",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/domains/organizations/{orgId}/register": {
+      "post": {
+        "operationId": "DomainsController_registerDomain",
+        "parameters": [
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDomainDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Purchase and register a new domain",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/domains/organizations/{orgId}/connect": {
+      "post": {
+        "operationId": "DomainsController_connectDomain",
+        "parameters": [
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectDomainDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainConnectResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Connect an existing domain (returns verification TXT record)",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/domains/organizations/{orgId}/import": {
+      "post": {
+        "operationId": "DomainsController_importDomains",
+        "parameters": [
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportDomainsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Import domains from the connected Cloudflare account (verified by the zone)",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/domains/{id}/registration/check": {
+      "post": {
+        "operationId": "DomainsController_checkRegistration",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ask Cloudflare again how a registration is going",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/domains/{id}/dns/records": {
+      "post": {
+        "operationId": "DomainsController_createDnsRecord",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DnsRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DnsRecordResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add one DNS record",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/domains/{id}/dns/records/{recordId}": {
+      "put": {
+        "operationId": "DomainsController_updateDnsRecord",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "recordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DnsRecordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DnsRecordResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Change one DNS record",
+        "tags": [
+          "Domains"
+        ]
+      },
+      "delete": {
+        "operationId": "DomainsController_deleteDnsRecord",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "recordId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainSuccessResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete one DNS record",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/domains/{id}/verify": {
+      "post": {
+        "operationId": "DomainsController_verifyDomain",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Verify domain ownership via TXT record",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/domains/{id}/dns": {
+      "get": {
+        "operationId": "DomainsController_getDns",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DnsRecordListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get DNS records for a domain",
+        "tags": [
+          "Domains"
+        ]
+      },
+      "put": {
+        "operationId": "DomainsController_updateDns",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDnsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainSuccessResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update DNS records for a domain (full replace)",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/domains/{id}/renew": {
+      "post": {
+        "operationId": "DomainsController_renewDomain",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenewDomainDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Renew a purchased domain",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/api/v1/services/env-sources/discover": {
+      "post": {
+        "operationId": "ServiceVariablesController_discover",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RepositoryRefDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Environment files in a repository, most likely first",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/repository-inspection": {
+      "post": {
+        "description": "Read before a service is imported, to fill in its build settings and port: every Dockerfile, best first (named like the service, at the root), the port its image exposes or its start script uses, and what will trip a build (SSH mounts, tests in the build).",
+        "operationId": "ServiceVariablesController_inspectRepository",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InspectRepositoryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "What a repository says about building a service: its Dockerfiles, port and build risks",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/repository-inspection": {
+      "get": {
+        "description": "Its Dockerfiles (best first), whether the one in its build settings is there, the port the app listens on, and build risks. At `ref`, else the service’s branch.",
+        "operationId": "ServiceVariablesController_inspectService",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ref",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "What a service's repository says about building it",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/env-sources/preview": {
+      "post": {
+        "operationId": "ServiceVariablesController_preview",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewEnvFileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The variables a file names and which have values (names only)",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables": {
+      "get": {
+        "operationId": "ServiceVariablesController_view",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentId",
+            "required": false,
+            "in": "query",
+            "description": "Also return what is in effect there (needs override access)",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The service's default variables, and which environments override them",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/wiring": {
+      "get": {
+        "description": "Names only, under the Dependency permission rather than Secret: for those (and agents) who wire services but may not reveal values. Workspace editor tokens can read it.",
+        "operationId": "ServiceVariablesController_wiring",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The service's variables by name and how they are wired (dependencies, links, suggestions, preview settings), without environment overrides",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/links/{linkId}/impact": {
+      "get": {
+        "operationId": "ServiceVariablesController_linkImpact",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "linkId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "What one of the service's links does to its variables: the stored values it stands in for, which come back when it's removed, and others that point at the service it calls. Names only.",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/defaults/{name}/value": {
+      "get": {
+        "operationId": "ServiceVariablesController_defaultValue",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VariableValueDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Reveal a default's value (audited)",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/defaults/{name}": {
+      "put": {
+        "operationId": "ServiceVariablesController_setDefault",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetVariableDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetVariableResultDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Set a default (creates it if new)",
+        "tags": [
+          "Service variables"
+        ]
+      },
+      "delete": {
+        "operationId": "ServiceVariablesController_deleteDefault",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete a default (overrides of it stay)",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/defaults/{name}/source": {
+      "put": {
+        "operationId": "ServiceVariablesController_setSource",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetVariableSourceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Set where a variable takes its value from: its stored value, a dependency or a linked service",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/previews/{name}": {
+      "put": {
+        "operationId": "ServiceVariablesController_setPreview",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPreviewVariableDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Give workspace previews their own value of a variable, or leave it out of them",
+        "tags": [
+          "Service variables"
+        ]
+      },
+      "delete": {
+        "operationId": "ServiceVariablesController_deletePreview",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Previews get the variable as the environment does again",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/preview-variables/{name}": {
+      "put": {
+        "description": "For those who make previews but may not manage variables (a workspace editor’s agent): a port, a relative API path, a feature flag. Refused for names that read like credentials and values that carry a password; those need the Secret permission (`variables/previews/:name`).",
+        "operationId": "ServiceVariablesController_setPreviewOnly",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPreviewVariableDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Give previews their own value of a variable that is not a credential, or leave it out of them",
+        "tags": [
+          "Service variables"
+        ]
+      },
+      "delete": {
+        "operationId": "ServiceVariablesController_clearPreviewOnly",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Previews get a variable that is not a credential as the environment does again",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/previews/{name}/value": {
+      "get": {
+        "operationId": "ServiceVariablesController_previewValue",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Reveal a variable's preview value (audited)",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name}/value": {
+      "get": {
+        "operationId": "ServiceVariablesController_overrideValue",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Reveal an environment override's value (audited)",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name}": {
+      "put": {
+        "operationId": "ServiceVariablesController_setOverride",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetVariableDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Override a variable in one environment",
+        "tags": [
+          "Service variables"
+        ]
+      },
+      "delete": {
+        "operationId": "ServiceVariablesController_deleteOverride",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove an override: the environment gets the default again",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/environments/{environmentId}/overrides/{name}/promote": {
+      "post": {
+        "operationId": "ServiceVariablesController_promote",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Make an environment's value the default for every environment",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/suggestions/{key}/dismiss": {
+      "post": {
+        "operationId": "ServiceVariablesController_dismissSuggestion",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Stop suggesting a dependency for this service (key `kind:PREFIX`, from the variables view)",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/paste/preview": {
+      "post": {
+        "operationId": "ServiceVariablesController_previewPaste",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasteVariablesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "What pasting this text would set: each variable new, changed, the same or skipped (names only)",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/variables/paste": {
+      "post": {
+        "operationId": "ServiceVariablesController_applyPaste",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyPastedVariablesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Set the chosen pasted variables (new or changed ones only)",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/env-sources": {
+      "get": {
+        "operationId": "ServiceVariablesController_listSources",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Files the service's variables are read from, and how the last sync went",
+        "tags": [
+          "Service variables"
+        ]
+      },
+      "put": {
+        "operationId": "ServiceVariablesController_upsertSource",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertEnvSourceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read the defaults (or one environment's overrides) from a file, and sync it now",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/env-sources/{sourceId}": {
+      "delete": {
+        "operationId": "ServiceVariablesController_deleteSource",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sourceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Stop reading from a file (variables it wrote stay)",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/services/{id}/env-sources/{sourceId}/sync": {
+      "post": {
+        "operationId": "ServiceVariablesController_syncSource",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sourceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read the file again now",
+        "tags": [
+          "Service variables"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/roles": {
+      "post": {
+        "operationId": "RolesController_create",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Role created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid permissions or duplicate name"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new custom role",
+        "tags": [
+          "roles"
+        ]
+      },
+      "get": {
+        "operationId": "RolesController_findAll",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Roles retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RoleResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all roles for an organization",
+        "tags": [
+          "roles"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/roles/templates": {
+      "get": {
+        "operationId": "RolesController_getTemplates",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Templates retrieved successfully"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get default role templates",
+        "tags": [
+          "roles"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/roles/{roleId}": {
+      "get": {
+        "operationId": "RolesController_findOne",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roleId",
+            "required": true,
+            "in": "path",
+            "description": "Role ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Role retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Role not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a specific role",
+        "tags": [
+          "roles"
+        ]
+      },
+      "patch": {
+        "operationId": "RolesController_update",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roleId",
+            "required": true,
+            "in": "path",
+            "description": "Role ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Role updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid permissions or duplicate name"
+          },
+          "403": {
+            "description": "Cannot modify system roles"
+          },
+          "404": {
+            "description": "Role not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a custom role",
+        "tags": [
+          "roles"
+        ]
+      },
+      "delete": {
+        "operationId": "RolesController_remove",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roleId",
+            "required": true,
+            "in": "path",
+            "description": "Role ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Role deleted successfully"
+          },
+          "403": {
+            "description": "Cannot delete system roles or roles in use"
+          },
+          "404": {
+            "description": "Role not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete a custom role",
+        "tags": [
+          "roles"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/roles/{roleId}/usage": {
+      "get": {
+        "operationId": "RolesController_getRoleUsage",
+        "parameters": [
+          {
+            "name": "roleId",
+            "required": true,
+            "in": "path",
+            "description": "Role ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usage statistics retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleUsageDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Role not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get role usage statistics",
+        "tags": [
+          "roles"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/roles/{roleId}/duplicate": {
+      "post": {
+        "operationId": "RolesController_duplicate",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roleId",
+            "required": true,
+            "in": "path",
+            "description": "Role ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Role duplicated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Role not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Duplicate an existing role",
+        "tags": [
+          "roles"
+        ]
+      }
+    },
+    "/api/v1/permissions/metadata": {
+      "get": {
+        "operationId": "PermissionsController_getPermissionMetadata",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Permission metadata retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PermissionGroupDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all available permissions with metadata",
+        "tags": [
+          "permissions"
+        ]
+      }
+    },
+    "/api/v1/teams": {
+      "post": {
+        "operationId": "TeamsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTeamDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Team"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/invitations/{token}": {
+      "get": {
+        "operationId": "TeamsController_getTeamInvitationByToken",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns invitation details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamInvitationPublicResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get team invitation details by token (public)",
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/invitations/accept": {
+      "post": {
+        "operationId": "TeamsController_acceptTeamInvitation",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptTeamInvitationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Invitation accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamMemberResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Accept a team invitation",
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/invitations/decline": {
+      "post": {
+        "operationId": "TeamsController_declineTeamInvitation",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeclineTeamInvitationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Invitation declined"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Decline a team invitation (public)",
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/{organizationId}": {
+      "get": {
+        "operationId": "TeamsController_findAll",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TeamsResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/{organizationId}/{id}": {
+      "get": {
+        "operationId": "TeamsController_findOne",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamsResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "teams"
+        ]
+      },
+      "patch": {
+        "operationId": "TeamsController_update",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTeamDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "teams"
+        ]
+      },
+      "delete": {
+        "operationId": "TeamsController_remove",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/{organizationId}/{teamId}/members": {
+      "get": {
+        "operationId": "TeamsController_getTeamMembers",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns list of team members",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TeamMemberResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all team members",
+        "tags": [
+          "teams"
+        ]
+      },
+      "post": {
+        "operationId": "TeamsController_addMember",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddTeamMemberDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Member added successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamMemberResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add an existing org member directly to the team",
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/{organizationId}/{teamId}/members/invite": {
+      "post": {
+        "operationId": "TeamsController_inviteMember",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteMemberDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Invitation sent successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamInvitationResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Invite a new member to the team",
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/{organizationId}/{teamId}/members/{memberId}/role": {
+      "patch": {
+        "operationId": "TeamsController_updateMemberRole",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMemberRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Member role updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamMemberResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a team member's role",
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/{organizationId}/{teamId}/members/{memberId}": {
+      "delete": {
+        "operationId": "TeamsController_removeMember",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Member removed successfully"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove a member from the team",
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/{organizationId}/{teamId}/invitations": {
+      "get": {
+        "operationId": "TeamsController_getTeamInvitations",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns list of pending invitations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TeamInvitationResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all pending team invitations",
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/{organizationId}/{teamId}/invitations/{invitationId}": {
+      "delete": {
+        "operationId": "TeamsController_revokeInvitation",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "invitationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Invitation revoked successfully"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Revoke a pending invitation",
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/teams/{organizationId}/{teamId}/invitations/{invitationId}/resend": {
+      "post": {
+        "operationId": "TeamsController_resendInvitation",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "invitationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Invitation resent successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamInvitationResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Resend a pending invitation",
+        "tags": [
+          "teams"
+        ]
+      }
+    },
+    "/api/v1/users/me/api-tokens/scopes": {
+      "get": {
+        "operationId": "ApiTokensController_getAvailableScopes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TokenScopeGroupDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get available token scopes for token creation",
+        "tags": [
+          "api-tokens"
+        ]
+      }
+    },
+    "/api/v1/users/me/api-tokens": {
+      "get": {
+        "operationId": "ApiTokensController_listTokens",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ApiTokenResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the current user's API tokens",
+        "tags": [
+          "api-tokens"
+        ]
+      },
+      "post": {
+        "operationId": "ApiTokensController_createToken",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateApiTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateApiTokenResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new API token",
+        "tags": [
+          "api-tokens"
+        ]
+      }
+    },
+    "/api/v1/users/me/api-tokens/{tokenId}": {
+      "delete": {
+        "operationId": "ApiTokensController_revokeToken",
+        "parameters": [
+          {
+            "name": "tokenId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Token revoked"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Revoke an API token",
+        "tags": [
+          "api-tokens"
+        ]
+      }
     }
   },
   "components": {
@@ -5082,6 +8704,2206 @@
           "displayName",
           "deployments",
           "leadTimeSampleSize"
+        ]
+      },
+      "UpsertEnvSourceDto": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Path of the file in the repository",
+            "example": ".env.example"
+          },
+          "format": {
+            "enum": [
+              "auto",
+              "dotenv",
+              "yaml",
+              "toml",
+              "json"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "`auto` goes by the file name, then by what the file looks like"
+          },
+          "environmentId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The environment whose overrides the file fills. Omitted: the service's defaults"
+          },
+          "branch": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Branch to read; omitted: the service's branch"
+          },
+          "autoSync": {
+            "type": "boolean",
+            "default": true,
+            "description": "Sync again whenever the file changes on the branch"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "ApplyPastedVariablesDto": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 262144,
+            "description": "The pasted text",
+            "example": "API_KEY=sk-…"
+          },
+          "format": {
+            "enum": [
+              "auto",
+              "dotenv",
+              "yaml",
+              "toml",
+              "json"
+            ],
+            "type": "string",
+            "default": "auto"
+          },
+          "environmentId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The environment whose overrides it sets. Omitted: the service's defaults"
+          },
+          "names": {
+            "description": "The variables to write, from the preview. Others in the text are left out",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "content",
+          "names"
+        ]
+      },
+      "PasteVariablesDto": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 262144,
+            "description": "The pasted text",
+            "example": "API_KEY=sk-…"
+          },
+          "format": {
+            "enum": [
+              "auto",
+              "dotenv",
+              "yaml",
+              "toml",
+              "json"
+            ],
+            "type": "string",
+            "default": "auto"
+          },
+          "environmentId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The environment whose overrides it sets. Omitted: the service's defaults"
+          }
+        },
+        "required": [
+          "content"
+        ]
+      },
+      "SetPreviewVariableDto": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "value",
+              "omit"
+            ],
+            "type": "string",
+            "description": "`value`: workspace previews get this value instead (a test key, say). `omit`: previews get no such variable, from the service or the environment."
+          },
+          "value": {
+            "type": "string",
+            "description": "The value previews get, for `value`"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "SetVariableSourceDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "value",
+              "dependency",
+              "link"
+            ],
+            "type": "string",
+            "description": "Its stored value, or a property of a dependency or a linked service"
+          },
+          "dependencyId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "With `dependency`"
+          },
+          "linkId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "With `link`"
+          },
+          "property": {
+            "enum": [
+              "url",
+              "host",
+              "port",
+              "database",
+              "username",
+              "password",
+              "url",
+              "host",
+              "port",
+              "public_url"
+            ],
+            "type": "string",
+            "description": "With `dependency` or `link`: which of its values",
+            "example": "username"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "SetVariableResultDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ]
+      },
+      "SetVariableDto": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "The value"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "What the variable is for"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "VariableValueDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      },
+      "PreviewEnvFileDto": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Project the service is (or will be) in"
+          },
+          "repositoryUrl": {
+            "type": "string",
+            "example": "https://github.com/acme/api"
+          },
+          "branch": {
+            "type": "string",
+            "maxLength": 255,
+            "default": "main"
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 500,
+            "example": ".env.example"
+          },
+          "format": {
+            "enum": [
+              "auto",
+              "dotenv",
+              "yaml",
+              "toml",
+              "json"
+            ],
+            "type": "string",
+            "default": "auto"
+          },
+          "serviceName": {
+            "type": "string",
+            "maxLength": 63,
+            "description": "The name the service will have, so it isn't suggested as its own link"
+          },
+          "siblings": {
+            "maxItems": 50,
+            "description": "Other services being imported with it, by name: links to them are suggested like links to the project's services",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 63
+            }
+          }
+        },
+        "required": [
+          "projectId",
+          "repositoryUrl",
+          "path"
+        ]
+      },
+      "InspectRepositoryDto": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Project the service is (or will be) in"
+          },
+          "repositoryUrl": {
+            "type": "string",
+            "example": "https://github.com/acme/api"
+          },
+          "branch": {
+            "type": "string",
+            "maxLength": 255,
+            "default": "main"
+          },
+          "serviceName": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "The service’s name: a Dockerfile named like it is offered first",
+            "example": "workshop-vpn-gateway"
+          }
+        },
+        "required": [
+          "projectId",
+          "repositoryUrl",
+          "serviceName"
+        ]
+      },
+      "RepositoryRefDto": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Project the service is (or will be) in"
+          },
+          "repositoryUrl": {
+            "type": "string",
+            "example": "https://github.com/acme/api"
+          },
+          "branch": {
+            "type": "string",
+            "maxLength": 255,
+            "default": "main"
+          }
+        },
+        "required": [
+          "projectId",
+          "repositoryUrl"
+        ]
+      },
+      "RenewDomainDto": {
+        "type": "object",
+        "properties": {
+          "years": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10,
+            "example": 1
+          }
+        },
+        "required": [
+          "years"
+        ]
+      },
+      "UpdateDnsDto": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DnsRecordDto"
+            }
+          }
+        },
+        "required": [
+          "records"
+        ]
+      },
+      "DnsRecordDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "A",
+              "AAAA",
+              "CNAME",
+              "ALIAS",
+              "MX",
+              "TXT",
+              "NS",
+              "CAA",
+              "SRV",
+              "URL",
+              "URL301",
+              "FRAME"
+            ],
+            "example": "A"
+          },
+          "host": {
+            "type": "string",
+            "example": "@",
+            "description": "Relative to the domain: '@' is the domain itself"
+          },
+          "value": {
+            "type": "string",
+            "example": "1.2.3.4"
+          },
+          "ttl": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 86400,
+            "example": 300,
+            "description": "Seconds; 1 means automatic on Cloudflare"
+          },
+          "priority": {
+            "type": "number",
+            "example": 10,
+            "description": "MX priority"
+          },
+          "mxPref": {
+            "type": "number",
+            "example": 10,
+            "description": "MX priority (older name of priority)"
+          },
+          "proxied": {
+            "type": "boolean",
+            "description": "Cloudflare only: serve through Cloudflare"
+          }
+        },
+        "required": [
+          "type",
+          "host",
+          "value"
+        ]
+      },
+      "DnsRecordListResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DnsRecordEntryDto"
+            }
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ]
+      },
+      "DnsRecordEntryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "ttl": {
+            "type": "number"
+          },
+          "priority": {
+            "type": "number"
+          },
+          "proxied": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type",
+          "host",
+          "value",
+          "ttl"
+        ]
+      },
+      "DnsRecordResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "$ref": "#/components/schemas/DnsRecordEntryDto"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ]
+      },
+      "ImportDomainsDto": {
+        "type": "object",
+        "properties": {
+          "zoneIds": {
+            "minItems": 1,
+            "maxItems": 100,
+            "description": "Cloudflare zone ids to import",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "integrationId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The Cloudflare integration; default the organization’s first"
+          }
+        },
+        "required": [
+          "zoneIds"
+        ]
+      },
+      "DomainConnectResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "$ref": "#/components/schemas/DomainConnectionDto"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ]
+      },
+      "DomainConnectionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "failed",
+              "action_required",
+              "pending_verification",
+              "registering",
+              "expired"
+            ]
+          },
+          "verification": {
+            "$ref": "#/components/schemas/DomainVerificationDto"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "verification"
+        ]
+      },
+      "DomainVerificationDto": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "host",
+          "type"
+        ]
+      },
+      "ConnectDomainDto": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "example": "example.com"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "RegisterDomainDto": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "example": "example.com"
+          },
+          "provider": {
+            "enum": [
+              "namecheap",
+              "cloudflare"
+            ],
+            "type": "string",
+            "default": "namecheap"
+          },
+          "confirm": {
+            "type": "string",
+            "description": "Cloudflare: the domain name again, to confirm a non-refundable purchase"
+          },
+          "years": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10,
+            "example": 1,
+            "description": "Namecheap only; Cloudflare registers for one year and renews automatically"
+          },
+          "firstName": {
+            "type": "string",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Doe"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "john@example.com"
+          },
+          "address": {
+            "type": "string",
+            "example": "123 Main St"
+          },
+          "city": {
+            "type": "string",
+            "example": "New York"
+          },
+          "stateProvince": {
+            "type": "string",
+            "example": "NY"
+          },
+          "postalCode": {
+            "type": "string",
+            "example": "10001"
+          },
+          "country": {
+            "type": "string",
+            "example": "US"
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^\\+\\d{1,3}\\.\\d{4,14}$",
+            "example": "+1.2125551234",
+            "description": "Format: +CountryCode.Number e.g. +1.2125551234"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "CheckAvailabilityDto": {
+        "type": "object",
+        "properties": {
+          "domains": {
+            "minItems": 1,
+            "maxItems": 50,
+            "example": [
+              "example.com",
+              "myapp.io"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "provider": {
+            "enum": [
+              "namecheap",
+              "cloudflare"
+            ],
+            "type": "string",
+            "default": "namecheap"
+          }
+        },
+        "required": [
+          "domains"
+        ]
+      },
+      "DomainSuccessResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "success"
+        ]
+      },
+      "DomainResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Domain"
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ]
+      },
+      "DomainListResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain"
+            }
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ]
+      },
+      "ForkServiceRepositoryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name for the forked repository (defaults to the source repo name)",
+            "example": "my-service-fork"
+          },
+          "organization": {
+            "type": "string",
+            "description": "GitHub organization to fork into (defaults to the authenticated user account)",
+            "example": "my-org"
+          }
+        }
+      },
+      "DeploymentConfigDto": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "number",
+            "example": 8080
+          },
+          "portSource": {
+            "enum": [
+              "set",
+              "detected",
+              "default"
+            ],
+            "type": "string",
+            "description": "Where the port came from; a changed port is `set` unless said"
+          },
+          "targetPort": {
+            "type": "number",
+            "description": "Internal container port if different from port"
+          },
+          "replicas": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "example": 1
+          },
+          "resources": {
+            "$ref": "#/components/schemas/ResourcesDto"
+          },
+          "healthCheck": {
+            "$ref": "#/components/schemas/HealthCheckDto"
+          },
+          "ingress": {
+            "$ref": "#/components/schemas/IngressConfigDto"
+          },
+          "autoscaling": {
+            "$ref": "#/components/schemas/AutoscalingConfigDto"
+          },
+          "envVars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfigEnvVarDto"
+            }
+          }
+        },
+        "required": [
+          "port",
+          "replicas"
+        ]
+      },
+      "ConfigEnvVarDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "LOG_LEVEL"
+          },
+          "value": {
+            "type": "string",
+            "example": "info"
+          },
+          "valueFrom": {
+            "type": "object",
+            "properties": {
+              "secretKeyRef": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "selfRequired": false
+              },
+              "configMapKeyRef": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "selfRequired": false
+              }
+            },
+            "required": [
+              "secretKeyRef",
+              "configMapKeyRef"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "AutoscalingConfigDto": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "minReplicas": {
+            "type": "number",
+            "minimum": 1,
+            "example": 1
+          },
+          "maxReplicas": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "example": 10
+          },
+          "targetCPUUtilizationPercentage": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "example": 80
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
+      "IngressConfigDto": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "host": {
+            "type": "string",
+            "example": "myapp.example.com"
+          },
+          "path": {
+            "type": "string",
+            "example": "/"
+          },
+          "ingressClassName": {
+            "type": "string",
+            "example": "nginx"
+          },
+          "tls": {
+            "$ref": "#/components/schemas/TlsConfigDto"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
+      "TlsConfigDto": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "example": true
+          },
+          "secretName": {
+            "type": "string",
+            "example": "my-service-tls"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
+      "HealthCheckDto": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "example": "/health"
+          },
+          "port": {
+            "type": "number",
+            "example": 8080
+          },
+          "initialDelaySeconds": {
+            "type": "number",
+            "example": 10
+          },
+          "periodSeconds": {
+            "type": "number",
+            "example": 10
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "ResourcesDto": {
+        "type": "object",
+        "properties": {
+          "requests": {
+            "$ref": "#/components/schemas/ResourceQuantityDto"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/ResourceQuantityDto"
+          }
+        }
+      },
+      "ResourceQuantityDto": {
+        "type": "object",
+        "properties": {
+          "cpu": {
+            "type": "string",
+            "example": "100m"
+          },
+          "memory": {
+            "type": "string",
+            "example": "128Mi"
+          }
+        }
+      },
+      "UpdateEnvironmentBindingDto": {
+        "type": "object",
+        "properties": {
+          "autoDeployOnPush": {
+            "type": "boolean",
+            "description": "Auto-deploy to this environment when CI pushes a new image"
+          },
+          "autoDeployBranch": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255,
+            "pattern": "^[A-Za-z0-9._/-]+$",
+            "description": "The branch whose builds auto-deploy here (e.g. main for production); null: the service branch"
+          },
+          "deploymentConfig": {
+            "description": "Per-environment deployment config override",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PartialDeploymentConfigDto"
+              }
+            ]
+          }
+        }
+      },
+      "PartialDeploymentConfigDto": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "number",
+            "example": 8080
+          },
+          "targetPort": {
+            "type": "number"
+          },
+          "replicas": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "example": 2
+          },
+          "resources": {
+            "$ref": "#/components/schemas/ResourcesDto"
+          },
+          "healthCheck": {
+            "$ref": "#/components/schemas/HealthCheckDto"
+          },
+          "ingress": {
+            "$ref": "#/components/schemas/IngressConfigDto"
+          },
+          "autoscaling": {
+            "$ref": "#/components/schemas/AutoscalingConfigDto"
+          },
+          "envVars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfigEnvVarDto"
+            }
+          }
+        }
+      },
+      "AttachEnvironmentDto": {
+        "type": "object",
+        "properties": {
+          "environmentId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Environment (deployment target) ID",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "autoDeployOnPush": {
+            "type": "boolean",
+            "description": "Auto-deploy to this environment when CI pushes a new image",
+            "default": false
+          },
+          "autoDeployBranch": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 255,
+            "pattern": "^[A-Za-z0-9._/-]+$",
+            "description": "The branch whose builds auto-deploy here (e.g. main for production); null: the service branch"
+          },
+          "deploymentConfig": {
+            "description": "Per-environment deployment config override (merged over the service base config at deploy time)",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PartialDeploymentConfigDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "environmentId"
+        ]
+      },
+      "CloneTargetDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "billing-api"
+          },
+          "kind": {
+            "enum": [
+              "service",
+              "helm_chart",
+              "infrastructure",
+              "static_website"
+            ],
+            "type": "string"
+          },
+          "serviceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "componentId": {
+            "type": "string"
+          },
+          "serviceName": {
+            "type": "string",
+            "example": "Billing API"
+          },
+          "repositoryUrl": {
+            "type": "string",
+            "example": "git@github.com:acme/billing.git"
+          },
+          "branch": {
+            "type": "string",
+            "example": "main"
+          },
+          "owner": {
+            "type": "string",
+            "example": "acme"
+          },
+          "name": {
+            "type": "string",
+            "example": "billing"
+          }
+        },
+        "required": [
+          "slug",
+          "kind",
+          "serviceId",
+          "componentId",
+          "serviceName",
+          "repositoryUrl",
+          "branch",
+          "owner",
+          "name"
+        ]
+      },
+      "UpdateServiceDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Service name",
+            "example": "web-app"
+          },
+          "description": {
+            "type": "string",
+            "description": "Service description",
+            "example": "Frontend web application"
+          },
+          "type": {
+            "enum": [
+              "web",
+              "api",
+              "worker",
+              "database",
+              "cache",
+              "custom"
+            ],
+            "type": "string",
+            "description": "Service type",
+            "example": "web"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Project ID the service belongs to",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Template ID if created from template",
+            "example": "react-vite"
+          },
+          "port": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "Port the application listens on",
+            "example": 3000
+          },
+          "buildContext": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^(?!\\/)(?!.*\\.\\.)[\\w./-]*$",
+            "description": "Build folder, relative to the repository root (POST /services/repository-inspection suggests it)",
+            "example": "."
+          },
+          "buildDockerfile": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^(?!\\/)(?!.*\\.\\.)[\\w./-]+$",
+            "description": "Dockerfile, relative to the build folder",
+            "example": "docker/Dockerfile.api"
+          },
+          "portSource": {
+            "enum": [
+              "set",
+              "detected"
+            ],
+            "type": "string",
+            "description": "`detected` when the port was read from the repository (POST /services/repository-inspection); else a given port is `set`"
+          },
+          "healthCheckPath": {
+            "type": "string",
+            "description": "HTTP path for liveness/readiness probes",
+            "example": "/health"
+          },
+          "resources": {
+            "type": "object",
+            "properties": {
+              "requests": {
+                "type": "object",
+                "properties": {
+                  "cpu": {
+                    "type": "string"
+                  },
+                  "memory": {
+                    "type": "string"
+                  }
+                },
+                "selfRequired": false
+              },
+              "limits": {
+                "type": "object",
+                "properties": {
+                  "cpu": {
+                    "type": "string"
+                  },
+                  "memory": {
+                    "type": "string"
+                  }
+                },
+                "selfRequired": false
+              }
+            },
+            "required": [
+              "requests",
+              "limits"
+            ]
+          },
+          "deploymentConfig": {
+            "description": "Full authored deployment config. Takes precedence over the port/healthCheckPath/resources shorthand.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeploymentConfigDto"
+              }
+            ]
+          },
+          "envSource": {
+            "description": "A file in the repository to read the service's default variables from (`.env`, YAML, TOML or JSON). Synced right after creation.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ImportEnvSourceDto"
+              }
+            ]
+          },
+          "envValues": {
+            "type": "object",
+            "description": "Values for variables the file names without one, by name. Stored as the service’s defaults; a later sync of the file leaves them as set.",
+            "example": {
+              "API_KEY": "sk_live_…"
+            }
+          },
+          "dependencies": {
+            "maxItems": 10,
+            "description": "Backing services to declare with it, from the env file’s suggestions (DATABASE_URL → PostgreSQL). Each environment gets its own, created on the first deploy there.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportDependencyDto"
+            }
+          },
+          "status": {
+            "enum": [
+              "running",
+              "stopped",
+              "deploying",
+              "failed",
+              "pending",
+              "building",
+              "inactive"
+            ],
+            "type": "string",
+            "description": "Service status"
+          },
+          "registryId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "description": "Container registry ID to link to this service"
+          },
+          "previewConfig": {
+            "nullable": true,
+            "description": "How the service runs in workspace previews",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ServicePreviewConfigDto"
+              }
+            ]
+          }
+        }
+      },
+      "ServicePreviewConfigDto": {
+        "type": "object",
+        "properties": {
+          "seedCommand": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "Run once in an isolated workspace preview, against its own empty databases, before the service first starts there. Runs in the service's preview image with the same variables, under `sh -c`.",
+            "example": "npm run db:seed"
+          },
+          "seedTimeoutSeconds": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 3600,
+            "default": 600
+          }
+        }
+      },
+      "ImportDependencyDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 63,
+            "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+            "example": "postgresql"
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 100,
+            "example": "postgresql"
+          },
+          "envPrefix": {
+            "type": "string",
+            "maxLength": 63,
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "example": "DATABASE"
+          },
+          "variableLinks": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DependencyVariableLinkDto"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "envPrefix"
+        ]
+      },
+      "DependencyVariableLinkDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "SPRING_DATASOURCE_URL"
+          },
+          "property": {
+            "enum": [
+              "url",
+              "host",
+              "port",
+              "database",
+              "username",
+              "password"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "property"
+        ]
+      },
+      "ImportEnvSourceDto": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Path of the file in the repository",
+            "example": ".env.example"
+          },
+          "format": {
+            "enum": [
+              "auto",
+              "dotenv",
+              "yaml",
+              "toml",
+              "json"
+            ],
+            "type": "string",
+            "default": "auto",
+            "description": "`auto` goes by the file name, then by what the file looks like"
+          },
+          "autoSync": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "CreateServiceDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Service name",
+            "example": "web-app"
+          },
+          "description": {
+            "type": "string",
+            "description": "Service description",
+            "example": "Frontend web application"
+          },
+          "type": {
+            "enum": [
+              "web",
+              "api",
+              "worker",
+              "database",
+              "cache",
+              "custom"
+            ],
+            "type": "string",
+            "description": "Service type",
+            "example": "web"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Project ID the service belongs to",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "repositoryUrl": {
+            "type": "string",
+            "description": "Repository URL",
+            "example": "https://github.com/username/repo"
+          },
+          "repositoryBranch": {
+            "type": "string",
+            "description": "Repository branch",
+            "example": "main",
+            "default": "main"
+          },
+          "templateId": {
+            "type": "string",
+            "description": "Template ID if created from template",
+            "example": "react-vite"
+          },
+          "port": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "Port the application listens on",
+            "example": 3000
+          },
+          "buildContext": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^(?!\\/)(?!.*\\.\\.)[\\w./-]*$",
+            "description": "Build folder, relative to the repository root (POST /services/repository-inspection suggests it)",
+            "example": "."
+          },
+          "buildDockerfile": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^(?!\\/)(?!.*\\.\\.)[\\w./-]+$",
+            "description": "Dockerfile, relative to the build folder",
+            "example": "docker/Dockerfile.api"
+          },
+          "portSource": {
+            "enum": [
+              "set",
+              "detected"
+            ],
+            "type": "string",
+            "description": "`detected` when the port was read from the repository (POST /services/repository-inspection); else a given port is `set`"
+          },
+          "healthCheckPath": {
+            "type": "string",
+            "description": "HTTP path for liveness/readiness probes",
+            "example": "/health"
+          },
+          "resources": {
+            "type": "object",
+            "properties": {
+              "requests": {
+                "type": "object",
+                "properties": {
+                  "cpu": {
+                    "type": "string"
+                  },
+                  "memory": {
+                    "type": "string"
+                  }
+                },
+                "selfRequired": false
+              },
+              "limits": {
+                "type": "object",
+                "properties": {
+                  "cpu": {
+                    "type": "string"
+                  },
+                  "memory": {
+                    "type": "string"
+                  }
+                },
+                "selfRequired": false
+              }
+            },
+            "required": [
+              "requests",
+              "limits"
+            ]
+          },
+          "deploymentConfig": {
+            "description": "Full authored deployment config. Takes precedence over the port/healthCheckPath/resources shorthand.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeploymentConfigDto"
+              }
+            ]
+          },
+          "envSource": {
+            "description": "A file in the repository to read the service's default variables from (`.env`, YAML, TOML or JSON). Synced right after creation.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ImportEnvSourceDto"
+              }
+            ]
+          },
+          "envValues": {
+            "type": "object",
+            "description": "Values for variables the file names without one, by name. Stored as the service’s defaults; a later sync of the file leaves them as set.",
+            "example": {
+              "API_KEY": "sk_live_…"
+            }
+          },
+          "dependencies": {
+            "maxItems": 10,
+            "description": "Backing services to declare with it, from the env file’s suggestions (DATABASE_URL → PostgreSQL). Each environment gets its own, created on the first deploy there.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportDependencyDto"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "type",
+          "projectId",
+          "repositoryUrl"
+        ]
+      },
+      "TokenScopeGroupDto": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TokenScopeEntryDto"
+            }
+          }
+        },
+        "required": [
+          "group",
+          "label",
+          "permissions"
+        ]
+      },
+      "ApiTokenResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string",
+            "description": "First 8 characters of the token, safe to display"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "lastUsedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "expiresAt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "prefix",
+          "scopes",
+          "createdAt"
+        ]
+      },
+      "CreateApiTokenDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "example": "CI/CD Pipeline"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 512,
+            "example": "Used by GitHub Actions to deploy services"
+          },
+          "scopes": {
+            "minItems": 1,
+            "example": [
+              "projects.view",
+              "services.view"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expiresInDays": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 90,
+            "example": 30,
+            "description": "Token expiry in days (max 90)"
+          }
+        },
+        "required": [
+          "name",
+          "scopes",
+          "expiresInDays"
+        ]
+      },
+      "CreateApiTokenResponseDto": {
+        "type": "object",
+        "properties": {
+          "secret": {
+            "type": "string",
+            "description": "Full token value — shown only once"
+          },
+          "token": {
+            "$ref": "#/components/schemas/ApiTokenResponseDto"
+          }
+        },
+        "required": [
+          "secret",
+          "token"
+        ]
+      },
+      "CreateTeamDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "organizationId"
+        ]
+      },
+      "TeamInvitationPublicResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "roleId": {
+            "type": "string"
+          },
+          "roleName": {
+            "type": "string"
+          },
+          "inheritsOrgRole": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "accepted",
+              "declined",
+              "revoked"
+            ],
+            "type": "string"
+          },
+          "invitedBy": {
+            "type": "string"
+          },
+          "invitedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "teamName": {
+            "type": "string"
+          },
+          "organizationName": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "status",
+          "invitedBy",
+          "invitedAt"
+        ]
+      },
+      "AcceptTeamInvitationDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Invitation token from email"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "TeamMemberResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "roleId": {
+            "type": "string"
+          },
+          "roleName": {
+            "type": "string"
+          },
+          "inheritsOrgRole": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "pending",
+              "suspended"
+            ],
+            "type": "string"
+          },
+          "joinedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "lastActive": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "joinedAt"
+        ]
+      },
+      "DeclineTeamInvitationDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Invitation token from email"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "TeamsResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamMembersResponseDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "createdBy",
+          "organizationId",
+          "members"
+        ]
+      },
+      "UpdateTeamDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          }
+        }
+      },
+      "AddTeamMemberDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "User ID of the org member to add"
+          },
+          "roleId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Custom role ID"
+          },
+          "inheritsOrgRole": {
+            "type": "boolean",
+            "description": "Inherit role from organization membership",
+            "default": false
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "InviteMemberDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "user@example.com"
+          },
+          "roleId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Custom role ID"
+          },
+          "inheritsOrgRole": {
+            "type": "boolean",
+            "description": "Inherit role from organization membership",
+            "default": false
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "TeamInvitationResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "roleId": {
+            "type": "string"
+          },
+          "roleName": {
+            "type": "string"
+          },
+          "inheritsOrgRole": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "accepted",
+              "declined",
+              "revoked"
+            ],
+            "type": "string"
+          },
+          "invitedBy": {
+            "type": "string"
+          },
+          "invitedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "status",
+          "invitedBy",
+          "invitedAt"
+        ]
+      },
+      "UpdateMemberRoleDto": {
+        "type": "object",
+        "properties": {
+          "roleId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Custom role ID"
+          },
+          "inheritsOrgRole": {
+            "type": "boolean",
+            "description": "Inherit role from organization membership"
+          }
+        }
+      },
+      "CreateRoleDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "example": "DevOps Engineer",
+            "description": "Name of the role"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500,
+            "example": "Full infrastructure and deployment access",
+            "description": "Description of the role"
+          },
+          "permissions": {
+            "example": [
+              "projects.create",
+              "infrastructure.manage",
+              "integrations.view"
+            ],
+            "description": "Array of permission strings",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "permissions"
+        ]
+      },
+      "RoleResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "isSystemRole": {
+            "type": "boolean"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "memberCount": {
+            "type": "number",
+            "description": "Number of members assigned to this role"
+          }
+        },
+        "required": [
+          "id",
+          "organizationId",
+          "name",
+          "isSystemRole",
+          "permissions",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "UpdateRoleDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "example": "DevOps Engineer",
+            "description": "Name of the role"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500,
+            "example": "Full infrastructure and deployment access",
+            "description": "Description of the role"
+          },
+          "permissions": {
+            "example": [
+              "projects.create",
+              "infrastructure.manage",
+              "integrations.view"
+            ],
+            "description": "Array of permission strings",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "RoleUsageDto": {
+        "type": "object",
+        "properties": {
+          "roleId": {
+            "type": "string"
+          },
+          "roleName": {
+            "type": "string"
+          },
+          "organizationMemberCount": {
+            "type": "number",
+            "description": "Number of organization members with this role"
+          },
+          "teamMemberCount": {
+            "type": "number",
+            "description": "Number of team members with this role"
+          },
+          "canDelete": {
+            "type": "boolean"
+          },
+          "deleteBlockedReason": {
+            "type": "string",
+            "description": "Reason why role cannot be deleted"
+          }
+        },
+        "required": [
+          "roleId",
+          "roleName",
+          "organizationMemberCount",
+          "teamMemberCount",
+          "canDelete"
+        ]
+      },
+      "PermissionGroupDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PermissionMetadataDto"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "label",
+          "description",
+          "permissions"
+        ]
+      },
+      "TokenScopeEntryDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "description"
+        ]
+      },
+      "TeamMembersResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "roleId": {
+            "type": "string"
+          },
+          "roleName": {
+            "type": "string"
+          },
+          "inheritsOrgRole": {
+            "type": "boolean"
+          },
+          "joinedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "firstName",
+          "lastName",
+          "email",
+          "status",
+          "joinedAt"
+        ]
+      },
+      "PermissionMetadataDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "description"
         ]
       }
     },

@@ -266,6 +266,14 @@ Done:
   never will)
 - Pulumi provider via pulumi-terraform-bridge (see [Pulumi support](#pulumi-support))
   — generated and smoke-tested locally for TypeScript only; not published
+- CI/release scaffolding for both registries: the release workflow fails
+  fast (rather than publishing unsigned) without signing secrets, the
+  acceptance-test job is correctly gated and skips until a staging org
+  exists, and a dormant `pulumi-sdk.yml` workflow is ready for npm
+  publishing once its own secret is added. See [RELEASING.md](RELEASING.md)
+  for exactly what's left and who needs to do it — three things
+  (a staging Workshop org + token, a GPG signing key, and the actual
+  registry submissions) are deliberately left for a human, not automated.
 
 Planned, roughly in order:
 
@@ -276,8 +284,9 @@ Planned, roughly in order:
   runner-job pipeline) as a separate, bigger effort
 - Generated Python/Go/.NET Pulumi SDKs (same codegen step as TypeScript,
   repeated per language — deferred to release time)
-- Terraform Registry and Pulumi Registry publication, plus CI for all of the
-  above (release signing key, CI wiring for both registries)
+- Actually cutting a signed Terraform Registry release and a published npm
+  package, once the prerequisites in [RELEASING.md](RELEASING.md) are done
+- Pulumi Registry submission (after the npm package is published)
 
 Helm charts, Ansible roles, library packages, runbooks and workflows are
 explicitly out of scope until the above is stable.
@@ -285,14 +294,19 @@ explicitly out of scope until the above is stable.
 ## Open items
 
 - **A dedicated staging Workshop organization and API token** are needed for
-  CI acceptance tests; none exists yet.
+  CI acceptance tests; none exists yet. Concrete steps: [RELEASING.md §2](RELEASING.md#2-terraform-provider-staging-org--acceptance-tests).
 - **A GPG key** for signing releases must be generated and its public key
   uploaded to the Terraform Registry's `secretstartups` namespace before
-  `goreleaser`-driven releases can publish there.
+  `goreleaser`-driven releases can publish there. The release workflow
+  already fails fast rather than publishing unsigned without it. Concrete
+  steps: [RELEASING.md §1](RELEASING.md#1-terraform-provider-gpg-signing-key).
 - **Publishing the Pulumi package** needs its own decision/setup, deferred
-  alongside the above: an npm account + token (TypeScript), PyPI/NuGet/Go
-  module publishing for the other languages, and a Pulumi Registry
-  submission — none of which exist yet. `provider/` and `sdk/nodejs/` are
+  alongside the above: an npm account + token (TypeScript — the dormant
+  `pulumi-sdk.yml` workflow is ready once `NPM_TOKEN` is added, see
+  [RELEASING.md §3](RELEASING.md#3-pulumi-npm-publishing-typescript-sdk)),
+  PyPI/NuGet/Go module publishing for the other languages, and a Pulumi
+  Registry submission ([RELEASING.md §4](RELEASING.md#4-pulumi-registry-submission--other-language-sdks))
+  — none of which exist yet. `provider/` and `sdk/nodejs/` are
   local-only today (see [Pulumi support](#pulumi-support)); nothing has been
   published to any package registry.
 - **Whether `POST /organizations` is meant for general self-service use**

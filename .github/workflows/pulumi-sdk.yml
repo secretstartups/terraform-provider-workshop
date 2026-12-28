@@ -1,0 +1,89 @@
+# Pulumi SDK build/publish workflow — SCAFFOLDING, NOT YET LIVE.
+#
+# This exists to prove the pulumi-terraform-bridge wiring in provider/ stays
+# buildable and its generated schema/SDK stay in sync, and to document the
+# shape the eventual publish step will take. It intentionally:
+#   - never runs on a normal push/PR (workflow_dispatch only), so it cannot
+#     affect the existing Tests/Release workflows or run unexpectedly;
+#   - gates the actual `npm publish` behind the `WORKSHOP_PULUMI_PUBLISH_ENABLED`
+#     repository variable (same pattern as WORKSHOP_ACCEPTANCE_TESTS_ENABLED
+#     in test.yml), which defaults to unset/false;
+#   - references an NPM_TOKEN repository secret that does not exist yet — if
+#     the publish step ever runs before that secret is added, `npm publish`
+#     fails on its own auth check rather than silently succeeding.
+#
+# See RELEASING.md for what a human needs to do before this can go live, and
+# the README's "Pulumi support" section for the current (local-only) status.
+#
+# Python/Go/.NET SDK generation is the same `pulumi-tfgen-workshop <lang>`
+# codegen step repeated per language (see GNUmakefile's pulumi-sdk-nodejs
+# target) and is deliberately not added here yet — TypeScript is the only
+# language that has been generated and smoke-tested so far.
+name: Pulumi SDK (scaffolding, manual only)
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-generate:
+    name: Build bridge, regenerate schema + nodejs SDK
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 'provider/go.mod'
+          cache-dependency-path: 'provider/go.sum'
+      - name: Build the bridge (provider/, a separate Go module)
+        run: make pulumi-build
+      - name: Regenerate schema.json and sdk/nodejs
+        run: make pulumi-sdk-nodejs
+      - name: Confirm generated output matches what's committed
+        run: |
+          git diff --compact-summary --exit-code -- provider/cmd/pulumi-resource-workshop/schema.json sdk/nodejs || \
+            (echo; echo "Generated Pulumi schema/SDK is out of date. Run 'make pulumi-sdk-nodejs' and commit the result."; exit 1)
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: '20'
+      - name: Install and build the TypeScript SDK
+        working-directory: sdk/nodejs
+        run: |
+          npm install
+          npm run build
+
+  # Not reachable unless WORKSHOP_PULUMI_PUBLISH_ENABLED is explicitly set to
+  # "true" as a repository variable AND this workflow is dispatched manually.
+  # NPM_TOKEN does not exist as a repository secret yet — see RELEASING.md.
+  publish-nodejs:
+    name: Publish @pulumi/workshop to npm
+    needs: build-and-generate
+    if: ${{ vars.WORKSHOP_PULUMI_PUBLISH_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 'provider/go.mod'
+          cache-dependency-path: 'provider/go.sum'
+      - run: make pulumi-sdk-nodejs
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Set SDK version from the dispatched tag/ref
+        working-directory: sdk/nodejs
+        run: npm pkg set version="${GITHUB_REF_NAME#v}"
+      - working-directory: sdk/nodejs
+        run: |
+          npm install
+          npm run build
+          npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

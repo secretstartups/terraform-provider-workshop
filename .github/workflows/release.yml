@@ -25,6 +25,12 @@ jobs:
         with:
           go-version-file: 'go.mod'
           cache: true
+      - name: Verify release signing secrets are configured
+        run: |
+          if [ -z "${{ secrets.GPG_PRIVATE_KEY }}" ] || [ -z "${{ secrets.PASSPHRASE }}" ]; then
+            echo "::error::GPG_PRIVATE_KEY and/or PASSPHRASE repository secrets are not set. Every release this provider publishes must be signed — see RELEASING.md for how to generate and add them. Refusing to produce an unsigned release."
+            exit 1
+          fi
       - name: Import GPG key
         uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
         id: import_gpg

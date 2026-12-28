@@ -1,0 +1,5096 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Workshop Api",
+    "description": "The Workshop API description",
+    "version": "1.0",
+    "contact": {}
+  },
+  "paths": {
+    "/api/v1/organizations/{organizationId}/security": {
+      "get": {
+        "operationId": "OrganizationSecurityController_getPolicy",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns { requireMfa }"
+          }
+        },
+        "summary": "Get the organization's security policy",
+        "tags": [
+          "organizations"
+        ]
+      },
+      "put": {
+        "operationId": "OrganizationSecurityController_setPolicy",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationSecurityPolicyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns { requireMfa }"
+          },
+          "409": {
+            "description": "Turning MFA on requires the acting user to have MFA enabled"
+          }
+        },
+        "summary": "Update the organization's security policy",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/members/{memberId}/mfa/reset": {
+      "post": {
+        "description": "For members who lost their authenticator and recovery codes. MFA is per user, so this also applies to their other organizations.",
+        "operationId": "OrganizationSecurityController_resetMemberMfa",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "required": true,
+            "in": "path",
+            "description": "Organization member ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns { reset }"
+          },
+          "403": {
+            "description": "Not the organization owner"
+          }
+        },
+        "summary": "Reset a member's MFA (organization owner only)",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations": {
+      "post": {
+        "operationId": "OrganizationsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrganizationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Organization"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new organization",
+        "tags": [
+          "organizations"
+        ]
+      },
+      "get": {
+        "operationId": "OrganizationsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Organization"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all organizations",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}": {
+      "get": {
+        "operationId": "OrganizationsController_findOne",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Organization"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get organization by ID",
+        "tags": [
+          "organizations"
+        ]
+      },
+      "patch": {
+        "operationId": "OrganizationsController_update",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrganizationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update organization",
+        "tags": [
+          "organizations"
+        ]
+      },
+      "delete": {
+        "operationId": "OrganizationsController_remove",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete organization",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/members": {
+      "get": {
+        "operationId": "OrganizationsController_getMembers",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns list of organization members",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrganizationMemberResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all organization members",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/members/me/permissions": {
+      "get": {
+        "operationId": "OrganizationsController_getMyPermissions",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns user permissions and role information"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get current user's permissions in this organization",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/members/invite": {
+      "post": {
+        "operationId": "OrganizationsController_inviteMember",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteOrganizationMemberDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Invitation sent successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationInvitationResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Invite a new member to the organization",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/members/{memberId}": {
+      "patch": {
+        "operationId": "OrganizationsController_updateMemberRole",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "required": true,
+            "in": "path",
+            "description": "Member ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrganizationMemberRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Member role updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationMemberResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update an organization member's role",
+        "tags": [
+          "organizations"
+        ]
+      },
+      "delete": {
+        "operationId": "OrganizationsController_removeMember",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "required": true,
+            "in": "path",
+            "description": "Member ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Member removed successfully"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove a member from the organization",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/members/{memberId}/suspend": {
+      "post": {
+        "description": "They lose access to this organization at once; their editor and live sessions stop and their schedules wait. Their account and other organizations are not affected.",
+        "operationId": "OrganizationsController_suspendMember",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationMemberResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Suspend a member (owners and admins)",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/members/{memberId}/reinstate": {
+      "post": {
+        "operationId": "OrganizationsController_reinstateMember",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "memberId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationMemberResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Give a suspended member their access back (owners and admins)",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/invites": {
+      "get": {
+        "operationId": "OrganizationsController_getInvitations",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns list of pending invitations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrganizationInvitationResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all pending organization invitations",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/invites/{inviteId}": {
+      "delete": {
+        "operationId": "OrganizationsController_revokeInvitation",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inviteId",
+            "required": true,
+            "in": "path",
+            "description": "Invitation ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Invitation revoked successfully"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Revoke a pending invitation",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/invites/{inviteId}/resend": {
+      "post": {
+        "operationId": "OrganizationsController_resendInvitation",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inviteId",
+            "required": true,
+            "in": "path",
+            "description": "Invitation ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Invitation resent successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationInvitationResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Resend a pending invitation",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/invites/{inviteId}/link": {
+      "get": {
+        "operationId": "OrganizationsController_getInvitationLink",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inviteId",
+            "required": true,
+            "in": "path",
+            "description": "Invitation ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the invitation link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationLinkResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the shareable link for a pending invitation",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/invitations/{token}": {
+      "get": {
+        "operationId": "OrganizationsController_getInvitationByToken",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "description": "Invitation token from email",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns invitation details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationInvitationResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get invitation details by token (public)",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/me/suspended": {
+      "get": {
+        "operationId": "OrganizationsController_getMySuspensions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Organizations where the caller is suspended",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/invitations/accept": {
+      "post": {
+        "operationId": "OrganizationsController_acceptInvitation",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptInvitationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Invitation accepted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationMemberResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Accept an organization invitation (requires authentication)",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/invitations/decline": {
+      "post": {
+        "operationId": "OrganizationsController_declineInvitation",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeclineInvitationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Invitation declined successfully"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Decline an organization invitation (public)",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/gitops-settings": {
+      "get": {
+        "operationId": "GitOpsSettingsController_get",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The organization's default GitOps controller",
+        "tags": [
+          "Organizations"
+        ]
+      },
+      "put": {
+        "operationId": "GitOpsSettingsController_update",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGitOpsSettingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Change the default GitOps controller for new clusters (organization admins)",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/api/v1/environments": {
+      "post": {
+        "operationId": "EnvironmentsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnvironmentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Environment created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Environment"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Environment already exists"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new environment",
+        "tags": [
+          "environments"
+        ]
+      },
+      "get": {
+        "operationId": "EnvironmentsController_findAll",
+        "parameters": [
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "query",
+            "description": "Filter by project ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Environments retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EnvironmentResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all environments",
+        "tags": [
+          "environments"
+        ]
+      }
+    },
+    "/api/v1/environments/{id}": {
+      "get": {
+        "operationId": "EnvironmentsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Environment retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Environment"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get environment by ID",
+        "tags": [
+          "environments"
+        ]
+      },
+      "patch": {
+        "operationId": "EnvironmentsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEnvironmentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Environment updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Environment"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Environment not found"
+          },
+          "409": {
+            "description": "Environment name already exists"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update an environment",
+        "tags": [
+          "environments"
+        ]
+      },
+      "delete": {
+        "operationId": "EnvironmentsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Environment deleted successfully"
+          },
+          "404": {
+            "description": "Environment not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete an environment",
+        "tags": [
+          "environments"
+        ]
+      }
+    },
+    "/api/v1/projects": {
+      "post": {
+        "operationId": "ProjectsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProjectDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Project created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Project already exists"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new project",
+        "tags": [
+          "projects"
+        ]
+      },
+      "get": {
+        "operationId": "ProjectsController_findAll",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "query",
+            "description": "Filter by organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamId",
+            "required": false,
+            "in": "query",
+            "description": "Filter to projects owned by a specific team",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Projects retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProjectResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all projects",
+        "tags": [
+          "projects"
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/clone": {
+      "post": {
+        "operationId": "ProjectsController_clone",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloneProjectDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Project cloned successfully"
+          },
+          "404": {
+            "description": "Source project not found"
+          },
+          "409": {
+            "description": "Project name already exists"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Clone/fork a project within the same organization",
+        "tags": [
+          "projects"
+        ]
+      }
+    },
+    "/api/v1/projects/{id}": {
+      "get": {
+        "operationId": "ProjectsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Project retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get project by ID",
+        "tags": [
+          "projects"
+        ]
+      },
+      "patch": {
+        "operationId": "ProjectsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProjectDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Project updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found"
+          },
+          "409": {
+            "description": "Project name already exists"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a project",
+        "tags": [
+          "projects"
+        ]
+      },
+      "delete": {
+        "operationId": "ProjectsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Project deleted successfully"
+          },
+          "404": {
+            "description": "Project not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete a project",
+        "tags": [
+          "projects"
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/repo-status": {
+      "get": {
+        "operationId": "ProjectsController_repoStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "404": {
+            "description": "Project not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The repositories a project's components are built from: default branch, newest commit per tracked branch, its CI, and Workshop's image build of it",
+        "tags": [
+          "projects"
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/team": {
+      "patch": {
+        "operationId": "ProjectsController_assignTeam",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignProjectTeamDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Project assigned to team"
+          },
+          "400": {
+            "description": "Team not in the same organization"
+          },
+          "404": {
+            "description": "Project or team not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Assign a project to a team",
+        "tags": [
+          "projects"
+        ]
+      },
+      "delete": {
+        "operationId": "ProjectsController_unassignTeam",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Project unassigned from team"
+          },
+          "404": {
+            "description": "Project not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Unassign a project from its team",
+        "tags": [
+          "projects"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/dashboard": {
+      "get": {
+        "description": "Health rollup, attention items, recent deployments, projects and activity in one response. Sections the caller cannot read are omitted.",
+        "operationId": "DashboardController_getOverview",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardOverviewDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Organization dashboard overview",
+        "tags": [
+          "organizations"
+        ]
+      }
+    },
+    "/api/v1/organizations/{organizationId}/dora": {
+      "get": {
+        "description": "Deployment frequency, lead time for changes, change failure rate and time to restore service over a trailing window, team-wide and per developer. Scoped to the projects the caller can see.",
+        "operationId": "DoraController_getOverview",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "days",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                7,
+                30,
+                90
+              ],
+              "type": "number"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoraOverviewDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "DORA metrics",
+        "tags": [
+          "organizations"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "OrganizationSecurityPolicyDto": {
+        "type": "object",
+        "properties": {
+          "requireMfa": {
+            "type": "boolean",
+            "description": "Require MFA for all organization members"
+          }
+        },
+        "required": [
+          "requireMfa"
+        ]
+      },
+      "CreateOrganizationDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "Organization": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "catalogSyncEnabled": {
+            "type": "boolean"
+          },
+          "catalogSyncCron": {
+            "type": "string",
+            "nullable": true
+          },
+          "requireMfa": {
+            "type": "boolean"
+          },
+          "appSiteHosting": {
+            "enum": [
+              "cloudflare",
+              "github_pages"
+            ],
+            "type": "string"
+          },
+          "lastHelmChartsRescanAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "defaultGitOpsProvider": {
+            "enum": [
+              "argocd",
+              "fluxcd"
+            ],
+            "type": "string"
+          },
+          "disabledGitOpsProviders": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "argocd",
+                "fluxcd"
+              ]
+            }
+          },
+          "owner": {
+            "$ref": "#/components/schemas/User"
+          },
+          "integrations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Integration"
+            }
+          },
+          "clusters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KubernetesCluster"
+            }
+          },
+          "virtualMachines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VirtualMachine"
+            }
+          },
+          "executions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Execution"
+            }
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Team"
+            }
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrganizationMember"
+            }
+          },
+          "invitations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrganizationInvitation"
+            }
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Project"
+            }
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "catalogSyncEnabled",
+          "requireMfa",
+          "appSiteHosting",
+          "defaultGitOpsProvider",
+          "disabledGitOpsProviders",
+          "owner",
+          "integrations",
+          "clusters",
+          "virtualMachines",
+          "executions",
+          "teams",
+          "members",
+          "invitations",
+          "projects",
+          "domains",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "organizations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Organization"
+            }
+          },
+          "organizationMemberships": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrganizationMember"
+            }
+          },
+          "teamMemberships": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamMember"
+            }
+          },
+          "onboardingCompleted": {
+            "type": "boolean"
+          },
+          "lastOrganizationId": {
+            "type": "string",
+            "nullable": true
+          },
+          "workspaceToolHomeResetAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "isPlatformAdmin": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "firstName",
+          "lastName",
+          "organizations",
+          "organizationMemberships",
+          "teamMemberships",
+          "onboardingCompleted",
+          "lastOrganizationId",
+          "workspaceToolHomeResetAt",
+          "isPlatformAdmin",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "OrganizationMember": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "organization": {
+            "$ref": "#/components/schemas/Organization"
+          },
+          "joinedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "systemRole": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "admin"
+            ]
+          },
+          "customRole": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "pending",
+              "suspended"
+            ]
+          },
+          "lastActive": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "userId",
+          "user",
+          "organizationId",
+          "organization",
+          "joinedAt",
+          "status"
+        ]
+      },
+      "Role": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "organization": {
+            "$ref": "#/components/schemas/Organization"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "isSystemRole": {
+            "type": "boolean"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "creator": {
+            "$ref": "#/components/schemas/User"
+          },
+          "updatedBy": {
+            "type": "string"
+          },
+          "updater": {
+            "$ref": "#/components/schemas/User"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "organizationId",
+          "organization",
+          "name",
+          "isSystemRole",
+          "permissions",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "TeamMember": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "teamId": {
+            "type": "string"
+          },
+          "team": {
+            "$ref": "#/components/schemas/Team"
+          },
+          "joinedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "systemRole": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "admin"
+            ]
+          },
+          "roleId": {
+            "type": "string"
+          },
+          "customRole": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "inheritsOrgRole": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "pending",
+              "suspended"
+            ]
+          },
+          "lastActive": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "userId",
+          "user",
+          "teamId",
+          "team",
+          "joinedAt",
+          "inheritsOrgRole",
+          "status"
+        ]
+      },
+      "Team": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "updatedBy": {
+            "type": "string"
+          },
+          "isArchived": {
+            "type": "boolean"
+          },
+          "archivedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "archivedBy": {
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamMember"
+            }
+          },
+          "invitations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamInvitation"
+            }
+          },
+          "organization": {
+            "$ref": "#/components/schemas/Organization"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "createdBy",
+          "isArchived",
+          "members",
+          "invitations",
+          "organization",
+          "organizationId",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "TeamInvitation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "roleId": {
+            "type": "string"
+          },
+          "customRole": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "inheritsOrgRole": {
+            "type": "boolean"
+          },
+          "teamId": {
+            "type": "string"
+          },
+          "team": {
+            "$ref": "#/components/schemas/Team"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "accepted",
+              "declined",
+              "revoked"
+            ]
+          },
+          "token": {
+            "type": "string"
+          },
+          "invitedBy": {
+            "$ref": "#/components/schemas/User"
+          },
+          "invitedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "respondedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "inheritsOrgRole",
+          "teamId",
+          "team",
+          "status",
+          "token",
+          "invitedBy",
+          "invitedAt"
+        ]
+      },
+      "Integration": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "aws",
+              "gcp",
+              "azure",
+              "github",
+              "digitalocean",
+              "linear",
+              "clickup",
+              "jira",
+              "slack",
+              "cloudflare"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "roleArn": {
+            "type": "string"
+          },
+          "externalId": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "organization": {
+            "$ref": "#/components/schemas/Organization"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "inactive",
+              "error"
+            ]
+          },
+          "githubOAuthData": {
+            "type": "object"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "digitalOceanToken": {
+            "type": "string"
+          },
+          "digitalOceanAccountId": {
+            "type": "string"
+          },
+          "cloudflareToken": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "object",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "organization",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "KubernetesCluster": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "aws",
+              "gcp",
+              "azure",
+              "digitalocean",
+              "local",
+              "other",
+              "self_managed"
+            ]
+          },
+          "region": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_approval",
+              "creating",
+              "running",
+              "stopped",
+              "stopping",
+              "starting",
+              "error",
+              "deleting"
+            ]
+          },
+          "deploymentMode": {
+            "type": "string",
+            "enum": [
+              "managed",
+              "iac"
+            ]
+          },
+          "kubernetesVersion": {
+            "type": "string"
+          },
+          "nodeCount": {
+            "type": "number"
+          },
+          "instanceType": {
+            "type": "string"
+          },
+          "resources": {
+            "type": "object"
+          },
+          "cost": {
+            "type": "object"
+          },
+          "nodePool": {
+            "type": "object"
+          },
+          "networking": {
+            "type": "object"
+          },
+          "features": {
+            "type": "object"
+          },
+          "iacConfig": {
+            "type": "object"
+          },
+          "tags": {
+            "type": "object"
+          },
+          "externalClusterId": {
+            "type": "string"
+          },
+          "externalRegistrationId": {
+            "type": "string",
+            "nullable": true
+          },
+          "kubeconfig": {
+            "type": "string"
+          },
+          "apiServerEndpoint": {
+            "type": "string"
+          },
+          "lastReachableAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "lastUnreachableAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "configuration": {
+            "type": "object"
+          },
+          "gitOpsConfig": {
+            "type": "object"
+          },
+          "esoConfig": {
+            "type": "object"
+          },
+          "metricsServerConfig": {
+            "type": "object"
+          },
+          "nginxIngressConfig": {
+            "type": "object"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "ai_chat",
+              "app_build",
+              "service_build",
+              "task_agent",
+              "import"
+            ]
+          },
+          "originRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "originModel": {
+            "type": "string",
+            "nullable": true
+          },
+          "organization": {
+            "$ref": "#/components/schemas/Organization"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "currentExecutionId": {
+            "type": "string",
+            "nullable": true
+          },
+          "runnerGroupId": {
+            "type": "string",
+            "nullable": true
+          },
+          "driftStatus": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "in_sync",
+              "drifted",
+              "failed"
+            ]
+          },
+          "driftCheckedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "lastFailedAction": {
+            "type": "string",
+            "nullable": true
+          },
+          "lifecycle": {
+            "type": "string",
+            "enum": [
+              "persistent",
+              "ephemeral"
+            ]
+          },
+          "scheduledDeletionAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "management": {
+            "type": "string",
+            "enum": [
+              "workshop",
+              "external"
+            ]
+          },
+          "importMethod": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "cloud",
+              "kubeconfig",
+              "connector",
+              "ssh",
+              "self_registration"
+            ]
+          },
+          "importedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "kubeconfigRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "sshAccessRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "vpnAttachJobId": {
+            "type": "string",
+            "nullable": true
+          },
+          "provisioningStage": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "github",
+              "cluster",
+              "awaiting_trust",
+              "probing",
+              "ansible",
+              "done"
+            ]
+          },
+          "selfManagedState": {
+            "type": "object"
+          },
+          "executions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Execution"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "provider",
+          "region",
+          "status",
+          "deploymentMode",
+          "kubernetesVersion",
+          "nodeCount",
+          "instanceType",
+          "resources",
+          "cost",
+          "nodePool",
+          "networking",
+          "features",
+          "iacConfig",
+          "tags",
+          "externalClusterId",
+          "externalRegistrationId",
+          "kubeconfig",
+          "apiServerEndpoint",
+          "lastReachableAt",
+          "lastUnreachableAt",
+          "configuration",
+          "gitOpsConfig",
+          "esoConfig",
+          "metricsServerConfig",
+          "nginxIngressConfig",
+          "createdBy",
+          "origin",
+          "organization",
+          "organizationId",
+          "currentExecutionId",
+          "runnerGroupId",
+          "driftStatus",
+          "driftCheckedAt",
+          "lastFailedAction",
+          "lifecycle",
+          "scheduledDeletionAt",
+          "management",
+          "importMethod",
+          "importedAt",
+          "kubeconfigRef",
+          "sshAccessRef",
+          "vpnAttachJobId",
+          "provisioningStage",
+          "selfManagedState",
+          "executions",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "Execution": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "cluster_create",
+              "cluster_update",
+              "cluster_delete",
+              "cluster_start",
+              "cluster_stop",
+              "vm_create",
+              "vm_update",
+              "vm_delete",
+              "vm_start",
+              "vm_stop",
+              "deployment",
+              "scaling",
+              "backup",
+              "restore",
+              "vm_recipe_run",
+              "cluster_recipe_run"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "running",
+              "completed",
+              "failed",
+              "cancelled",
+              "timeout"
+            ]
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "startedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "completedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "durationSeconds": {
+            "type": "number"
+          },
+          "triggeredBy": {
+            "type": "string"
+          },
+          "externalExecutionId": {
+            "type": "string"
+          },
+          "cluster": {
+            "$ref": "#/components/schemas/KubernetesCluster"
+          },
+          "clusterId": {
+            "type": "string"
+          },
+          "virtualMachine": {
+            "$ref": "#/components/schemas/VirtualMachine"
+          },
+          "virtualMachineId": {
+            "type": "string"
+          },
+          "machineGroupId": {
+            "type": "string"
+          },
+          "organization": {
+            "$ref": "#/components/schemas/Organization"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "type",
+          "status",
+          "metadata",
+          "startedAt",
+          "completedAt",
+          "durationSeconds",
+          "triggeredBy",
+          "externalExecutionId",
+          "organization",
+          "organizationId",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "VirtualMachine": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "aws",
+              "gcp",
+              "azure",
+              "digitalocean",
+              "local",
+              "other",
+              "self_managed"
+            ]
+          },
+          "region": {
+            "type": "string"
+          },
+          "machineType": {
+            "type": "string",
+            "enum": [
+              "virtual",
+              "physical"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_approval",
+              "creating",
+              "running",
+              "stopped",
+              "stopping",
+              "starting",
+              "error",
+              "terminating",
+              "terminated"
+            ]
+          },
+          "instanceType": {
+            "type": "string"
+          },
+          "operatingSystem": {
+            "type": "object"
+          },
+          "storage": {
+            "type": "object"
+          },
+          "networking": {
+            "type": "object"
+          },
+          "security": {
+            "type": "object"
+          },
+          "resources": {
+            "type": "object"
+          },
+          "cost": {
+            "type": "object"
+          },
+          "tags": {
+            "type": "object"
+          },
+          "externalInstanceId": {
+            "type": "string"
+          },
+          "publicDnsName": {
+            "type": "string"
+          },
+          "privateDnsName": {
+            "type": "string"
+          },
+          "organization": {
+            "$ref": "#/components/schemas/Organization"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "ai_chat",
+              "app_build",
+              "service_build",
+              "task_agent",
+              "import"
+            ]
+          },
+          "originRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "originModel": {
+            "type": "string",
+            "nullable": true
+          },
+          "currentExecutionId": {
+            "type": "string",
+            "nullable": true
+          },
+          "runnerGroupId": {
+            "type": "string",
+            "nullable": true
+          },
+          "driftStatus": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "in_sync",
+              "drifted",
+              "failed"
+            ]
+          },
+          "driftCheckedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "lastFailedAction": {
+            "type": "string",
+            "nullable": true
+          },
+          "lifecycle": {
+            "type": "string",
+            "enum": [
+              "persistent",
+              "ephemeral"
+            ]
+          },
+          "scheduledDeletionAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "management": {
+            "type": "string",
+            "enum": [
+              "workshop",
+              "external"
+            ]
+          },
+          "importMethod": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "cloud",
+              "kubeconfig",
+              "connector",
+              "ssh",
+              "self_registration"
+            ]
+          },
+          "importedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "connection": {
+            "type": "object",
+            "nullable": true
+          },
+          "sshCredentialRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "outOfBandAccess": {
+            "type": "object",
+            "nullable": true
+          },
+          "executions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Execution"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "provider",
+          "region",
+          "machineType",
+          "status",
+          "instanceType",
+          "operatingSystem",
+          "storage",
+          "networking",
+          "security",
+          "resources",
+          "cost",
+          "tags",
+          "externalInstanceId",
+          "publicDnsName",
+          "privateDnsName",
+          "organization",
+          "organizationId",
+          "createdBy",
+          "origin",
+          "currentExecutionId",
+          "runnerGroupId",
+          "driftStatus",
+          "driftCheckedAt",
+          "lastFailedAction",
+          "lifecycle",
+          "scheduledDeletionAt",
+          "management",
+          "importMethod",
+          "importedAt",
+          "connection",
+          "sshCredentialRef",
+          "outOfBandAccess",
+          "executions",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "OrganizationInvitation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "systemRole": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "admin"
+            ]
+          },
+          "customRole": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "organization": {
+            "$ref": "#/components/schemas/Organization"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "accepted",
+              "declined",
+              "revoked"
+            ]
+          },
+          "token": {
+            "type": "string"
+          },
+          "invitedBy": {
+            "$ref": "#/components/schemas/User"
+          },
+          "invitedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "respondedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "organizationId",
+          "organization",
+          "status",
+          "token",
+          "invitedBy",
+          "invitedAt"
+        ]
+      },
+      "Project": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "organization": {
+            "$ref": "#/components/schemas/Organization"
+          },
+          "teamId": {
+            "type": "string",
+            "nullable": true
+          },
+          "team": {
+            "$ref": "#/components/schemas/Team"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "manual",
+              "ai_chat",
+              "app_build",
+              "service_build",
+              "task_agent",
+              "import"
+            ],
+            "type": "string"
+          },
+          "originRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "originModel": {
+            "type": "string",
+            "nullable": true
+          },
+          "previewEnvironmentId": {
+            "type": "string",
+            "nullable": true
+          },
+          "resourceLimits": {
+            "type": "object",
+            "nullable": true
+          },
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Environment"
+            }
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "organizationId",
+          "organization",
+          "createdBy",
+          "origin",
+          "environments",
+          "services",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "Environment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "development",
+              "staging",
+              "production",
+              "custom"
+            ],
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "infrastructureId": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "secretsSourceProjectId": {
+            "type": "string",
+            "nullable": true
+          },
+          "project": {
+            "$ref": "#/components/schemas/Project"
+          },
+          "serviceEnvironments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceEnvironment"
+            }
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "manual",
+              "ai_chat",
+              "app_build",
+              "service_build",
+              "task_agent",
+              "import"
+            ],
+            "type": "string"
+          },
+          "originRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "originModel": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "type",
+          "projectId",
+          "infrastructureId",
+          "namespace",
+          "secretsSourceProjectId",
+          "project",
+          "serviceEnvironments",
+          "createdBy",
+          "origin",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "ServiceEnvironment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "service": {
+            "$ref": "#/components/schemas/Service"
+          },
+          "serviceId": {
+            "type": "string"
+          },
+          "environment": {
+            "$ref": "#/components/schemas/Environment"
+          },
+          "environmentId": {
+            "type": "string"
+          },
+          "clusterId": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "manifestPath": {
+            "type": "string"
+          },
+          "gitOpsAppName": {
+            "type": "string"
+          },
+          "currentRevision": {
+            "type": "string"
+          },
+          "deployedImageTag": {
+            "type": "string"
+          },
+          "lastDeployedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "running",
+              "stopped",
+              "deploying",
+              "failed",
+              "pending",
+              "building",
+              "inactive"
+            ]
+          },
+          "statusReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "pausedAtReplicas": {
+            "type": "number",
+            "nullable": true
+          },
+          "autoDeployOnPush": {
+            "type": "boolean"
+          },
+          "autoDeployBranch": {
+            "type": "string",
+            "nullable": true
+          },
+          "linkAddresses": {
+            "type": "object"
+          },
+          "deploymentConfig": {
+            "type": "object",
+            "nullable": true
+          },
+          "publicAddressCheck": {
+            "type": "object",
+            "nullable": true
+          },
+          "networkOverride": {
+            "type": "object",
+            "nullable": true
+          },
+          "deployments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceDeployment"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "service",
+          "serviceId",
+          "environment",
+          "environmentId",
+          "clusterId",
+          "namespace",
+          "manifestPath",
+          "gitOpsAppName",
+          "currentRevision",
+          "deployedImageTag",
+          "lastDeployedAt",
+          "status",
+          "statusReason",
+          "pausedAtReplicas",
+          "autoDeployOnPush",
+          "autoDeployBranch",
+          "linkAddresses",
+          "deploymentConfig",
+          "deployments",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "Service": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "web",
+              "api",
+              "worker",
+              "database",
+              "cache",
+              "custom"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "running",
+              "stopped",
+              "deploying",
+              "failed",
+              "pending",
+              "building",
+              "inactive"
+            ]
+          },
+          "repositoryUrl": {
+            "type": "string"
+          },
+          "repositoryBranch": {
+            "type": "string"
+          },
+          "templateId": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "ai_chat",
+              "app_build",
+              "service_build",
+              "task_agent",
+              "import"
+            ]
+          },
+          "originRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "originModel": {
+            "type": "string",
+            "nullable": true
+          },
+          "registryId": {
+            "type": "string",
+            "nullable": true
+          },
+          "registry": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContainerRegistry"
+              }
+            ]
+          },
+          "webhookSecret": {
+            "type": "string",
+            "nullable": true
+          },
+          "ciSetupPrUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "buildMode": {
+            "type": "string",
+            "enum": [
+              "runner",
+              "github_actions"
+            ]
+          },
+          "buildRunnerGroupId": {
+            "type": "string",
+            "nullable": true
+          },
+          "buildContext": {
+            "type": "string"
+          },
+          "buildDockerfile": {
+            "type": "string"
+          },
+          "buildStrategy": {
+            "type": "string",
+            "enum": [
+              "dockerfile",
+              "static_site"
+            ]
+          },
+          "staticBuildCommand": {
+            "type": "string",
+            "nullable": true
+          },
+          "staticOutputDirectory": {
+            "type": "string",
+            "nullable": true
+          },
+          "buildBranches": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "buildIgnorePaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prChecks": {
+            "type": "object",
+            "nullable": true
+          },
+          "buildPlatforms": {
+            "type": "string",
+            "nullable": true
+          },
+          "buildResources": {
+            "type": "object",
+            "nullable": true
+          },
+          "containerImageUrl": {
+            "type": "string"
+          },
+          "imageTag": {
+            "type": "string"
+          },
+          "imageMetadata": {
+            "type": "object",
+            "nullable": true
+          },
+          "harborProject": {
+            "type": "string"
+          },
+          "harborRepository": {
+            "type": "string"
+          },
+          "lastScanAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deploymentConfig": {
+            "type": "object"
+          },
+          "cloneMetadata": {
+            "type": "object",
+            "nullable": true
+          },
+          "dismissedDependencySuggestions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "previewConfig": {
+            "type": "object",
+            "nullable": true
+          },
+          "deployments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceDeployment"
+            }
+          },
+          "project": {
+            "$ref": "#/components/schemas/Project"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "serviceEnvironments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceEnvironment"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "type",
+          "status",
+          "repositoryUrl",
+          "repositoryBranch",
+          "templateId",
+          "createdBy",
+          "origin",
+          "registryId",
+          "registry",
+          "webhookSecret",
+          "ciSetupPrUrl",
+          "buildMode",
+          "buildRunnerGroupId",
+          "buildContext",
+          "buildDockerfile",
+          "buildStrategy",
+          "staticBuildCommand",
+          "staticOutputDirectory",
+          "buildBranches",
+          "buildIgnorePaths",
+          "prChecks",
+          "buildPlatforms",
+          "buildResources",
+          "containerImageUrl",
+          "imageTag",
+          "imageMetadata",
+          "harborProject",
+          "harborRepository",
+          "lastScanAt",
+          "deploymentConfig",
+          "cloneMetadata",
+          "dismissedDependencySuggestions",
+          "previewConfig",
+          "deployments",
+          "project",
+          "projectId",
+          "serviceEnvironments",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "ContainerRegistry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "workshop",
+              "dockerhub",
+              "harbor",
+              "ghcr",
+              "ecr",
+              "generic"
+            ]
+          },
+          "registryUrl": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "credentialRef": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "organization": {
+            "$ref": "#/components/schemas/Organization"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "isDefault",
+          "isActive",
+          "organization",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "ServiceDeployment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "service": {
+            "$ref": "#/components/schemas/Service"
+          },
+          "serviceId": {
+            "type": "string"
+          },
+          "serviceEnvironment": {
+            "$ref": "#/components/schemas/ServiceEnvironment"
+          },
+          "serviceEnvironmentId": {
+            "type": "string"
+          },
+          "environmentId": {
+            "type": "string"
+          },
+          "clusterId": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "waiting_on_dependencies",
+              "in_progress",
+              "syncing",
+              "succeeded",
+              "failed",
+              "rolled_back",
+              "cancelled"
+            ]
+          },
+          "trigger": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "ci_cd",
+              "webhook",
+              "rollback",
+              "scale",
+              "config_change",
+              "release"
+            ]
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "imageTag": {
+            "type": "string"
+          },
+          "previousImageTag": {
+            "type": "string"
+          },
+          "gitCommitSha": {
+            "type": "string"
+          },
+          "gitCommitMessage": {
+            "type": "string"
+          },
+          "manifestCommitSha": {
+            "type": "string"
+          },
+          "gitOpsSyncStatus": {
+            "type": "string"
+          },
+          "gitOpsHealthStatus": {
+            "type": "string"
+          },
+          "gitOpsRevision": {
+            "type": "string"
+          },
+          "replicas": {
+            "type": "number"
+          },
+          "readyReplicas": {
+            "type": "number"
+          },
+          "startedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "completedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "durationSeconds": {
+            "type": "number"
+          },
+          "triggeredBy": {
+            "type": "string"
+          },
+          "triggeredByEmail": {
+            "type": "string"
+          },
+          "errorMessage": {
+            "type": "string"
+          },
+          "errorDetails": {
+            "type": "object"
+          },
+          "releaseId": {
+            "type": "string"
+          },
+          "releaseRolloutId": {
+            "type": "string"
+          },
+          "rolledBackFromDeploymentId": {
+            "type": "string"
+          },
+          "rolledBackToDeploymentId": {
+            "type": "string"
+          },
+          "configSnapshot": {
+            "type": "object"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "service",
+          "serviceId",
+          "serviceEnvironment",
+          "serviceEnvironmentId",
+          "environmentId",
+          "clusterId",
+          "namespace",
+          "status",
+          "trigger",
+          "imageUrl",
+          "imageTag",
+          "previousImageTag",
+          "gitCommitSha",
+          "gitCommitMessage",
+          "manifestCommitSha",
+          "gitOpsSyncStatus",
+          "gitOpsHealthStatus",
+          "gitOpsRevision",
+          "replicas",
+          "readyReplicas",
+          "startedAt",
+          "completedAt",
+          "durationSeconds",
+          "triggeredBy",
+          "triggeredByEmail",
+          "errorMessage",
+          "errorDetails",
+          "releaseId",
+          "releaseRolloutId",
+          "rolledBackFromDeploymentId",
+          "rolledBackToDeploymentId",
+          "configSnapshot",
+          "notes",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "Domain": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "connected",
+              "purchased"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "failed",
+              "action_required",
+              "pending_verification",
+              "registering",
+              "expired"
+            ]
+          },
+          "verificationToken": {
+            "type": "string"
+          },
+          "verifiedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "autoRenew": {
+            "type": "boolean"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "registrarDomainId": {
+            "type": "string"
+          },
+          "registrar": {
+            "type": "string",
+            "enum": [
+              "cloudflare",
+              "external",
+              "namecheap"
+            ]
+          },
+          "dnsProvider": {
+            "type": "string",
+            "enum": [
+              "cloudflare",
+              "external",
+              "namecheap"
+            ]
+          },
+          "integrationId": {
+            "type": "string",
+            "nullable": true
+          },
+          "providerZoneId": {
+            "type": "string",
+            "nullable": true
+          },
+          "nameservers": {
+            "nullable": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "registration": {
+            "type": "object",
+            "nullable": true
+          },
+          "organization": {
+            "$ref": "#/components/schemas/Organization"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "status",
+          "autoRenew",
+          "registrar",
+          "dnsProvider",
+          "organization",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "UpdateOrganizationDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          }
+        }
+      },
+      "OrganizationMemberResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "systemRole": {
+            "enum": [
+              "owner",
+              "admin"
+            ],
+            "type": "string"
+          },
+          "roleId": {
+            "type": "string"
+          },
+          "roleName": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "pending",
+              "suspended"
+            ],
+            "type": "string"
+          },
+          "joinedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "lastActive": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "joinedAt"
+        ]
+      },
+      "InviteOrganizationMemberDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "user@example.com"
+          },
+          "systemRole": {
+            "enum": [
+              "owner",
+              "admin"
+            ],
+            "type": "string",
+            "description": "System role (OWNER or ADMIN)"
+          },
+          "roleId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Custom role ID"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "OrganizationInvitationResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "systemRole": {
+            "enum": [
+              "owner",
+              "admin"
+            ],
+            "type": "string"
+          },
+          "roleId": {
+            "type": "string"
+          },
+          "roleName": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "accepted",
+              "declined",
+              "revoked"
+            ],
+            "type": "string"
+          },
+          "invitedBy": {
+            "type": "string"
+          },
+          "invitedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "organizationName": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "invitationLink": {
+            "type": "string",
+            "description": "Shareable accept link; only works for the invited email. Returned on invite and resend."
+          },
+          "emailSent": {
+            "type": "boolean",
+            "description": "Whether the invitation email was handed to the notification service. Returned on invite and resend."
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "status",
+          "invitedBy",
+          "invitedAt"
+        ]
+      },
+      "UpdateOrganizationMemberRoleDto": {
+        "type": "object",
+        "properties": {
+          "systemRole": {
+            "enum": [
+              "owner",
+              "admin"
+            ],
+            "type": "string",
+            "description": "System role (OWNER or ADMIN)"
+          },
+          "roleId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Custom role ID"
+          }
+        }
+      },
+      "InvitationLinkResponseDto": {
+        "type": "object",
+        "properties": {
+          "invitationLink": {
+            "type": "string",
+            "description": "Shareable accept link; only works for the invited email"
+          }
+        },
+        "required": [
+          "invitationLink"
+        ]
+      },
+      "AcceptInvitationDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Invitation token from email"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "DeclineInvitationDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Invitation token from email"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "UpdateGitOpsSettingsDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateEnvironmentDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Environment name",
+            "example": "production"
+          },
+          "description": {
+            "type": "string",
+            "description": "Environment description",
+            "example": "Production environment"
+          },
+          "type": {
+            "enum": [
+              "development",
+              "staging",
+              "production",
+              "custom"
+            ],
+            "type": "string",
+            "description": "Environment type",
+            "example": "production"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Project ID",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "infrastructureId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Infrastructure/Cluster ID to deploy this environment",
+            "example": "123e4567-e89b-12d3-a456-426614174001"
+          }
+        },
+        "required": [
+          "name",
+          "type",
+          "projectId"
+        ]
+      },
+      "EnvironmentResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "custom",
+              "development",
+              "staging",
+              "production"
+            ]
+          },
+          "infrastructureId": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "serviceCount": {
+            "type": "number"
+          },
+          "createdBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "ai_chat",
+              "app_build",
+              "service_build",
+              "task_agent",
+              "import"
+            ]
+          },
+          "originRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "originModel": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "projectId",
+          "type",
+          "namespace",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "UpdateEnvironmentDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Environment name",
+            "example": "production"
+          },
+          "description": {
+            "type": "string",
+            "description": "Environment description",
+            "example": "Production environment"
+          },
+          "type": {
+            "enum": [
+              "development",
+              "staging",
+              "production",
+              "custom"
+            ],
+            "type": "string",
+            "description": "Environment type",
+            "example": "production"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Project ID",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "infrastructureId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Infrastructure/Cluster ID to deploy this environment",
+            "example": "123e4567-e89b-12d3-a456-426614174001"
+          }
+        }
+      },
+      "CreateProjectDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Project name",
+            "example": "My Web App"
+          },
+          "description": {
+            "type": "string",
+            "description": "Project description",
+            "example": "A full-stack web application"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Organization ID",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "teamId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Team to assign this project to (must belong to the organization)",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          }
+        },
+        "required": [
+          "name",
+          "organizationId"
+        ]
+      },
+      "ProjectResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "teamId": {
+            "type": "string",
+            "nullable": true
+          },
+          "previewEnvironmentId": {
+            "type": "string",
+            "nullable": true
+          },
+          "resourceLimits": {
+            "type": "object",
+            "nullable": true
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "ai_chat",
+              "app_build",
+              "service_build",
+              "task_agent",
+              "import"
+            ]
+          },
+          "originRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "originModel": {
+            "type": "string",
+            "nullable": true
+          },
+          "environmentCount": {
+            "type": "number"
+          },
+          "serviceCount": {
+            "type": "number"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "organizationId",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "CloneProjectDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name for the cloned project",
+            "example": "My Web App (copy)"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description for the cloned project",
+            "example": "Fork of My Web App"
+          },
+          "teamId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Team to assign the cloned project to (must belong to the source organization)",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "releaseId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Release to clone. Its frozen bundle is copied into the new project; its services are materialized on first rollout. Defaults to the latest published (non-draft) release.",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateProjectDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Project name",
+            "example": "My Web App"
+          },
+          "description": {
+            "type": "string",
+            "description": "Project description",
+            "example": "A full-stack web application"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Organization ID",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "teamId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Team to assign this project to (must belong to the organization)",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "previewEnvironmentId": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid",
+            "description": "The environment branch previews are based on (a non-production one of this project's); null for its first non-production environment"
+          },
+          "resourceLimits": {
+            "type": "object",
+            "nullable": true,
+            "description": "CPU and memory for its workspaces and runner jobs: per kind (`workspace`, `runner`), a `default` used when nothing is chosen and a `max` nobody may choose above, each `{ cpu?, memory? }` as Kubernetes quantities (e.g. `{ \"workspace\": { \"default\": { \"memory\": \"4Gi\" }, \"max\": { \"cpu\": \"4\", \"memory\": \"8Gi\" } } }`). Replaces the whole setting; null clears it (platform defaults, no limit)."
+          }
+        }
+      },
+      "AssignProjectTeamDto": {
+        "type": "object",
+        "properties": {
+          "teamId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Team to assign the project to (must belong to the same organization)",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          }
+        },
+        "required": [
+          "teamId"
+        ]
+      },
+      "DashboardOverviewDto": {
+        "type": "object",
+        "properties": {
+          "stats": {
+            "$ref": "#/components/schemas/DashboardStatsDto"
+          },
+          "health": {
+            "$ref": "#/components/schemas/DashboardHealthDto"
+          },
+          "attention": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttentionItemDto"
+            }
+          },
+          "integrations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardIntegrationDto"
+            }
+          },
+          "recentProjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectResponseDto"
+            }
+          },
+          "recentDeployments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardDeploymentDto"
+            }
+          },
+          "activity": {
+            "$ref": "#/components/schemas/DashboardActivityDto"
+          },
+          "generatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stats",
+          "health",
+          "attention",
+          "integrations",
+          "generatedAt"
+        ]
+      },
+      "DashboardStatsDto": {
+        "type": "object",
+        "properties": {
+          "totalProjects": {
+            "type": "number"
+          },
+          "totalEnvironments": {
+            "type": "number"
+          },
+          "totalServices": {
+            "type": "number"
+          },
+          "totalTeamMembers": {
+            "type": "number"
+          },
+          "totalClusters": {
+            "type": "number"
+          },
+          "totalVMs": {
+            "type": "number"
+          },
+          "connectedIntegrations": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "totalProjects",
+          "totalEnvironments",
+          "totalServices",
+          "totalTeamMembers",
+          "totalClusters",
+          "totalVMs",
+          "connectedIntegrations"
+        ]
+      },
+      "DashboardHealthDto": {
+        "type": "object",
+        "properties": {
+          "servicesRunning": {
+            "type": "number"
+          },
+          "servicesFailed": {
+            "type": "number"
+          },
+          "servicesDeploying": {
+            "type": "number"
+          },
+          "servicesStopped": {
+            "type": "number"
+          },
+          "clustersConnected": {
+            "type": "number"
+          },
+          "clustersUnreachable": {
+            "type": "number"
+          },
+          "clustersProvisioning": {
+            "type": "number"
+          },
+          "clustersErrored": {
+            "type": "number"
+          },
+          "vmsRunning": {
+            "type": "number"
+          },
+          "deploymentsInProgress": {
+            "type": "number"
+          },
+          "deploymentsFailedRecently": {
+            "type": "number",
+            "description": "Failed within the attention window (24h)."
+          }
+        },
+        "required": [
+          "servicesRunning",
+          "servicesFailed",
+          "servicesDeploying",
+          "servicesStopped",
+          "clustersConnected",
+          "clustersUnreachable",
+          "clustersProvisioning",
+          "clustersErrored",
+          "vmsRunning",
+          "deploymentsInProgress",
+          "deploymentsFailedRecently"
+        ]
+      },
+      "AttentionItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "warning"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string",
+            "description": "Frontend route to the thing that needs fixing."
+          },
+          "timestamp": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "title",
+          "href"
+        ]
+      },
+      "DashboardIntegrationDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "key": {
+            "enum": [
+              "github",
+              "aws",
+              "digitalocean"
+            ],
+            "type": "string"
+          },
+          "connected": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "key",
+          "connected"
+        ]
+      },
+      "DashboardDeploymentDto": {
+        "type": "object",
+        "properties": {
+          "deploymentId": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "waiting_on_dependencies",
+              "in_progress",
+              "syncing",
+              "succeeded",
+              "failed",
+              "rolled_back",
+              "cancelled"
+            ],
+            "type": "string"
+          },
+          "imageTag": {
+            "type": "string"
+          },
+          "previousImageTag": {
+            "type": "string"
+          },
+          "replicas": {
+            "type": "number"
+          },
+          "readyReplicas": {
+            "type": "number"
+          },
+          "trigger": {
+            "type": "string",
+            "description": "Deployment trigger type"
+          },
+          "gitOpsSyncStatus": {
+            "type": "string"
+          },
+          "gitOpsHealthStatus": {
+            "type": "string"
+          },
+          "gitCommitSha": {
+            "type": "string",
+            "description": "Git commit SHA that produced the image"
+          },
+          "gitCommitMessage": {
+            "type": "string",
+            "description": "Git commit message"
+          },
+          "errorMessage": {
+            "type": "string"
+          },
+          "failure": {
+            "description": "Post-mortem captured when this deployment failed",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeploymentFailureDto"
+              }
+            ]
+          },
+          "startedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "completedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "durationSeconds": {
+            "type": "number"
+          },
+          "triggeredBy": {
+            "type": "string"
+          },
+          "triggeredByEmail": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Deployment notes"
+          },
+          "releaseId": {
+            "type": "string",
+            "description": "Release that produced this deployment, if any"
+          },
+          "serviceId": {
+            "type": "string",
+            "description": "Service this deployment belongs to"
+          },
+          "serviceName": {
+            "type": "string",
+            "description": "Service name"
+          },
+          "environmentId": {
+            "type": "string",
+            "description": "Environment this deployment targeted"
+          },
+          "releaseVersion": {
+            "type": "string",
+            "description": "Version of the release that produced this deployment, if any"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "environmentName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deploymentId",
+          "status",
+          "imageTag",
+          "replicas",
+          "readyReplicas",
+          "startedAt",
+          "triggeredBy",
+          "serviceId",
+          "serviceName",
+          "projectId",
+          "projectName"
+        ]
+      },
+      "DeploymentFailureDto": {
+        "type": "object",
+        "properties": {
+          "capturedAt": {
+            "type": "string",
+            "description": "When the evidence was captured"
+          },
+          "podName": {
+            "type": "string",
+            "description": "Pod that failed"
+          },
+          "container": {
+            "type": "string",
+            "description": "Container within that pod"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Kubernetes reason, e.g. CrashLoopBackOff"
+          },
+          "restartCount": {
+            "type": "number",
+            "description": "Container restart count at capture time"
+          },
+          "message": {
+            "type": "string",
+            "description": "Kubelet message"
+          },
+          "previousLog": {
+            "type": "string",
+            "description": "Log of the container instance that died. Usually the useful one: a crash-looping container is in backoff with nothing written yet."
+          },
+          "currentLog": {
+            "type": "string",
+            "description": "Log of the current container instance"
+          },
+          "events": {
+            "description": "Recent Kubernetes events for the pod",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventInfoDto"
+            }
+          }
+        },
+        "required": [
+          "capturedAt",
+          "podName",
+          "container",
+          "reason",
+          "restartCount"
+        ]
+      },
+      "EventInfoDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Event type (Normal/Warning)"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason for the event"
+          },
+          "message": {
+            "type": "string",
+            "description": "Event message"
+          },
+          "lastTimestamp": {
+            "type": "string",
+            "description": "Last timestamp of the event"
+          }
+        },
+        "required": [
+          "type",
+          "reason",
+          "message"
+        ]
+      },
+      "DashboardActivityDto": {
+        "type": "object",
+        "properties": {
+          "logs": {
+            "description": "Latest audit log entries, newest first.",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "logs",
+          "total"
+        ]
+      },
+      "DoraOverviewDto": {
+        "type": "object",
+        "properties": {
+          "windowDays": {
+            "type": "number"
+          },
+          "deploymentFrequency": {
+            "$ref": "#/components/schemas/DoraDeploymentFrequencyDto"
+          },
+          "leadTimeForChanges": {
+            "$ref": "#/components/schemas/DoraLeadTimeDto"
+          },
+          "changeFailureRate": {
+            "$ref": "#/components/schemas/DoraChangeFailureRateDto"
+          },
+          "timeToRestore": {
+            "$ref": "#/components/schemas/DoraTimeToRestoreDto"
+          },
+          "developers": {
+            "description": "Per developer, keyed by whoever triggered the deploy. Time to restore has no per-developer breakdown: an incident is not attributable to one person.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DoraDeveloperRowDto"
+            }
+          },
+          "generatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "windowDays",
+          "deploymentFrequency",
+          "leadTimeForChanges",
+          "changeFailureRate",
+          "timeToRestore",
+          "developers",
+          "generatedAt"
+        ]
+      },
+      "DoraDeploymentFrequencyDto": {
+        "type": "object",
+        "properties": {
+          "deploysPerDay": {
+            "type": "number",
+            "description": "Successful deploys per day, averaged over the window."
+          },
+          "totalDeploys": {
+            "type": "number"
+          },
+          "tier": {
+            "enum": [
+              "elite",
+              "high",
+              "medium",
+              "low"
+            ],
+            "type": "string"
+          },
+          "series": {
+            "description": "Deploys per day bucket.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DoraTrendPointDto"
+            }
+          }
+        },
+        "required": [
+          "deploysPerDay",
+          "totalDeploys",
+          "tier",
+          "series"
+        ]
+      },
+      "DoraTrendPointDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Day the bucket covers, YYYY-MM-DD."
+          },
+          "value": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "date",
+          "value"
+        ]
+      },
+      "DoraLeadTimeDto": {
+        "type": "object",
+        "properties": {
+          "medianHours": {
+            "type": "number",
+            "nullable": true,
+            "description": "Median hours from commit build to deploy; null with no matched builds."
+          },
+          "p75Hours": {
+            "type": "number",
+            "nullable": true
+          },
+          "tier": {
+            "nullable": true,
+            "enum": [
+              "elite",
+              "high",
+              "medium",
+              "low"
+            ],
+            "type": "string"
+          },
+          "matchedDeploys": {
+            "type": "number",
+            "description": "Successful deploys whose commit matched a recorded build."
+          },
+          "totalDeploys": {
+            "type": "number"
+          },
+          "series": {
+            "description": "Median lead time (hours) per day bucket.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DoraTrendPointDto"
+            }
+          }
+        },
+        "required": [
+          "tier",
+          "matchedDeploys",
+          "totalDeploys",
+          "series"
+        ]
+      },
+      "DoraChangeFailureRateDto": {
+        "type": "object",
+        "properties": {
+          "rate": {
+            "type": "number",
+            "nullable": true,
+            "description": "0–1: failed + rolled back, divided by every completed deploy."
+          },
+          "tier": {
+            "nullable": true,
+            "enum": [
+              "elite",
+              "high",
+              "medium",
+              "low"
+            ],
+            "type": "string"
+          },
+          "failedDeploys": {
+            "type": "number"
+          },
+          "totalDeploys": {
+            "type": "number"
+          },
+          "series": {
+            "description": "Failure rate (0–1) per day bucket.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DoraTrendPointDto"
+            }
+          }
+        },
+        "required": [
+          "rate",
+          "tier",
+          "failedDeploys",
+          "totalDeploys",
+          "series"
+        ]
+      },
+      "DoraTimeToRestoreDto": {
+        "type": "object",
+        "properties": {
+          "medianHours": {
+            "type": "number",
+            "nullable": true,
+            "description": "Median hours from a deploy-failure incident opening to its resolution."
+          },
+          "tier": {
+            "nullable": true,
+            "enum": [
+              "elite",
+              "high",
+              "medium",
+              "low"
+            ],
+            "type": "string"
+          },
+          "resolvedIncidents": {
+            "type": "number",
+            "description": "Deploy-failure incidents resolved within the window."
+          },
+          "series": {
+            "description": "Median restore time (hours) per day bucket.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DoraTrendPointDto"
+            }
+          }
+        },
+        "required": [
+          "tier",
+          "resolvedIncidents",
+          "series"
+        ]
+      },
+      "DoraDeveloperRowDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "deployments": {
+            "type": "number"
+          },
+          "changeFailureRate": {
+            "type": "number",
+            "nullable": true,
+            "description": "null when none of this developer's deploys completed (still in progress)."
+          },
+          "leadTimeMedianHours": {
+            "type": "number",
+            "nullable": true,
+            "description": "null when no deploy matched a recorded build."
+          },
+          "leadTimeSampleSize": {
+            "type": "number",
+            "description": "How many of their deploys had a matched build, out of their total."
+          }
+        },
+        "required": [
+          "email",
+          "displayName",
+          "deployments",
+          "leadTimeSampleSize"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    }
+  }
+}

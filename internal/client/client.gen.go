@@ -103,6 +103,273 @@ func (e CloneTargetDtoKind) Valid() bool {
 	}
 }
 
+// Defines values for ClusterConnectivityDtoState.
+const (
+	ClusterConnectivityDtoStateConnected    ClusterConnectivityDtoState = "connected"
+	ClusterConnectivityDtoStateDisconnected ClusterConnectivityDtoState = "disconnected"
+	ClusterConnectivityDtoStateUnknown      ClusterConnectivityDtoState = "unknown"
+	ClusterConnectivityDtoStateUnreachable  ClusterConnectivityDtoState = "unreachable"
+)
+
+// Valid indicates whether the value is a known member of the ClusterConnectivityDtoState enum.
+func (e ClusterConnectivityDtoState) Valid() bool {
+	switch e {
+	case ClusterConnectivityDtoStateConnected:
+		return true
+	case ClusterConnectivityDtoStateDisconnected:
+		return true
+	case ClusterConnectivityDtoStateUnknown:
+		return true
+	case ClusterConnectivityDtoStateUnreachable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClusterResponseDtoDeploymentMode.
+const (
+	ClusterResponseDtoDeploymentModeIac     ClusterResponseDtoDeploymentMode = "iac"
+	ClusterResponseDtoDeploymentModeManaged ClusterResponseDtoDeploymentMode = "managed"
+)
+
+// Valid indicates whether the value is a known member of the ClusterResponseDtoDeploymentMode enum.
+func (e ClusterResponseDtoDeploymentMode) Valid() bool {
+	switch e {
+	case ClusterResponseDtoDeploymentModeIac:
+		return true
+	case ClusterResponseDtoDeploymentModeManaged:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClusterResponseDtoImportMethod.
+const (
+	ClusterResponseDtoImportMethodCloud            ClusterResponseDtoImportMethod = "cloud"
+	ClusterResponseDtoImportMethodConnector        ClusterResponseDtoImportMethod = "connector"
+	ClusterResponseDtoImportMethodKubeconfig       ClusterResponseDtoImportMethod = "kubeconfig"
+	ClusterResponseDtoImportMethodSelfRegistration ClusterResponseDtoImportMethod = "self_registration"
+	ClusterResponseDtoImportMethodSsh              ClusterResponseDtoImportMethod = "ssh"
+)
+
+// Valid indicates whether the value is a known member of the ClusterResponseDtoImportMethod enum.
+func (e ClusterResponseDtoImportMethod) Valid() bool {
+	switch e {
+	case ClusterResponseDtoImportMethodCloud:
+		return true
+	case ClusterResponseDtoImportMethodConnector:
+		return true
+	case ClusterResponseDtoImportMethodKubeconfig:
+		return true
+	case ClusterResponseDtoImportMethodSelfRegistration:
+		return true
+	case ClusterResponseDtoImportMethodSsh:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClusterResponseDtoLifecycle.
+const (
+	ClusterResponseDtoLifecycleEphemeral  ClusterResponseDtoLifecycle = "ephemeral"
+	ClusterResponseDtoLifecyclePersistent ClusterResponseDtoLifecycle = "persistent"
+)
+
+// Valid indicates whether the value is a known member of the ClusterResponseDtoLifecycle enum.
+func (e ClusterResponseDtoLifecycle) Valid() bool {
+	switch e {
+	case ClusterResponseDtoLifecycleEphemeral:
+		return true
+	case ClusterResponseDtoLifecyclePersistent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClusterResponseDtoManagement.
+const (
+	ClusterResponseDtoManagementExternal ClusterResponseDtoManagement = "external"
+	ClusterResponseDtoManagementWorkshop ClusterResponseDtoManagement = "workshop"
+)
+
+// Valid indicates whether the value is a known member of the ClusterResponseDtoManagement enum.
+func (e ClusterResponseDtoManagement) Valid() bool {
+	switch e {
+	case ClusterResponseDtoManagementExternal:
+		return true
+	case ClusterResponseDtoManagementWorkshop:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClusterResponseDtoMetricsServerConfigStatus.
+const (
+	ClusterResponseDtoMetricsServerConfigStatusFailed       ClusterResponseDtoMetricsServerConfigStatus = "failed"
+	ClusterResponseDtoMetricsServerConfigStatusInstalling   ClusterResponseDtoMetricsServerConfigStatus = "installing"
+	ClusterResponseDtoMetricsServerConfigStatusPending      ClusterResponseDtoMetricsServerConfigStatus = "pending"
+	ClusterResponseDtoMetricsServerConfigStatusReady        ClusterResponseDtoMetricsServerConfigStatus = "ready"
+	ClusterResponseDtoMetricsServerConfigStatusRemoved      ClusterResponseDtoMetricsServerConfigStatus = "removed"
+	ClusterResponseDtoMetricsServerConfigStatusUninstalling ClusterResponseDtoMetricsServerConfigStatus = "uninstalling"
+)
+
+// Valid indicates whether the value is a known member of the ClusterResponseDtoMetricsServerConfigStatus enum.
+func (e ClusterResponseDtoMetricsServerConfigStatus) Valid() bool {
+	switch e {
+	case ClusterResponseDtoMetricsServerConfigStatusFailed:
+		return true
+	case ClusterResponseDtoMetricsServerConfigStatusInstalling:
+		return true
+	case ClusterResponseDtoMetricsServerConfigStatusPending:
+		return true
+	case ClusterResponseDtoMetricsServerConfigStatusReady:
+		return true
+	case ClusterResponseDtoMetricsServerConfigStatusRemoved:
+		return true
+	case ClusterResponseDtoMetricsServerConfigStatusUninstalling:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClusterResponseDtoNginxIngressConfigStatus.
+const (
+	ClusterResponseDtoNginxIngressConfigStatusFailed       ClusterResponseDtoNginxIngressConfigStatus = "failed"
+	ClusterResponseDtoNginxIngressConfigStatusInstalling   ClusterResponseDtoNginxIngressConfigStatus = "installing"
+	ClusterResponseDtoNginxIngressConfigStatusPending      ClusterResponseDtoNginxIngressConfigStatus = "pending"
+	ClusterResponseDtoNginxIngressConfigStatusReady        ClusterResponseDtoNginxIngressConfigStatus = "ready"
+	ClusterResponseDtoNginxIngressConfigStatusRemoved      ClusterResponseDtoNginxIngressConfigStatus = "removed"
+	ClusterResponseDtoNginxIngressConfigStatusSkipped      ClusterResponseDtoNginxIngressConfigStatus = "skipped"
+	ClusterResponseDtoNginxIngressConfigStatusUninstalling ClusterResponseDtoNginxIngressConfigStatus = "uninstalling"
+)
+
+// Valid indicates whether the value is a known member of the ClusterResponseDtoNginxIngressConfigStatus enum.
+func (e ClusterResponseDtoNginxIngressConfigStatus) Valid() bool {
+	switch e {
+	case ClusterResponseDtoNginxIngressConfigStatusFailed:
+		return true
+	case ClusterResponseDtoNginxIngressConfigStatusInstalling:
+		return true
+	case ClusterResponseDtoNginxIngressConfigStatusPending:
+		return true
+	case ClusterResponseDtoNginxIngressConfigStatusReady:
+		return true
+	case ClusterResponseDtoNginxIngressConfigStatusRemoved:
+		return true
+	case ClusterResponseDtoNginxIngressConfigStatusSkipped:
+		return true
+	case ClusterResponseDtoNginxIngressConfigStatusUninstalling:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClusterResponseDtoOrigin.
+const (
+	ClusterResponseDtoOriginAiChat       ClusterResponseDtoOrigin = "ai_chat"
+	ClusterResponseDtoOriginAppBuild     ClusterResponseDtoOrigin = "app_build"
+	ClusterResponseDtoOriginImport       ClusterResponseDtoOrigin = "import"
+	ClusterResponseDtoOriginManual       ClusterResponseDtoOrigin = "manual"
+	ClusterResponseDtoOriginServiceBuild ClusterResponseDtoOrigin = "service_build"
+	ClusterResponseDtoOriginTaskAgent    ClusterResponseDtoOrigin = "task_agent"
+)
+
+// Valid indicates whether the value is a known member of the ClusterResponseDtoOrigin enum.
+func (e ClusterResponseDtoOrigin) Valid() bool {
+	switch e {
+	case ClusterResponseDtoOriginAiChat:
+		return true
+	case ClusterResponseDtoOriginAppBuild:
+		return true
+	case ClusterResponseDtoOriginImport:
+		return true
+	case ClusterResponseDtoOriginManual:
+		return true
+	case ClusterResponseDtoOriginServiceBuild:
+		return true
+	case ClusterResponseDtoOriginTaskAgent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClusterResponseDtoProvider.
+const (
+	ClusterResponseDtoProviderAws          ClusterResponseDtoProvider = "aws"
+	ClusterResponseDtoProviderAzure        ClusterResponseDtoProvider = "azure"
+	ClusterResponseDtoProviderDigitalocean ClusterResponseDtoProvider = "digitalocean"
+	ClusterResponseDtoProviderGcp          ClusterResponseDtoProvider = "gcp"
+	ClusterResponseDtoProviderLocal        ClusterResponseDtoProvider = "local"
+	ClusterResponseDtoProviderOther        ClusterResponseDtoProvider = "other"
+	ClusterResponseDtoProviderSelfManaged  ClusterResponseDtoProvider = "self_managed"
+)
+
+// Valid indicates whether the value is a known member of the ClusterResponseDtoProvider enum.
+func (e ClusterResponseDtoProvider) Valid() bool {
+	switch e {
+	case ClusterResponseDtoProviderAws:
+		return true
+	case ClusterResponseDtoProviderAzure:
+		return true
+	case ClusterResponseDtoProviderDigitalocean:
+		return true
+	case ClusterResponseDtoProviderGcp:
+		return true
+	case ClusterResponseDtoProviderLocal:
+		return true
+	case ClusterResponseDtoProviderOther:
+		return true
+	case ClusterResponseDtoProviderSelfManaged:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ClusterResponseDtoStatus.
+const (
+	ClusterResponseDtoStatusCreating        ClusterResponseDtoStatus = "creating"
+	ClusterResponseDtoStatusDeleting        ClusterResponseDtoStatus = "deleting"
+	ClusterResponseDtoStatusError           ClusterResponseDtoStatus = "error"
+	ClusterResponseDtoStatusPendingApproval ClusterResponseDtoStatus = "pending_approval"
+	ClusterResponseDtoStatusRunning         ClusterResponseDtoStatus = "running"
+	ClusterResponseDtoStatusStarting        ClusterResponseDtoStatus = "starting"
+	ClusterResponseDtoStatusStopped         ClusterResponseDtoStatus = "stopped"
+	ClusterResponseDtoStatusStopping        ClusterResponseDtoStatus = "stopping"
+)
+
+// Valid indicates whether the value is a known member of the ClusterResponseDtoStatus enum.
+func (e ClusterResponseDtoStatus) Valid() bool {
+	switch e {
+	case ClusterResponseDtoStatusCreating:
+		return true
+	case ClusterResponseDtoStatusDeleting:
+		return true
+	case ClusterResponseDtoStatusError:
+		return true
+	case ClusterResponseDtoStatusPendingApproval:
+		return true
+	case ClusterResponseDtoStatusRunning:
+		return true
+	case ClusterResponseDtoStatusStarting:
+		return true
+	case ClusterResponseDtoStatusStopped:
+		return true
+	case ClusterResponseDtoStatusStopping:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ContainerRegistryType.
 const (
 	ContainerRegistryTypeDockerhub ContainerRegistryType = "dockerhub"
@@ -151,6 +418,24 @@ func (e CreateEnvironmentDtoType) Valid() bool {
 	case CreateEnvironmentDtoTypeProduction:
 		return true
 	case CreateEnvironmentDtoTypeStaging:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateSecretDtoScope.
+const (
+	CreateSecretDtoScopeEnvironment CreateSecretDtoScope = "environment"
+	CreateSecretDtoScopeService     CreateSecretDtoScope = "service"
+)
+
+// Valid indicates whether the value is a known member of the CreateSecretDtoScope enum.
+func (e CreateSecretDtoScope) Valid() bool {
+	switch e {
+	case CreateSecretDtoScopeEnvironment:
+		return true
+	case CreateSecretDtoScopeService:
 		return true
 	default:
 		return false
@@ -435,16 +720,16 @@ func (e DomainStatus) Valid() bool {
 
 // Defines values for DomainType.
 const (
-	Connected DomainType = "connected"
-	Purchased DomainType = "purchased"
+	DomainTypeConnected DomainType = "connected"
+	DomainTypePurchased DomainType = "purchased"
 )
 
 // Valid indicates whether the value is a known member of the DomainType enum.
 func (e DomainType) Valid() bool {
 	switch e {
-	case Connected:
+	case DomainTypeConnected:
 		return true
-	case Purchased:
+	case DomainTypePurchased:
 		return true
 	default:
 		return false
@@ -775,6 +1060,27 @@ func (e ExecutionType) Valid() bool {
 	}
 }
 
+// Defines values for IaCConfigurationDtoProvider.
+const (
+	Cloudformation IaCConfigurationDtoProvider = "cloudformation"
+	Pulumi         IaCConfigurationDtoProvider = "pulumi"
+	Terraform      IaCConfigurationDtoProvider = "terraform"
+)
+
+// Valid indicates whether the value is a known member of the IaCConfigurationDtoProvider enum.
+func (e IaCConfigurationDtoProvider) Valid() bool {
+	switch e {
+	case Cloudformation:
+		return true
+	case Pulumi:
+		return true
+	case Terraform:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ImportEnvSourceDtoFormat.
 const (
 	ImportEnvSourceDtoFormatAuto   ImportEnvSourceDtoFormat = "auto"
@@ -885,16 +1191,16 @@ func (e InviteOrganizationMemberDtoSystemRole) Valid() bool {
 
 // Defines values for KubernetesClusterDeploymentMode.
 const (
-	Iac     KubernetesClusterDeploymentMode = "iac"
-	Managed KubernetesClusterDeploymentMode = "managed"
+	KubernetesClusterDeploymentModeIac     KubernetesClusterDeploymentMode = "iac"
+	KubernetesClusterDeploymentModeManaged KubernetesClusterDeploymentMode = "managed"
 )
 
 // Valid indicates whether the value is a known member of the KubernetesClusterDeploymentMode enum.
 func (e KubernetesClusterDeploymentMode) Valid() bool {
 	switch e {
-	case Iac:
+	case KubernetesClusterDeploymentModeIac:
 		return true
-	case Managed:
+	case KubernetesClusterDeploymentModeManaged:
 		return true
 	default:
 		return false
@@ -1462,6 +1768,105 @@ func (e RegisterDomainDtoProvider) Valid() bool {
 	}
 }
 
+// Defines values for SecretListItemDtoScope.
+const (
+	SecretListItemDtoScopeEnvironment SecretListItemDtoScope = "environment"
+	SecretListItemDtoScopeService     SecretListItemDtoScope = "service"
+)
+
+// Valid indicates whether the value is a known member of the SecretListItemDtoScope enum.
+func (e SecretListItemDtoScope) Valid() bool {
+	switch e {
+	case SecretListItemDtoScopeEnvironment:
+		return true
+	case SecretListItemDtoScopeService:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SecretResponseDtoScope.
+const (
+	SecretResponseDtoScopeEnvironment SecretResponseDtoScope = "environment"
+	SecretResponseDtoScopeService     SecretResponseDtoScope = "service"
+)
+
+// Valid indicates whether the value is a known member of the SecretResponseDtoScope enum.
+func (e SecretResponseDtoScope) Valid() bool {
+	switch e {
+	case SecretResponseDtoScopeEnvironment:
+		return true
+	case SecretResponseDtoScopeService:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SecretWithValueDtoScope.
+const (
+	SecretWithValueDtoScopeEnvironment SecretWithValueDtoScope = "environment"
+	SecretWithValueDtoScopeService     SecretWithValueDtoScope = "service"
+)
+
+// Valid indicates whether the value is a known member of the SecretWithValueDtoScope enum.
+func (e SecretWithValueDtoScope) Valid() bool {
+	switch e {
+	case SecretWithValueDtoScopeEnvironment:
+		return true
+	case SecretWithValueDtoScopeService:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SelfManagedStatusDtoConnectivity.
+const (
+	SelfManagedStatusDtoConnectivitySsh SelfManagedStatusDtoConnectivity = "ssh"
+	SelfManagedStatusDtoConnectivityVpn SelfManagedStatusDtoConnectivity = "vpn"
+)
+
+// Valid indicates whether the value is a known member of the SelfManagedStatusDtoConnectivity enum.
+func (e SelfManagedStatusDtoConnectivity) Valid() bool {
+	switch e {
+	case SelfManagedStatusDtoConnectivitySsh:
+		return true
+	case SelfManagedStatusDtoConnectivityVpn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SelfManagedStatusDtoState.
+const (
+	SelfManagedStatusDtoStateAwaitingTrust SelfManagedStatusDtoState = "awaiting_trust"
+	SelfManagedStatusDtoStateConnected     SelfManagedStatusDtoState = "connected"
+	SelfManagedStatusDtoStateConnecting    SelfManagedStatusDtoState = "connecting"
+	SelfManagedStatusDtoStateFailed        SelfManagedStatusDtoState = "failed"
+	SelfManagedStatusDtoStateProbing       SelfManagedStatusDtoState = "probing"
+)
+
+// Valid indicates whether the value is a known member of the SelfManagedStatusDtoState enum.
+func (e SelfManagedStatusDtoState) Valid() bool {
+	switch e {
+	case SelfManagedStatusDtoStateAwaitingTrust:
+		return true
+	case SelfManagedStatusDtoStateConnected:
+		return true
+	case SelfManagedStatusDtoStateConnecting:
+		return true
+	case SelfManagedStatusDtoStateFailed:
+		return true
+	case SelfManagedStatusDtoStateProbing:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ServiceBuildMode.
 const (
 	GithubActions ServiceBuildMode = "github_actions"
@@ -1891,6 +2296,60 @@ func (e TeamMemberResponseDtoStatus) Valid() bool {
 	case TeamMemberResponseDtoStatusPending:
 		return true
 	case TeamMemberResponseDtoStatusSuspended:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateClusterDtoLifecycle.
+const (
+	UpdateClusterDtoLifecycleEphemeral  UpdateClusterDtoLifecycle = "ephemeral"
+	UpdateClusterDtoLifecyclePersistent UpdateClusterDtoLifecycle = "persistent"
+)
+
+// Valid indicates whether the value is a known member of the UpdateClusterDtoLifecycle enum.
+func (e UpdateClusterDtoLifecycle) Valid() bool {
+	switch e {
+	case UpdateClusterDtoLifecycleEphemeral:
+		return true
+	case UpdateClusterDtoLifecyclePersistent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateClusterDtoStatus.
+const (
+	UpdateClusterDtoStatusCreating        UpdateClusterDtoStatus = "creating"
+	UpdateClusterDtoStatusDeleting        UpdateClusterDtoStatus = "deleting"
+	UpdateClusterDtoStatusError           UpdateClusterDtoStatus = "error"
+	UpdateClusterDtoStatusPendingApproval UpdateClusterDtoStatus = "pending_approval"
+	UpdateClusterDtoStatusRunning         UpdateClusterDtoStatus = "running"
+	UpdateClusterDtoStatusStarting        UpdateClusterDtoStatus = "starting"
+	UpdateClusterDtoStatusStopped         UpdateClusterDtoStatus = "stopped"
+	UpdateClusterDtoStatusStopping        UpdateClusterDtoStatus = "stopping"
+)
+
+// Valid indicates whether the value is a known member of the UpdateClusterDtoStatus enum.
+func (e UpdateClusterDtoStatus) Valid() bool {
+	switch e {
+	case UpdateClusterDtoStatusCreating:
+		return true
+	case UpdateClusterDtoStatusDeleting:
+		return true
+	case UpdateClusterDtoStatusError:
+		return true
+	case UpdateClusterDtoStatusPendingApproval:
+		return true
+	case UpdateClusterDtoStatusRunning:
+		return true
+	case UpdateClusterDtoStatusStarting:
+		return true
+	case UpdateClusterDtoStatusStopped:
+		return true
+	case UpdateClusterDtoStatusStopping:
 		return true
 	default:
 		return false
@@ -2442,6 +2901,120 @@ type CloneTargetDto struct {
 // CloneTargetDtoKind defines model for CloneTargetDto.Kind.
 type CloneTargetDtoKind string
 
+// ClusterConnectivityDto defines model for ClusterConnectivityDto.
+type ClusterConnectivityDto struct {
+	LastSeenAt *time.Time                  `json:"lastSeenAt"`
+	State      ClusterConnectivityDtoState `json:"state"`
+	ViaVpn     bool                        `json:"viaVpn"`
+}
+
+// ClusterConnectivityDtoState defines model for ClusterConnectivityDto.State.
+type ClusterConnectivityDtoState string
+
+// ClusterCostDto defines model for ClusterCostDto.
+type ClusterCostDto struct {
+	Currency string  `json:"currency"`
+	Monthly  float32 `json:"monthly"`
+}
+
+// ClusterResourcesDto defines model for ClusterResourcesDto.
+type ClusterResourcesDto struct {
+	Cpu     float32 `json:"cpu"`
+	Memory  float32 `json:"memory"`
+	Storage float32 `json:"storage"`
+}
+
+// ClusterResponseDto defines model for ClusterResponseDto.
+type ClusterResponseDto struct {
+	ApiServerEndpoint  *string                          `json:"apiServerEndpoint,omitempty"`
+	Configuration      *map[string]any                  `json:"configuration,omitempty"`
+	Connectivity       *ClusterConnectivityDto          `json:"connectivity,omitempty"`
+	Cost               ClusterCostDto                   `json:"cost"`
+	CreatedAt          time.Time                        `json:"createdAt"`
+	CreatedBy          *string                          `json:"createdBy"`
+	CurrentExecutionId *string                          `json:"currentExecutionId"`
+	DeploymentMode     ClusterResponseDtoDeploymentMode `json:"deploymentMode"`
+	Description        *string                          `json:"description,omitempty"`
+	DriftCheckedAt     *time.Time                       `json:"driftCheckedAt"`
+	DriftStatus        *string                          `json:"driftStatus"`
+	EsoConfig          *map[string]any                  `json:"esoConfig,omitempty"`
+	ExternalClusterId  *string                          `json:"externalClusterId,omitempty"`
+	Features           *struct {
+		AutoScaling bool `json:"autoScaling"`
+		Backup      bool `json:"backup"`
+		Logging     bool `json:"logging"`
+		Monitoring  bool `json:"monitoring"`
+	} `json:"features,omitempty"`
+	GitOpsConfig        *map[string]any                 `json:"gitOpsConfig,omitempty"`
+	IacConfig           *IaCConfigurationDto            `json:"iacConfig,omitempty"`
+	Id                  string                          `json:"id"`
+	ImportMethod        *ClusterResponseDtoImportMethod `json:"importMethod"`
+	ImportedAt          *time.Time                      `json:"importedAt"`
+	InstanceType        string                          `json:"instanceType"`
+	KubernetesVersion   string                          `json:"kubernetesVersion"`
+	LastFailedAction    *string                         `json:"lastFailedAction"`
+	Lifecycle           ClusterResponseDtoLifecycle     `json:"lifecycle"`
+	Management          *ClusterResponseDtoManagement   `json:"management,omitempty"`
+	MetricsServerConfig *struct {
+		ErrorMessage *string                                     `json:"errorMessage,omitempty"`
+		Installed    bool                                        `json:"installed"`
+		Status       ClusterResponseDtoMetricsServerConfigStatus `json:"status"`
+		Version      *string                                     `json:"version,omitempty"`
+	} `json:"metricsServerConfig,omitempty"`
+	Name               string         `json:"name"`
+	Networking         *NetworkingDto `json:"networking,omitempty"`
+	NginxIngressConfig *struct {
+		ErrorMessage *string                                    `json:"errorMessage,omitempty"`
+		Installed    bool                                       `json:"installed"`
+		Status       ClusterResponseDtoNginxIngressConfigStatus `json:"status"`
+		Version      *string                                    `json:"version,omitempty"`
+	} `json:"nginxIngressConfig,omitempty"`
+	NodeCount            float32                    `json:"nodeCount"`
+	NodePool             *NodePoolDto               `json:"nodePool,omitempty"`
+	OrganizationId       string                     `json:"organizationId"`
+	Origin               *ClusterResponseDtoOrigin  `json:"origin,omitempty"`
+	OriginModel          *string                    `json:"originModel"`
+	OriginRef            *string                    `json:"originRef"`
+	Provider             ClusterResponseDtoProvider `json:"provider"`
+	ProvisioningStage    *string                    `json:"provisioningStage"`
+	Region               string                     `json:"region"`
+	Resources            ClusterResourcesDto        `json:"resources"`
+	RunnerGroupId        *string                    `json:"runnerGroupId"`
+	ScheduledDeletionAt  *time.Time                 `json:"scheduledDeletionAt"`
+	SelfManaged          *SelfManagedStatusDto      `json:"selfManaged,omitempty"`
+	SelfManagedPublicKey *string                    `json:"selfManagedPublicKey,omitempty"`
+	Status               ClusterResponseDtoStatus   `json:"status"`
+	Tags                 *map[string]any            `json:"tags,omitempty"`
+	UpdatedAt            time.Time                  `json:"updatedAt"`
+}
+
+// ClusterResponseDtoDeploymentMode defines model for ClusterResponseDto.DeploymentMode.
+type ClusterResponseDtoDeploymentMode string
+
+// ClusterResponseDtoImportMethod defines model for ClusterResponseDto.ImportMethod.
+type ClusterResponseDtoImportMethod string
+
+// ClusterResponseDtoLifecycle defines model for ClusterResponseDto.Lifecycle.
+type ClusterResponseDtoLifecycle string
+
+// ClusterResponseDtoManagement defines model for ClusterResponseDto.Management.
+type ClusterResponseDtoManagement string
+
+// ClusterResponseDtoMetricsServerConfigStatus defines model for ClusterResponseDto.MetricsServerConfig.Status.
+type ClusterResponseDtoMetricsServerConfigStatus string
+
+// ClusterResponseDtoNginxIngressConfigStatus defines model for ClusterResponseDto.NginxIngressConfig.Status.
+type ClusterResponseDtoNginxIngressConfigStatus string
+
+// ClusterResponseDtoOrigin defines model for ClusterResponseDto.Origin.
+type ClusterResponseDtoOrigin string
+
+// ClusterResponseDtoProvider defines model for ClusterResponseDto.Provider.
+type ClusterResponseDtoProvider string
+
+// ClusterResponseDtoStatus defines model for ClusterResponseDto.Status.
+type ClusterResponseDtoStatus string
+
 // ConfigEnvVarDto defines model for ConfigEnvVarDto.
 type ConfigEnvVarDto struct {
 	// Name Example: LOG_LEVEL
@@ -2592,6 +3165,28 @@ type CreateRoleDto struct {
 	// Example: ["projects.create","infrastructure.manage","integrations.view"]
 	Permissions []string `json:"permissions"`
 }
+
+// CreateSecretDto defines model for CreateSecretDto.
+type CreateSecretDto struct {
+	// Description Description of the secret
+	Description *string `json:"description,omitempty"`
+
+	// Name Environment variable name. This is what the workload sees, so it must be a legal variable name: uppercase letters, digits and underscores.
+	//
+	// Example: JWT_SECRET
+	Name string `json:"name"`
+
+	// Scope Secret scope
+	Scope CreateSecretDtoScope `json:"scope"`
+
+	// Value The value of the environment variable
+	//
+	// Example: super-secret-value
+	Value string `json:"value"`
+}
+
+// CreateSecretDtoScope Secret scope
+type CreateSecretDtoScope string
 
 // CreateServiceDto defines model for CreateServiceDto.
 type CreateServiceDto struct {
@@ -2878,6 +3473,15 @@ type DeploymentFailureDto struct {
 
 	// RestartCount Container restart count at capture time
 	RestartCount float32 `json:"restartCount"`
+}
+
+// DeploymentSecretsDto defines model for DeploymentSecretsDto.
+type DeploymentSecretsDto struct {
+	// ExternalSecretManifests Generated ExternalSecret manifests for ESO
+	ExternalSecretManifests []any `json:"externalSecretManifests"`
+
+	// SecretNames List of secret names available
+	SecretNames []string `json:"secretNames"`
 }
 
 // DnsRecordDto defines model for DnsRecordDto.
@@ -3237,6 +3841,17 @@ type HealthCheckDto struct {
 	Port *float32 `json:"port,omitempty"`
 }
 
+// IaCConfigurationDto defines model for IaCConfigurationDto.
+type IaCConfigurationDto struct {
+	Branch        string                      `json:"branch"`
+	Path          *string                     `json:"path,omitempty"`
+	Provider      IaCConfigurationDtoProvider `json:"provider"`
+	RepositoryUrl string                      `json:"repositoryUrl"`
+}
+
+// IaCConfigurationDtoProvider defines model for IaCConfigurationDto.Provider.
+type IaCConfigurationDtoProvider string
+
 // ImportDependencyDto defines model for ImportDependencyDto.
 type ImportDependencyDto struct {
 	// EnvPrefix Example: DATABASE
@@ -3450,6 +4065,24 @@ type KubernetesClusterProvisioningStage string
 
 // KubernetesClusterStatus defines model for KubernetesCluster.Status.
 type KubernetesClusterStatus string
+
+// NetworkingDto defines model for NetworkingDto.
+type NetworkingDto struct {
+	ClusterIssuer     *string `json:"clusterIssuer,omitempty"`
+	IngressClass      *string `json:"ingressClass,omitempty"`
+	IngressExternalIP *string `json:"ingressExternalIP,omitempty"`
+	PublicAccess      bool    `json:"publicAccess"`
+	VpcId             *string `json:"vpcId,omitempty"`
+}
+
+// NodePoolDto defines model for NodePoolDto.
+type NodePoolDto struct {
+	DiskSize             float32                  `json:"diskSize"`
+	InstanceType         *string                  `json:"instanceType,omitempty"`
+	MaxNodes             float32                  `json:"maxNodes"`
+	MinNodes             float32                  `json:"minNodes"`
+	ResourceRequirements *ResourceRequirementsDto `json:"resourceRequirements,omitempty"`
+}
 
 // Organization defines model for Organization.
 type Organization struct {
@@ -3747,6 +4380,28 @@ type RegisterDomainDto struct {
 // RegisterDomainDtoProvider defines model for RegisterDomainDto.Provider.
 type RegisterDomainDtoProvider string
 
+// RegisterLocalClusterDto defines model for RegisterLocalClusterDto.
+type RegisterLocalClusterDto struct {
+	ApiServerEndpoint        string  `json:"apiServerEndpoint"`
+	CertificateAuthorityData string  `json:"certificateAuthorityData"`
+	ClientCertificateData    string  `json:"clientCertificateData"`
+	ClientKeyData            string  `json:"clientKeyData"`
+	Description              *string `json:"description,omitempty"`
+	KindClusterName          string  `json:"kindClusterName"`
+	Name                     string  `json:"name"`
+	OrganizationId           string  `json:"organizationId"`
+}
+
+// RegisterPrivateClusterDto defines model for RegisterPrivateClusterDto.
+type RegisterPrivateClusterDto struct {
+	Description       *string  `json:"description,omitempty"`
+	Distribution      *string  `json:"distribution,omitempty"`
+	KubernetesVersion *string  `json:"kubernetesVersion,omitempty"`
+	Name              string   `json:"name"`
+	NodeCount         *float32 `json:"nodeCount,omitempty"`
+	OrganizationId    string   `json:"organizationId"`
+}
+
 // RenewDomainDto defines model for RenewDomainDto.
 type RenewDomainDto struct {
 	// Years Example: 1
@@ -3771,6 +4426,13 @@ type ResourceQuantityDto struct {
 
 	// Memory Example: 128Mi
 	Memory *string `json:"memory,omitempty"`
+}
+
+// ResourceRequirementsDto defines model for ResourceRequirementsDto.
+type ResourceRequirementsDto struct {
+	MinCpu       float32  `json:"minCpu"`
+	MinRamGB     float32  `json:"minRamGB"`
+	MinStorageGB *float32 `json:"minStorageGB,omitempty"`
 }
 
 // ResourcesDto defines model for ResourcesDto.
@@ -3827,6 +4489,145 @@ type RoleUsageDto struct {
 	// TeamMemberCount Number of team members with this role
 	TeamMemberCount float32 `json:"teamMemberCount"`
 }
+
+// SecretListItemDto defines model for SecretListItemDto.
+type SecretListItemDto struct {
+	// CreatedAt Creation timestamp
+	CreatedAt string `json:"createdAt"`
+
+	// CreatedBy User who created the secret
+	CreatedBy *string `json:"createdBy,omitempty"`
+
+	// Description Secret description
+	Description *string `json:"description,omitempty"`
+
+	// Inherited True when this secret is inherited (read-only) from a source project the environment was cloned/forked from. Override it by creating a secret of the same name, which writes to this environment’s own path.
+	Inherited *bool `json:"inherited,omitempty"`
+
+	// MaskedValue Masked value placeholder
+	MaskedValue string `json:"maskedValue"`
+
+	// Name Environment variable name
+	Name string `json:"name"`
+
+	// Scope Secret scope
+	Scope SecretListItemDtoScope `json:"scope"`
+
+	// UpdatedAt Last update timestamp
+	UpdatedAt string `json:"updatedAt"`
+
+	// Version Secret version
+	Version float32 `json:"version"`
+}
+
+// SecretListItemDtoScope Secret scope
+type SecretListItemDtoScope string
+
+// SecretResponseDto defines model for SecretResponseDto.
+type SecretResponseDto struct {
+	// CreatedAt Creation timestamp
+	CreatedAt string `json:"createdAt"`
+
+	// CreatedBy User who created the secret
+	CreatedBy *string `json:"createdBy,omitempty"`
+
+	// Description Secret description
+	Description *string `json:"description,omitempty"`
+
+	// Inherited True when this secret is inherited (read-only) from a source project the environment was cloned/forked from. Override it by creating a secret of the same name, which writes to this environment’s own path.
+	Inherited *bool `json:"inherited,omitempty"`
+
+	// MaskedValue Masked value placeholder
+	MaskedValue string `json:"maskedValue"`
+
+	// Name Environment variable name
+	Name string `json:"name"`
+
+	// Scope Secret scope
+	Scope SecretResponseDtoScope `json:"scope"`
+
+	// UpdatedAt Last update timestamp
+	UpdatedAt string `json:"updatedAt"`
+
+	// Version Secret version
+	Version float32 `json:"version"`
+}
+
+// SecretResponseDtoScope Secret scope
+type SecretResponseDtoScope string
+
+// SecretVersionDto defines model for SecretVersionDto.
+type SecretVersionDto struct {
+	// CreatedAt Creation timestamp
+	CreatedAt string `json:"createdAt"`
+
+	// DeletedAt Deletion timestamp (if deleted)
+	DeletedAt *string `json:"deletedAt,omitempty"`
+
+	// Version Version number
+	Version float32 `json:"version"`
+}
+
+// SecretWithValueDto defines model for SecretWithValueDto.
+type SecretWithValueDto struct {
+	// CreatedAt Creation timestamp
+	CreatedAt string `json:"createdAt"`
+
+	// CreatedBy User who created the secret
+	CreatedBy *string `json:"createdBy,omitempty"`
+
+	// Description Secret description
+	Description *string `json:"description,omitempty"`
+
+	// Inherited True when this secret is inherited (read-only) from a source project the environment was cloned/forked from. Override it by creating a secret of the same name, which writes to this environment’s own path.
+	Inherited *bool `json:"inherited,omitempty"`
+
+	// MaskedValue Masked value placeholder
+	MaskedValue string `json:"maskedValue"`
+
+	// Name Environment variable name
+	Name string `json:"name"`
+
+	// Scope Secret scope
+	Scope SecretWithValueDtoScope `json:"scope"`
+
+	// UpdatedAt Last update timestamp
+	UpdatedAt string `json:"updatedAt"`
+
+	// Value Actual secret value
+	//
+	// Example: super-secret-value
+	Value string `json:"value"`
+
+	// Version Secret version
+	Version float32 `json:"version"`
+}
+
+// SecretWithValueDtoScope Secret scope
+type SecretWithValueDtoScope string
+
+// SelfManagedStatusDto defines model for SelfManagedStatusDto.
+type SelfManagedStatusDto struct {
+	Connectivity       SelfManagedStatusDtoConnectivity `json:"connectivity"`
+	Host               string                           `json:"host"`
+	HostKeyFingerprint *string                          `json:"hostKeyFingerprint"`
+	HostKeyType        *string                          `json:"hostKeyType"`
+	LastError          *string                          `json:"lastError"`
+	LastFailedStage    *string                          `json:"lastFailedStage"`
+	OfferedHostKeys    *[]struct {
+		Fingerprint string `json:"fingerprint"`
+		Key         string `json:"key"`
+	} `json:"offeredHostKeys,omitempty"`
+	Port     float32                   `json:"port"`
+	State    SelfManagedStatusDtoState `json:"state"`
+	Username string                    `json:"username"`
+}
+
+// SelfManagedStatusDtoConnectivity defines model for SelfManagedStatusDto.Connectivity.
+type SelfManagedStatusDtoConnectivity string
+
+// SelfManagedStatusDtoState defines model for SelfManagedStatusDto.State.
+type SelfManagedStatusDtoState string
 
 // Service defines model for Service.
 type Service struct {
@@ -4188,6 +4989,37 @@ type TokenScopeGroupDto struct {
 	Permissions []TokenScopeEntryDto `json:"permissions"`
 }
 
+// UpdateClusterDto defines model for UpdateClusterDto.
+type UpdateClusterDto struct {
+	ApiServerEndpoint *string         `json:"apiServerEndpoint,omitempty"`
+	Configuration     *map[string]any `json:"configuration,omitempty"`
+	Cost              *ClusterCostDto `json:"cost,omitempty"`
+	Description       *string         `json:"description,omitempty"`
+	ExternalClusterId *string         `json:"externalClusterId,omitempty"`
+	Features          *struct {
+		AutoScaling *bool `json:"autoScaling,omitempty"`
+		Backup      *bool `json:"backup,omitempty"`
+		Logging     *bool `json:"logging,omitempty"`
+		Monitoring  *bool `json:"monitoring,omitempty"`
+	} `json:"features,omitempty"`
+	Lifecycle           *UpdateClusterDtoLifecycle `json:"lifecycle,omitempty"`
+	Name                *string                    `json:"name,omitempty"`
+	Networking          *NetworkingDto             `json:"networking,omitempty"`
+	NodeCount           *float32                   `json:"nodeCount,omitempty"`
+	NodePool            *NodePoolDto               `json:"nodePool,omitempty"`
+	Resources           *ClusterResourcesDto       `json:"resources,omitempty"`
+	RunnerGroupId       *openapi_types.UUID        `json:"runnerGroupId,omitempty"`
+	ScheduledDeletionAt *string                    `json:"scheduledDeletionAt"`
+	Status              *UpdateClusterDtoStatus    `json:"status,omitempty"`
+	Tags                *map[string]any            `json:"tags,omitempty"`
+}
+
+// UpdateClusterDtoLifecycle defines model for UpdateClusterDto.Lifecycle.
+type UpdateClusterDtoLifecycle string
+
+// UpdateClusterDtoStatus defines model for UpdateClusterDto.Status.
+type UpdateClusterDtoStatus string
+
 // UpdateDnsDto defines model for UpdateDnsDto.
 type UpdateDnsDto struct {
 	Records []DnsRecordDto `json:"records"`
@@ -4315,6 +5147,20 @@ type UpdateRoleDto struct {
 	//
 	// Example: ["projects.create","infrastructure.manage","integrations.view"]
 	Permissions *[]string `json:"permissions,omitempty"`
+}
+
+// UpdateSecretDto defines model for UpdateSecretDto.
+type UpdateSecretDto struct {
+	// ChangeNote Note explaining the change
+	ChangeNote *string `json:"changeNote,omitempty"`
+
+	// Description Updated description
+	Description *string `json:"description,omitempty"`
+
+	// Value New value for the environment variable
+	//
+	// Example: super-secret-value
+	Value *string `json:"value,omitempty"`
 }
 
 // UpdateServiceDto defines model for UpdateServiceDto.
@@ -4589,6 +5435,24 @@ type EnvironmentsControllerFindAllParams struct {
 	ProjectId string `form:"projectId" json:"projectId"`
 }
 
+// InfrastructuresControllerGetClustersParams defines parameters for InfrastructuresControllerGetClusters.
+type InfrastructuresControllerGetClustersParams struct {
+	// OrganizationId Filter by organization ID
+	OrganizationId *string `form:"organizationId,omitempty" json:"organizationId,omitempty"`
+
+	// Status Filter by cluster status
+	Status *string `form:"status,omitempty" json:"status,omitempty"`
+
+	// Provider Filter by cloud provider (aws, gcp, azure)
+	Provider *string `form:"provider,omitempty" json:"provider,omitempty"`
+}
+
+// InfrastructuresControllerDeleteClusterParams defines parameters for InfrastructuresControllerDeleteCluster.
+type InfrastructuresControllerDeleteClusterParams struct {
+	// Forget For a cluster created by the retired legacy runner only: remove the Workshop record without destroying anything
+	Forget *string `form:"forget,omitempty" json:"forget,omitempty"`
+}
+
 // DoraControllerGetOverviewParams defines parameters for DoraControllerGetOverview.
 type DoraControllerGetOverviewParams struct {
 	Days          *DoraControllerGetOverviewParamsDays `form:"days,omitempty" json:"days,omitempty"`
@@ -4606,6 +5470,117 @@ type ProjectsControllerFindAllParams struct {
 
 	// TeamId Filter to projects owned by a specific team
 	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+}
+
+// SecretsControllerListSecretsParams defines parameters for SecretsControllerListSecrets.
+type SecretsControllerListSecretsParams struct {
+	// OrganizationId Organization ID
+	OrganizationId openapi_types.UUID `form:"organizationId" json:"organizationId"`
+
+	// ProjectId Project ID
+	ProjectId openapi_types.UUID `form:"projectId" json:"projectId"`
+
+	// EnvironmentName Environment name
+	EnvironmentName string `form:"environmentName" json:"environmentName"`
+
+	// ServiceName Service name (for service-scoped secrets)
+	ServiceName *string `form:"serviceName,omitempty" json:"serviceName,omitempty"`
+}
+
+// SecretsControllerCreateSecretParams defines parameters for SecretsControllerCreateSecret.
+type SecretsControllerCreateSecretParams struct {
+	// OrganizationId Organization ID
+	OrganizationId openapi_types.UUID `form:"organizationId" json:"organizationId"`
+
+	// ProjectId Project ID
+	ProjectId openapi_types.UUID `form:"projectId" json:"projectId"`
+
+	// EnvironmentName Environment name
+	EnvironmentName string `form:"environmentName" json:"environmentName"`
+
+	// ServiceName Service name (for service-scoped secrets)
+	ServiceName *string `form:"serviceName,omitempty" json:"serviceName,omitempty"`
+}
+
+// SecretsControllerGetDeploymentSecretsParams defines parameters for SecretsControllerGetDeploymentSecrets.
+type SecretsControllerGetDeploymentSecretsParams struct {
+	// EnvironmentId Target environment ID
+	EnvironmentId string `form:"environmentId" json:"environmentId"`
+}
+
+// SecretsControllerDeleteSecretParams defines parameters for SecretsControllerDeleteSecret.
+type SecretsControllerDeleteSecretParams struct {
+	// OrganizationId Organization ID
+	OrganizationId openapi_types.UUID `form:"organizationId" json:"organizationId"`
+
+	// ProjectId Project ID
+	ProjectId openapi_types.UUID `form:"projectId" json:"projectId"`
+
+	// EnvironmentName Environment name
+	EnvironmentName string `form:"environmentName" json:"environmentName"`
+
+	// ServiceName Service name (for service-scoped secrets)
+	ServiceName *string `form:"serviceName,omitempty" json:"serviceName,omitempty"`
+}
+
+// SecretsControllerGetSecretParams defines parameters for SecretsControllerGetSecret.
+type SecretsControllerGetSecretParams struct {
+	// OrganizationId Organization ID
+	OrganizationId openapi_types.UUID `form:"organizationId" json:"organizationId"`
+
+	// ProjectId Project ID
+	ProjectId openapi_types.UUID `form:"projectId" json:"projectId"`
+
+	// EnvironmentName Environment name
+	EnvironmentName string `form:"environmentName" json:"environmentName"`
+
+	// ServiceName Service name (for service-scoped secrets)
+	ServiceName *string `form:"serviceName,omitempty" json:"serviceName,omitempty"`
+}
+
+// SecretsControllerUpdateSecretParams defines parameters for SecretsControllerUpdateSecret.
+type SecretsControllerUpdateSecretParams struct {
+	// OrganizationId Organization ID
+	OrganizationId openapi_types.UUID `form:"organizationId" json:"organizationId"`
+
+	// ProjectId Project ID
+	ProjectId openapi_types.UUID `form:"projectId" json:"projectId"`
+
+	// EnvironmentName Environment name
+	EnvironmentName string `form:"environmentName" json:"environmentName"`
+
+	// ServiceName Service name (for service-scoped secrets)
+	ServiceName *string `form:"serviceName,omitempty" json:"serviceName,omitempty"`
+}
+
+// SecretsControllerGetSecretValueParams defines parameters for SecretsControllerGetSecretValue.
+type SecretsControllerGetSecretValueParams struct {
+	// OrganizationId Organization ID
+	OrganizationId openapi_types.UUID `form:"organizationId" json:"organizationId"`
+
+	// ProjectId Project ID
+	ProjectId openapi_types.UUID `form:"projectId" json:"projectId"`
+
+	// EnvironmentName Environment name
+	EnvironmentName string `form:"environmentName" json:"environmentName"`
+
+	// ServiceName Service name (for service-scoped secrets)
+	ServiceName *string `form:"serviceName,omitempty" json:"serviceName,omitempty"`
+}
+
+// SecretsControllerGetSecretVersionsParams defines parameters for SecretsControllerGetSecretVersions.
+type SecretsControllerGetSecretVersionsParams struct {
+	// OrganizationId Organization ID
+	OrganizationId openapi_types.UUID `form:"organizationId" json:"organizationId"`
+
+	// ProjectId Project ID
+	ProjectId openapi_types.UUID `form:"projectId" json:"projectId"`
+
+	// EnvironmentName Environment name
+	EnvironmentName string `form:"environmentName" json:"environmentName"`
+
+	// ServiceName Service name (for service-scoped secrets)
+	ServiceName *string `form:"serviceName,omitempty" json:"serviceName,omitempty"`
 }
 
 // ServicesControllerFindAllParams defines parameters for ServicesControllerFindAll.
@@ -4667,6 +5642,15 @@ type EnvironmentsControllerCreateJSONRequestBody = CreateEnvironmentDto
 // EnvironmentsControllerUpdateJSONRequestBody defines body for EnvironmentsControllerUpdate for application/json ContentType.
 type EnvironmentsControllerUpdateJSONRequestBody = UpdateEnvironmentDto
 
+// InfrastructuresControllerRegisterLocalClusterJSONRequestBody defines body for InfrastructuresControllerRegisterLocalCluster for application/json ContentType.
+type InfrastructuresControllerRegisterLocalClusterJSONRequestBody = RegisterLocalClusterDto
+
+// InfrastructuresControllerRegisterPrivateClusterJSONRequestBody defines body for InfrastructuresControllerRegisterPrivateCluster for application/json ContentType.
+type InfrastructuresControllerRegisterPrivateClusterJSONRequestBody = RegisterPrivateClusterDto
+
+// InfrastructuresControllerUpdateClusterJSONRequestBody defines body for InfrastructuresControllerUpdateCluster for application/json ContentType.
+type InfrastructuresControllerUpdateClusterJSONRequestBody = UpdateClusterDto
+
 // OrganizationsControllerCreateJSONRequestBody defines body for OrganizationsControllerCreate for application/json ContentType.
 type OrganizationsControllerCreateJSONRequestBody = CreateOrganizationDto
 
@@ -4708,6 +5692,12 @@ type ProjectsControllerCloneJSONRequestBody = CloneProjectDto
 
 // ProjectsControllerAssignTeamJSONRequestBody defines body for ProjectsControllerAssignTeam for application/json ContentType.
 type ProjectsControllerAssignTeamJSONRequestBody = AssignProjectTeamDto
+
+// SecretsControllerCreateSecretJSONRequestBody defines body for SecretsControllerCreateSecret for application/json ContentType.
+type SecretsControllerCreateSecretJSONRequestBody = CreateSecretDto
+
+// SecretsControllerUpdateSecretJSONRequestBody defines body for SecretsControllerUpdateSecret for application/json ContentType.
+type SecretsControllerUpdateSecretJSONRequestBody = UpdateSecretDto
 
 // ServicesControllerCreateJSONRequestBody defines body for ServicesControllerCreate for application/json ContentType.
 type ServicesControllerCreateJSONRequestBody = CreateServiceDto
@@ -5047,6 +6037,77 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /api/v1/environments/{id} (the `EnvironmentsControllerUpdate` operationId).
 	EnvironmentsControllerUpdate(ctx context.Context, id string, body EnvironmentsControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InfrastructuresControllerGetClusters Get all clusters
+	//
+	// Retrieves a list of Kubernetes clusters with optional filtering by organization, status, and provider.
+	//
+	// Corresponds with GET /api/v1/infrastructures/clusters (the `InfrastructuresControllerGetClusters` operationId).
+	InfrastructuresControllerGetClusters(ctx context.Context, params *InfrastructuresControllerGetClustersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InfrastructuresControllerRegisterLocalClusterWithBody Register a local Kubernetes cluster (kind)
+	//
+	// Registers an existing kind cluster running on the local machine with the platform. Credentials are stored directly — no cloud provisioning required.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/infrastructures/clusters/register-local (the `InfrastructuresControllerRegisterLocalCluster` operationId).
+	InfrastructuresControllerRegisterLocalClusterWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InfrastructuresControllerRegisterLocalCluster Register a local Kubernetes cluster (kind)
+	//
+	// Registers an existing kind cluster running on the local machine with the platform. Credentials are stored directly — no cloud provisioning required.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/infrastructures/clusters/register-local (the `InfrastructuresControllerRegisterLocalCluster` operationId).
+	InfrastructuresControllerRegisterLocalCluster(ctx context.Context, body InfrastructuresControllerRegisterLocalClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InfrastructuresControllerRegisterPrivateClusterWithBody Register a private cluster reachable only over the VPN
+	//
+	// Registers a cluster that has no publicly reachable API server. No endpoint or certificates are stored; credentials arrive separately once a VPN connector is installed. Add-on bootstrapping is deferred until the tunnel is up — call POST clusters/:id/bootstrap afterwards.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/infrastructures/clusters/register-private (the `InfrastructuresControllerRegisterPrivateCluster` operationId).
+	InfrastructuresControllerRegisterPrivateClusterWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InfrastructuresControllerRegisterPrivateCluster Register a private cluster reachable only over the VPN
+	//
+	// Registers a cluster that has no publicly reachable API server. No endpoint or certificates are stored; credentials arrive separately once a VPN connector is installed. Add-on bootstrapping is deferred until the tunnel is up — call POST clusters/:id/bootstrap afterwards.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/infrastructures/clusters/register-private (the `InfrastructuresControllerRegisterPrivateCluster` operationId).
+	InfrastructuresControllerRegisterPrivateCluster(ctx context.Context, body InfrastructuresControllerRegisterPrivateClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InfrastructuresControllerDeleteCluster Delete cluster by ID
+	//
+	// Deletes a specific Kubernetes cluster.
+	//
+	// Corresponds with DELETE /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerDeleteCluster` operationId).
+	InfrastructuresControllerDeleteCluster(ctx context.Context, id string, params *InfrastructuresControllerDeleteClusterParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InfrastructuresControllerGetCluster Get cluster by ID
+	//
+	// Retrieves detailed information about a specific Kubernetes cluster including its executions.
+	//
+	// Corresponds with GET /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerGetCluster` operationId).
+	InfrastructuresControllerGetCluster(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InfrastructuresControllerUpdateClusterWithBody Update cluster (including lifecycle and scheduled deletion)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerUpdateCluster` operationId).
+	InfrastructuresControllerUpdateClusterWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InfrastructuresControllerUpdateCluster Update cluster (including lifecycle and scheduled deletion)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerUpdateCluster` operationId).
+	InfrastructuresControllerUpdateCluster(ctx context.Context, id string, body InfrastructuresControllerUpdateClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OrganizationsControllerFindAll Get all organizations
 	//
@@ -5406,6 +6467,64 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /api/v1/projects/{id}/team (the `ProjectsControllerAssignTeam` operationId).
 	ProjectsControllerAssignTeam(ctx context.Context, id string, body ProjectsControllerAssignTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecretsControllerListSecrets List all secrets for a scope
+	//
+	// Corresponds with GET /api/v1/secrets (the `SecretsControllerListSecrets` operationId).
+	SecretsControllerListSecrets(ctx context.Context, params *SecretsControllerListSecretsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecretsControllerCreateSecretWithBody Create a new secret
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/secrets (the `SecretsControllerCreateSecret` operationId).
+	SecretsControllerCreateSecretWithBody(ctx context.Context, params *SecretsControllerCreateSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecretsControllerCreateSecret Create a new secret
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/secrets (the `SecretsControllerCreateSecret` operationId).
+	SecretsControllerCreateSecret(ctx context.Context, params *SecretsControllerCreateSecretParams, body SecretsControllerCreateSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecretsControllerGetDeploymentSecrets Get secrets available for a service deployment
+	//
+	// Corresponds with GET /api/v1/secrets/deployment/{serviceId} (the `SecretsControllerGetDeploymentSecrets` operationId).
+	SecretsControllerGetDeploymentSecrets(ctx context.Context, serviceId string, params *SecretsControllerGetDeploymentSecretsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecretsControllerDeleteSecret Delete a secret
+	//
+	// Corresponds with DELETE /api/v1/secrets/{name} (the `SecretsControllerDeleteSecret` operationId).
+	SecretsControllerDeleteSecret(ctx context.Context, name string, params *SecretsControllerDeleteSecretParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecretsControllerGetSecret Get a secret (value masked)
+	//
+	// Corresponds with GET /api/v1/secrets/{name} (the `SecretsControllerGetSecret` operationId).
+	SecretsControllerGetSecret(ctx context.Context, name string, params *SecretsControllerGetSecretParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecretsControllerUpdateSecretWithBody Update a secret
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/v1/secrets/{name} (the `SecretsControllerUpdateSecret` operationId).
+	SecretsControllerUpdateSecretWithBody(ctx context.Context, name string, params *SecretsControllerUpdateSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecretsControllerUpdateSecret Update a secret
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/v1/secrets/{name} (the `SecretsControllerUpdateSecret` operationId).
+	SecretsControllerUpdateSecret(ctx context.Context, name string, params *SecretsControllerUpdateSecretParams, body SecretsControllerUpdateSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecretsControllerGetSecretValue Get secret value (requires elevated permissions)
+	//
+	// Corresponds with GET /api/v1/secrets/{name}/value (the `SecretsControllerGetSecretValue` operationId).
+	SecretsControllerGetSecretValue(ctx context.Context, name string, params *SecretsControllerGetSecretValueParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SecretsControllerGetSecretVersions Get secret version history
+	//
+	// Corresponds with GET /api/v1/secrets/{name}/versions (the `SecretsControllerGetSecretVersions` operationId).
+	SecretsControllerGetSecretVersions(ctx context.Context, name string, params *SecretsControllerGetSecretVersionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ServicesControllerFindAll Get all services
 	//
@@ -6419,6 +7538,167 @@ func (c *Client) EnvironmentsControllerUpdate(ctx context.Context, id string, bo
 	return c.Client.Do(req)
 }
 
+// InfrastructuresControllerGetClusters Get all clusters
+//
+// Retrieves a list of Kubernetes clusters with optional filtering by organization, status, and provider.
+//
+// Corresponds with GET /api/v1/infrastructures/clusters (the `InfrastructuresControllerGetClusters` operationId).
+func (c *Client) InfrastructuresControllerGetClusters(ctx context.Context, params *InfrastructuresControllerGetClustersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInfrastructuresControllerGetClustersRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// InfrastructuresControllerRegisterLocalClusterWithBody Register a local Kubernetes cluster (kind)
+//
+// Registers an existing kind cluster running on the local machine with the platform. Credentials are stored directly — no cloud provisioning required.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/infrastructures/clusters/register-local (the `InfrastructuresControllerRegisterLocalCluster` operationId).
+func (c *Client) InfrastructuresControllerRegisterLocalClusterWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInfrastructuresControllerRegisterLocalClusterRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// InfrastructuresControllerRegisterLocalCluster Register a local Kubernetes cluster (kind)
+//
+// Registers an existing kind cluster running on the local machine with the platform. Credentials are stored directly — no cloud provisioning required.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/infrastructures/clusters/register-local (the `InfrastructuresControllerRegisterLocalCluster` operationId).
+func (c *Client) InfrastructuresControllerRegisterLocalCluster(ctx context.Context, body InfrastructuresControllerRegisterLocalClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInfrastructuresControllerRegisterLocalClusterRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// InfrastructuresControllerRegisterPrivateClusterWithBody Register a private cluster reachable only over the VPN
+//
+// Registers a cluster that has no publicly reachable API server. No endpoint or certificates are stored; credentials arrive separately once a VPN connector is installed. Add-on bootstrapping is deferred until the tunnel is up — call POST clusters/:id/bootstrap afterwards.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/infrastructures/clusters/register-private (the `InfrastructuresControllerRegisterPrivateCluster` operationId).
+func (c *Client) InfrastructuresControllerRegisterPrivateClusterWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInfrastructuresControllerRegisterPrivateClusterRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// InfrastructuresControllerRegisterPrivateCluster Register a private cluster reachable only over the VPN
+//
+// Registers a cluster that has no publicly reachable API server. No endpoint or certificates are stored; credentials arrive separately once a VPN connector is installed. Add-on bootstrapping is deferred until the tunnel is up — call POST clusters/:id/bootstrap afterwards.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/infrastructures/clusters/register-private (the `InfrastructuresControllerRegisterPrivateCluster` operationId).
+func (c *Client) InfrastructuresControllerRegisterPrivateCluster(ctx context.Context, body InfrastructuresControllerRegisterPrivateClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInfrastructuresControllerRegisterPrivateClusterRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// InfrastructuresControllerDeleteCluster Delete cluster by ID
+//
+// Deletes a specific Kubernetes cluster.
+//
+// Corresponds with DELETE /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerDeleteCluster` operationId).
+func (c *Client) InfrastructuresControllerDeleteCluster(ctx context.Context, id string, params *InfrastructuresControllerDeleteClusterParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInfrastructuresControllerDeleteClusterRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// InfrastructuresControllerGetCluster Get cluster by ID
+//
+// Retrieves detailed information about a specific Kubernetes cluster including its executions.
+//
+// Corresponds with GET /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerGetCluster` operationId).
+func (c *Client) InfrastructuresControllerGetCluster(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInfrastructuresControllerGetClusterRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// InfrastructuresControllerUpdateClusterWithBody Update cluster (including lifecycle and scheduled deletion)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerUpdateCluster` operationId).
+func (c *Client) InfrastructuresControllerUpdateClusterWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInfrastructuresControllerUpdateClusterRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// InfrastructuresControllerUpdateCluster Update cluster (including lifecycle and scheduled deletion)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerUpdateCluster` operationId).
+func (c *Client) InfrastructuresControllerUpdateCluster(ctx context.Context, id string, body InfrastructuresControllerUpdateClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInfrastructuresControllerUpdateClusterRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // OrganizationsControllerFindAll Get all organizations
 //
 // Corresponds with GET /api/v1/organizations (the `OrganizationsControllerFindAll` operationId).
@@ -7358,6 +8638,164 @@ func (c *Client) ProjectsControllerAssignTeamWithBody(ctx context.Context, id st
 // Corresponds with PATCH /api/v1/projects/{id}/team (the `ProjectsControllerAssignTeam` operationId).
 func (c *Client) ProjectsControllerAssignTeam(ctx context.Context, id string, body ProjectsControllerAssignTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProjectsControllerAssignTeamRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SecretsControllerListSecrets List all secrets for a scope
+//
+// Corresponds with GET /api/v1/secrets (the `SecretsControllerListSecrets` operationId).
+func (c *Client) SecretsControllerListSecrets(ctx context.Context, params *SecretsControllerListSecretsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecretsControllerListSecretsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SecretsControllerCreateSecretWithBody Create a new secret
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/secrets (the `SecretsControllerCreateSecret` operationId).
+func (c *Client) SecretsControllerCreateSecretWithBody(ctx context.Context, params *SecretsControllerCreateSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecretsControllerCreateSecretRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SecretsControllerCreateSecret Create a new secret
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/secrets (the `SecretsControllerCreateSecret` operationId).
+func (c *Client) SecretsControllerCreateSecret(ctx context.Context, params *SecretsControllerCreateSecretParams, body SecretsControllerCreateSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecretsControllerCreateSecretRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SecretsControllerGetDeploymentSecrets Get secrets available for a service deployment
+//
+// Corresponds with GET /api/v1/secrets/deployment/{serviceId} (the `SecretsControllerGetDeploymentSecrets` operationId).
+func (c *Client) SecretsControllerGetDeploymentSecrets(ctx context.Context, serviceId string, params *SecretsControllerGetDeploymentSecretsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecretsControllerGetDeploymentSecretsRequest(c.Server, serviceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SecretsControllerDeleteSecret Delete a secret
+//
+// Corresponds with DELETE /api/v1/secrets/{name} (the `SecretsControllerDeleteSecret` operationId).
+func (c *Client) SecretsControllerDeleteSecret(ctx context.Context, name string, params *SecretsControllerDeleteSecretParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecretsControllerDeleteSecretRequest(c.Server, name, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SecretsControllerGetSecret Get a secret (value masked)
+//
+// Corresponds with GET /api/v1/secrets/{name} (the `SecretsControllerGetSecret` operationId).
+func (c *Client) SecretsControllerGetSecret(ctx context.Context, name string, params *SecretsControllerGetSecretParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecretsControllerGetSecretRequest(c.Server, name, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SecretsControllerUpdateSecretWithBody Update a secret
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/v1/secrets/{name} (the `SecretsControllerUpdateSecret` operationId).
+func (c *Client) SecretsControllerUpdateSecretWithBody(ctx context.Context, name string, params *SecretsControllerUpdateSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecretsControllerUpdateSecretRequestWithBody(c.Server, name, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SecretsControllerUpdateSecret Update a secret
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/v1/secrets/{name} (the `SecretsControllerUpdateSecret` operationId).
+func (c *Client) SecretsControllerUpdateSecret(ctx context.Context, name string, params *SecretsControllerUpdateSecretParams, body SecretsControllerUpdateSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecretsControllerUpdateSecretRequest(c.Server, name, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SecretsControllerGetSecretValue Get secret value (requires elevated permissions)
+//
+// Corresponds with GET /api/v1/secrets/{name}/value (the `SecretsControllerGetSecretValue` operationId).
+func (c *Client) SecretsControllerGetSecretValue(ctx context.Context, name string, params *SecretsControllerGetSecretValueParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecretsControllerGetSecretValueRequest(c.Server, name, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SecretsControllerGetSecretVersions Get secret version history
+//
+// Corresponds with GET /api/v1/secrets/{name}/versions (the `SecretsControllerGetSecretVersions` operationId).
+func (c *Client) SecretsControllerGetSecretVersions(ctx context.Context, name string, params *SecretsControllerGetSecretVersionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSecretsControllerGetSecretVersionsRequest(c.Server, name, params)
 	if err != nil {
 		return nil, err
 	}
@@ -9802,6 +11240,306 @@ func NewEnvironmentsControllerUpdateRequestWithBody(server string, id string, co
 	return req, nil
 }
 
+// NewInfrastructuresControllerGetClustersRequest constructs an http.Request for the InfrastructuresControllerGetClusters method
+func NewInfrastructuresControllerGetClustersRequest(server string, params *InfrastructuresControllerGetClustersParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/infrastructures/clusters"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.OrganizationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organizationId", *params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Provider != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "provider", *params.Provider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewInfrastructuresControllerRegisterLocalClusterRequest calls the generic InfrastructuresControllerRegisterLocalCluster builder with application/json body
+func NewInfrastructuresControllerRegisterLocalClusterRequest(server string, body InfrastructuresControllerRegisterLocalClusterJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewInfrastructuresControllerRegisterLocalClusterRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewInfrastructuresControllerRegisterLocalClusterRequestWithBody constructs an http.Request for the InfrastructuresControllerRegisterLocalCluster method, with any body, and a specified content type
+func NewInfrastructuresControllerRegisterLocalClusterRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/infrastructures/clusters/register-local"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewInfrastructuresControllerRegisterPrivateClusterRequest calls the generic InfrastructuresControllerRegisterPrivateCluster builder with application/json body
+func NewInfrastructuresControllerRegisterPrivateClusterRequest(server string, body InfrastructuresControllerRegisterPrivateClusterJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewInfrastructuresControllerRegisterPrivateClusterRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewInfrastructuresControllerRegisterPrivateClusterRequestWithBody constructs an http.Request for the InfrastructuresControllerRegisterPrivateCluster method, with any body, and a specified content type
+func NewInfrastructuresControllerRegisterPrivateClusterRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/infrastructures/clusters/register-private"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewInfrastructuresControllerDeleteClusterRequest constructs an http.Request for the InfrastructuresControllerDeleteCluster method
+func NewInfrastructuresControllerDeleteClusterRequest(server string, id string, params *InfrastructuresControllerDeleteClusterParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/infrastructures/clusters/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Forget != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "forget", *params.Forget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewInfrastructuresControllerGetClusterRequest constructs an http.Request for the InfrastructuresControllerGetCluster method
+func NewInfrastructuresControllerGetClusterRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/infrastructures/clusters/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewInfrastructuresControllerUpdateClusterRequest calls the generic InfrastructuresControllerUpdateCluster builder with application/json body
+func NewInfrastructuresControllerUpdateClusterRequest(server string, id string, body InfrastructuresControllerUpdateClusterJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewInfrastructuresControllerUpdateClusterRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewInfrastructuresControllerUpdateClusterRequestWithBody constructs an http.Request for the InfrastructuresControllerUpdateCluster method, with any body, and a specified content type
+func NewInfrastructuresControllerUpdateClusterRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/infrastructures/clusters/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewOrganizationsControllerFindAllRequest constructs an http.Request for the OrganizationsControllerFindAll method
 func NewOrganizationsControllerFindAllRequest(server string) (*http.Request, error) {
 	var err error
@@ -11631,6 +13369,670 @@ func NewProjectsControllerAssignTeamRequestWithBody(server string, id string, co
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSecretsControllerListSecretsRequest constructs an http.Request for the SecretsControllerListSecrets method
+func NewSecretsControllerListSecretsRequest(server string, params *SecretsControllerListSecretsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/secrets"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organizationId", params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "projectId", params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environmentName", params.EnvironmentName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.ServiceName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "serviceName", *params.ServiceName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSecretsControllerCreateSecretRequest calls the generic SecretsControllerCreateSecret builder with application/json body
+func NewSecretsControllerCreateSecretRequest(server string, params *SecretsControllerCreateSecretParams, body SecretsControllerCreateSecretJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSecretsControllerCreateSecretRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewSecretsControllerCreateSecretRequestWithBody constructs an http.Request for the SecretsControllerCreateSecret method, with any body, and a specified content type
+func NewSecretsControllerCreateSecretRequestWithBody(server string, params *SecretsControllerCreateSecretParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/secrets"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organizationId", params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "projectId", params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environmentName", params.EnvironmentName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.ServiceName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "serviceName", *params.ServiceName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSecretsControllerGetDeploymentSecretsRequest constructs an http.Request for the SecretsControllerGetDeploymentSecrets method
+func NewSecretsControllerGetDeploymentSecretsRequest(server string, serviceId string, params *SecretsControllerGetDeploymentSecretsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "serviceId", serviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/secrets/deployment/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environmentId", params.EnvironmentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSecretsControllerDeleteSecretRequest constructs an http.Request for the SecretsControllerDeleteSecret method
+func NewSecretsControllerDeleteSecretRequest(server string, name string, params *SecretsControllerDeleteSecretParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/secrets/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organizationId", params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "projectId", params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environmentName", params.EnvironmentName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.ServiceName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "serviceName", *params.ServiceName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSecretsControllerGetSecretRequest constructs an http.Request for the SecretsControllerGetSecret method
+func NewSecretsControllerGetSecretRequest(server string, name string, params *SecretsControllerGetSecretParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/secrets/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organizationId", params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "projectId", params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environmentName", params.EnvironmentName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.ServiceName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "serviceName", *params.ServiceName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSecretsControllerUpdateSecretRequest calls the generic SecretsControllerUpdateSecret builder with application/json body
+func NewSecretsControllerUpdateSecretRequest(server string, name string, params *SecretsControllerUpdateSecretParams, body SecretsControllerUpdateSecretJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSecretsControllerUpdateSecretRequestWithBody(server, name, params, "application/json", bodyReader)
+}
+
+// NewSecretsControllerUpdateSecretRequestWithBody constructs an http.Request for the SecretsControllerUpdateSecret method, with any body, and a specified content type
+func NewSecretsControllerUpdateSecretRequestWithBody(server string, name string, params *SecretsControllerUpdateSecretParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/secrets/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organizationId", params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "projectId", params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environmentName", params.EnvironmentName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.ServiceName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "serviceName", *params.ServiceName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSecretsControllerGetSecretValueRequest constructs an http.Request for the SecretsControllerGetSecretValue method
+func NewSecretsControllerGetSecretValueRequest(server string, name string, params *SecretsControllerGetSecretValueParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/secrets/" + pathParam0 + "/value"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organizationId", params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "projectId", params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environmentName", params.EnvironmentName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.ServiceName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "serviceName", *params.ServiceName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSecretsControllerGetSecretVersionsRequest constructs an http.Request for the SecretsControllerGetSecretVersions method
+func NewSecretsControllerGetSecretVersionsRequest(server string, name string, params *SecretsControllerGetSecretVersionsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "name", name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/v1/secrets/" + pathParam0 + "/versions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organizationId", params.OrganizationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "projectId", params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "environmentName", params.EnvironmentName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.ServiceName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "serviceName", *params.ServiceName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -14575,6 +16977,83 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /api/v1/environments/{id} (the `EnvironmentsControllerUpdate` operationId).
 	EnvironmentsControllerUpdateWithResponse(ctx context.Context, id string, body EnvironmentsControllerUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EnvironmentsControllerUpdateResponse, error)
 
+	// InfrastructuresControllerGetClustersWithResponse Get all clusters
+	//
+	// Retrieves a list of Kubernetes clusters with optional filtering by organization, status, and provider.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/infrastructures/clusters (the `InfrastructuresControllerGetClusters` operationId).
+	InfrastructuresControllerGetClustersWithResponse(ctx context.Context, params *InfrastructuresControllerGetClustersParams, reqEditors ...RequestEditorFn) (*InfrastructuresControllerGetClustersResponse, error)
+
+	// InfrastructuresControllerRegisterLocalClusterWithBodyWithResponse Register a local Kubernetes cluster (kind)
+	//
+	// Registers an existing kind cluster running on the local machine with the platform. Credentials are stored directly — no cloud provisioning required.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/infrastructures/clusters/register-local (the `InfrastructuresControllerRegisterLocalCluster` operationId).
+	InfrastructuresControllerRegisterLocalClusterWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InfrastructuresControllerRegisterLocalClusterResponse, error)
+
+	// InfrastructuresControllerRegisterLocalClusterWithResponse Register a local Kubernetes cluster (kind)
+	//
+	// Registers an existing kind cluster running on the local machine with the platform. Credentials are stored directly — no cloud provisioning required.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/infrastructures/clusters/register-local (the `InfrastructuresControllerRegisterLocalCluster` operationId).
+	InfrastructuresControllerRegisterLocalClusterWithResponse(ctx context.Context, body InfrastructuresControllerRegisterLocalClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*InfrastructuresControllerRegisterLocalClusterResponse, error)
+
+	// InfrastructuresControllerRegisterPrivateClusterWithBodyWithResponse Register a private cluster reachable only over the VPN
+	//
+	// Registers a cluster that has no publicly reachable API server. No endpoint or certificates are stored; credentials arrive separately once a VPN connector is installed. Add-on bootstrapping is deferred until the tunnel is up — call POST clusters/:id/bootstrap afterwards.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/infrastructures/clusters/register-private (the `InfrastructuresControllerRegisterPrivateCluster` operationId).
+	InfrastructuresControllerRegisterPrivateClusterWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InfrastructuresControllerRegisterPrivateClusterResponse, error)
+
+	// InfrastructuresControllerRegisterPrivateClusterWithResponse Register a private cluster reachable only over the VPN
+	//
+	// Registers a cluster that has no publicly reachable API server. No endpoint or certificates are stored; credentials arrive separately once a VPN connector is installed. Add-on bootstrapping is deferred until the tunnel is up — call POST clusters/:id/bootstrap afterwards.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/infrastructures/clusters/register-private (the `InfrastructuresControllerRegisterPrivateCluster` operationId).
+	InfrastructuresControllerRegisterPrivateClusterWithResponse(ctx context.Context, body InfrastructuresControllerRegisterPrivateClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*InfrastructuresControllerRegisterPrivateClusterResponse, error)
+
+	// InfrastructuresControllerDeleteClusterWithResponse Delete cluster by ID
+	//
+	// Deletes a specific Kubernetes cluster.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerDeleteCluster` operationId).
+	InfrastructuresControllerDeleteClusterWithResponse(ctx context.Context, id string, params *InfrastructuresControllerDeleteClusterParams, reqEditors ...RequestEditorFn) (*InfrastructuresControllerDeleteClusterResponse, error)
+
+	// InfrastructuresControllerGetClusterWithResponse Get cluster by ID
+	//
+	// Retrieves detailed information about a specific Kubernetes cluster including its executions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerGetCluster` operationId).
+	InfrastructuresControllerGetClusterWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*InfrastructuresControllerGetClusterResponse, error)
+
+	// InfrastructuresControllerUpdateClusterWithBodyWithResponse Update cluster (including lifecycle and scheduled deletion)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerUpdateCluster` operationId).
+	InfrastructuresControllerUpdateClusterWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InfrastructuresControllerUpdateClusterResponse, error)
+
+	// InfrastructuresControllerUpdateClusterWithResponse Update cluster (including lifecycle and scheduled deletion)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerUpdateCluster` operationId).
+	InfrastructuresControllerUpdateClusterWithResponse(ctx context.Context, id string, body InfrastructuresControllerUpdateClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*InfrastructuresControllerUpdateClusterResponse, error)
+
 	// OrganizationsControllerFindAllWithResponse Get all organizations
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -14995,6 +17474,76 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /api/v1/projects/{id}/team (the `ProjectsControllerAssignTeam` operationId).
 	ProjectsControllerAssignTeamWithResponse(ctx context.Context, id string, body ProjectsControllerAssignTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*ProjectsControllerAssignTeamResponse, error)
+
+	// SecretsControllerListSecretsWithResponse List all secrets for a scope
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/secrets (the `SecretsControllerListSecrets` operationId).
+	SecretsControllerListSecretsWithResponse(ctx context.Context, params *SecretsControllerListSecretsParams, reqEditors ...RequestEditorFn) (*SecretsControllerListSecretsResponse, error)
+
+	// SecretsControllerCreateSecretWithBodyWithResponse Create a new secret
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/secrets (the `SecretsControllerCreateSecret` operationId).
+	SecretsControllerCreateSecretWithBodyWithResponse(ctx context.Context, params *SecretsControllerCreateSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecretsControllerCreateSecretResponse, error)
+
+	// SecretsControllerCreateSecretWithResponse Create a new secret
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/secrets (the `SecretsControllerCreateSecret` operationId).
+	SecretsControllerCreateSecretWithResponse(ctx context.Context, params *SecretsControllerCreateSecretParams, body SecretsControllerCreateSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*SecretsControllerCreateSecretResponse, error)
+
+	// SecretsControllerGetDeploymentSecretsWithResponse Get secrets available for a service deployment
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/secrets/deployment/{serviceId} (the `SecretsControllerGetDeploymentSecrets` operationId).
+	SecretsControllerGetDeploymentSecretsWithResponse(ctx context.Context, serviceId string, params *SecretsControllerGetDeploymentSecretsParams, reqEditors ...RequestEditorFn) (*SecretsControllerGetDeploymentSecretsResponse, error)
+
+	// SecretsControllerDeleteSecretWithResponse Delete a secret
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/v1/secrets/{name} (the `SecretsControllerDeleteSecret` operationId).
+	SecretsControllerDeleteSecretWithResponse(ctx context.Context, name string, params *SecretsControllerDeleteSecretParams, reqEditors ...RequestEditorFn) (*SecretsControllerDeleteSecretResponse, error)
+
+	// SecretsControllerGetSecretWithResponse Get a secret (value masked)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/secrets/{name} (the `SecretsControllerGetSecret` operationId).
+	SecretsControllerGetSecretWithResponse(ctx context.Context, name string, params *SecretsControllerGetSecretParams, reqEditors ...RequestEditorFn) (*SecretsControllerGetSecretResponse, error)
+
+	// SecretsControllerUpdateSecretWithBodyWithResponse Update a secret
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/secrets/{name} (the `SecretsControllerUpdateSecret` operationId).
+	SecretsControllerUpdateSecretWithBodyWithResponse(ctx context.Context, name string, params *SecretsControllerUpdateSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecretsControllerUpdateSecretResponse, error)
+
+	// SecretsControllerUpdateSecretWithResponse Update a secret
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/v1/secrets/{name} (the `SecretsControllerUpdateSecret` operationId).
+	SecretsControllerUpdateSecretWithResponse(ctx context.Context, name string, params *SecretsControllerUpdateSecretParams, body SecretsControllerUpdateSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*SecretsControllerUpdateSecretResponse, error)
+
+	// SecretsControllerGetSecretValueWithResponse Get secret value (requires elevated permissions)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/secrets/{name}/value (the `SecretsControllerGetSecretValue` operationId).
+	SecretsControllerGetSecretValueWithResponse(ctx context.Context, name string, params *SecretsControllerGetSecretValueParams, reqEditors ...RequestEditorFn) (*SecretsControllerGetSecretValueResponse, error)
+
+	// SecretsControllerGetSecretVersionsWithResponse Get secret version history
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/secrets/{name}/versions (the `SecretsControllerGetSecretVersions` operationId).
+	SecretsControllerGetSecretVersionsWithResponse(ctx context.Context, name string, params *SecretsControllerGetSecretVersionsParams, reqEditors ...RequestEditorFn) (*SecretsControllerGetSecretVersionsResponse, error)
 
 	// ServicesControllerFindAllWithResponse Get all services
 	//
@@ -16392,6 +18941,245 @@ func (r EnvironmentsControllerUpdateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EnvironmentsControllerUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type InfrastructuresControllerGetClustersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ClusterResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r InfrastructuresControllerGetClustersResponse) GetJSON200() *[]ClusterResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r InfrastructuresControllerGetClustersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r InfrastructuresControllerGetClustersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r InfrastructuresControllerGetClustersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r InfrastructuresControllerGetClustersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type InfrastructuresControllerRegisterLocalClusterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ClusterResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r InfrastructuresControllerRegisterLocalClusterResponse) GetJSON201() *ClusterResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r InfrastructuresControllerRegisterLocalClusterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r InfrastructuresControllerRegisterLocalClusterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r InfrastructuresControllerRegisterLocalClusterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r InfrastructuresControllerRegisterLocalClusterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type InfrastructuresControllerRegisterPrivateClusterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ClusterResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r InfrastructuresControllerRegisterPrivateClusterResponse) GetJSON201() *ClusterResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r InfrastructuresControllerRegisterPrivateClusterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r InfrastructuresControllerRegisterPrivateClusterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r InfrastructuresControllerRegisterPrivateClusterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r InfrastructuresControllerRegisterPrivateClusterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type InfrastructuresControllerDeleteClusterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r InfrastructuresControllerDeleteClusterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r InfrastructuresControllerDeleteClusterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r InfrastructuresControllerDeleteClusterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r InfrastructuresControllerDeleteClusterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type InfrastructuresControllerGetClusterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClusterResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r InfrastructuresControllerGetClusterResponse) GetJSON200() *ClusterResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r InfrastructuresControllerGetClusterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r InfrastructuresControllerGetClusterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r InfrastructuresControllerGetClusterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r InfrastructuresControllerGetClusterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type InfrastructuresControllerUpdateClusterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClusterResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r InfrastructuresControllerUpdateClusterResponse) GetJSON200() *ClusterResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r InfrastructuresControllerUpdateClusterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r InfrastructuresControllerUpdateClusterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r InfrastructuresControllerUpdateClusterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r InfrastructuresControllerUpdateClusterResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -18118,6 +20906,327 @@ func (r ProjectsControllerAssignTeamResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProjectsControllerAssignTeamResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecretsControllerListSecretsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]SecretListItemDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SecretsControllerListSecretsResponse) GetJSON200() *[]SecretListItemDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r SecretsControllerListSecretsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SecretsControllerListSecretsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecretsControllerListSecretsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecretsControllerListSecretsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecretsControllerCreateSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SecretResponseDto
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r SecretsControllerCreateSecretResponse) GetJSON201() *SecretResponseDto {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r SecretsControllerCreateSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SecretsControllerCreateSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecretsControllerCreateSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecretsControllerCreateSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecretsControllerGetDeploymentSecretsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DeploymentSecretsDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SecretsControllerGetDeploymentSecretsResponse) GetJSON200() *DeploymentSecretsDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r SecretsControllerGetDeploymentSecretsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SecretsControllerGetDeploymentSecretsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecretsControllerGetDeploymentSecretsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecretsControllerGetDeploymentSecretsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecretsControllerDeleteSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r SecretsControllerDeleteSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SecretsControllerDeleteSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecretsControllerDeleteSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecretsControllerDeleteSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecretsControllerGetSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SecretResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SecretsControllerGetSecretResponse) GetJSON200() *SecretResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r SecretsControllerGetSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SecretsControllerGetSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecretsControllerGetSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecretsControllerGetSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecretsControllerUpdateSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SecretResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SecretsControllerUpdateSecretResponse) GetJSON200() *SecretResponseDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r SecretsControllerUpdateSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SecretsControllerUpdateSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecretsControllerUpdateSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecretsControllerUpdateSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecretsControllerGetSecretValueResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SecretWithValueDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SecretsControllerGetSecretValueResponse) GetJSON200() *SecretWithValueDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r SecretsControllerGetSecretValueResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SecretsControllerGetSecretValueResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecretsControllerGetSecretValueResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecretsControllerGetSecretValueResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SecretsControllerGetSecretVersionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]SecretVersionDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SecretsControllerGetSecretVersionsResponse) GetJSON200() *[]SecretVersionDto {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r SecretsControllerGetSecretVersionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SecretsControllerGetSecretVersionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SecretsControllerGetSecretVersionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SecretsControllerGetSecretVersionsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -20792,6 +23901,137 @@ func (c *ClientWithResponses) EnvironmentsControllerUpdateWithResponse(ctx conte
 	return ParseEnvironmentsControllerUpdateResponse(rsp)
 }
 
+// InfrastructuresControllerGetClustersWithResponse Get all clusters
+//
+// Retrieves a list of Kubernetes clusters with optional filtering by organization, status, and provider.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/infrastructures/clusters (the `InfrastructuresControllerGetClusters` operationId).
+func (c *ClientWithResponses) InfrastructuresControllerGetClustersWithResponse(ctx context.Context, params *InfrastructuresControllerGetClustersParams, reqEditors ...RequestEditorFn) (*InfrastructuresControllerGetClustersResponse, error) {
+	rsp, err := c.InfrastructuresControllerGetClusters(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInfrastructuresControllerGetClustersResponse(rsp)
+}
+
+// InfrastructuresControllerRegisterLocalClusterWithBodyWithResponse Register a local Kubernetes cluster (kind)
+//
+// Registers an existing kind cluster running on the local machine with the platform. Credentials are stored directly — no cloud provisioning required.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/infrastructures/clusters/register-local (the `InfrastructuresControllerRegisterLocalCluster` operationId).
+func (c *ClientWithResponses) InfrastructuresControllerRegisterLocalClusterWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InfrastructuresControllerRegisterLocalClusterResponse, error) {
+	rsp, err := c.InfrastructuresControllerRegisterLocalClusterWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInfrastructuresControllerRegisterLocalClusterResponse(rsp)
+}
+
+// InfrastructuresControllerRegisterLocalClusterWithResponse Register a local Kubernetes cluster (kind)
+//
+// Registers an existing kind cluster running on the local machine with the platform. Credentials are stored directly — no cloud provisioning required.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/infrastructures/clusters/register-local (the `InfrastructuresControllerRegisterLocalCluster` operationId).
+func (c *ClientWithResponses) InfrastructuresControllerRegisterLocalClusterWithResponse(ctx context.Context, body InfrastructuresControllerRegisterLocalClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*InfrastructuresControllerRegisterLocalClusterResponse, error) {
+	rsp, err := c.InfrastructuresControllerRegisterLocalCluster(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInfrastructuresControllerRegisterLocalClusterResponse(rsp)
+}
+
+// InfrastructuresControllerRegisterPrivateClusterWithBodyWithResponse Register a private cluster reachable only over the VPN
+//
+// Registers a cluster that has no publicly reachable API server. No endpoint or certificates are stored; credentials arrive separately once a VPN connector is installed. Add-on bootstrapping is deferred until the tunnel is up — call POST clusters/:id/bootstrap afterwards.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/infrastructures/clusters/register-private (the `InfrastructuresControllerRegisterPrivateCluster` operationId).
+func (c *ClientWithResponses) InfrastructuresControllerRegisterPrivateClusterWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InfrastructuresControllerRegisterPrivateClusterResponse, error) {
+	rsp, err := c.InfrastructuresControllerRegisterPrivateClusterWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInfrastructuresControllerRegisterPrivateClusterResponse(rsp)
+}
+
+// InfrastructuresControllerRegisterPrivateClusterWithResponse Register a private cluster reachable only over the VPN
+//
+// Registers a cluster that has no publicly reachable API server. No endpoint or certificates are stored; credentials arrive separately once a VPN connector is installed. Add-on bootstrapping is deferred until the tunnel is up — call POST clusters/:id/bootstrap afterwards.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/infrastructures/clusters/register-private (the `InfrastructuresControllerRegisterPrivateCluster` operationId).
+func (c *ClientWithResponses) InfrastructuresControllerRegisterPrivateClusterWithResponse(ctx context.Context, body InfrastructuresControllerRegisterPrivateClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*InfrastructuresControllerRegisterPrivateClusterResponse, error) {
+	rsp, err := c.InfrastructuresControllerRegisterPrivateCluster(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInfrastructuresControllerRegisterPrivateClusterResponse(rsp)
+}
+
+// InfrastructuresControllerDeleteClusterWithResponse Delete cluster by ID
+//
+// Deletes a specific Kubernetes cluster.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerDeleteCluster` operationId).
+func (c *ClientWithResponses) InfrastructuresControllerDeleteClusterWithResponse(ctx context.Context, id string, params *InfrastructuresControllerDeleteClusterParams, reqEditors ...RequestEditorFn) (*InfrastructuresControllerDeleteClusterResponse, error) {
+	rsp, err := c.InfrastructuresControllerDeleteCluster(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInfrastructuresControllerDeleteClusterResponse(rsp)
+}
+
+// InfrastructuresControllerGetClusterWithResponse Get cluster by ID
+//
+// Retrieves detailed information about a specific Kubernetes cluster including its executions.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerGetCluster` operationId).
+func (c *ClientWithResponses) InfrastructuresControllerGetClusterWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*InfrastructuresControllerGetClusterResponse, error) {
+	rsp, err := c.InfrastructuresControllerGetCluster(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInfrastructuresControllerGetClusterResponse(rsp)
+}
+
+// InfrastructuresControllerUpdateClusterWithBodyWithResponse Update cluster (including lifecycle and scheduled deletion)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerUpdateCluster` operationId).
+func (c *ClientWithResponses) InfrastructuresControllerUpdateClusterWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InfrastructuresControllerUpdateClusterResponse, error) {
+	rsp, err := c.InfrastructuresControllerUpdateClusterWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInfrastructuresControllerUpdateClusterResponse(rsp)
+}
+
+// InfrastructuresControllerUpdateClusterWithResponse Update cluster (including lifecycle and scheduled deletion)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/infrastructures/clusters/{id} (the `InfrastructuresControllerUpdateCluster` operationId).
+func (c *ClientWithResponses) InfrastructuresControllerUpdateClusterWithResponse(ctx context.Context, id string, body InfrastructuresControllerUpdateClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*InfrastructuresControllerUpdateClusterResponse, error) {
+	rsp, err := c.InfrastructuresControllerUpdateCluster(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInfrastructuresControllerUpdateClusterResponse(rsp)
+}
+
 // OrganizationsControllerFindAllWithResponse Get all organizations
 //
 // Returns a wrapper object for the known response body format(s).
@@ -21565,6 +24805,136 @@ func (c *ClientWithResponses) ProjectsControllerAssignTeamWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseProjectsControllerAssignTeamResponse(rsp)
+}
+
+// SecretsControllerListSecretsWithResponse List all secrets for a scope
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/secrets (the `SecretsControllerListSecrets` operationId).
+func (c *ClientWithResponses) SecretsControllerListSecretsWithResponse(ctx context.Context, params *SecretsControllerListSecretsParams, reqEditors ...RequestEditorFn) (*SecretsControllerListSecretsResponse, error) {
+	rsp, err := c.SecretsControllerListSecrets(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecretsControllerListSecretsResponse(rsp)
+}
+
+// SecretsControllerCreateSecretWithBodyWithResponse Create a new secret
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/secrets (the `SecretsControllerCreateSecret` operationId).
+func (c *ClientWithResponses) SecretsControllerCreateSecretWithBodyWithResponse(ctx context.Context, params *SecretsControllerCreateSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecretsControllerCreateSecretResponse, error) {
+	rsp, err := c.SecretsControllerCreateSecretWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecretsControllerCreateSecretResponse(rsp)
+}
+
+// SecretsControllerCreateSecretWithResponse Create a new secret
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/secrets (the `SecretsControllerCreateSecret` operationId).
+func (c *ClientWithResponses) SecretsControllerCreateSecretWithResponse(ctx context.Context, params *SecretsControllerCreateSecretParams, body SecretsControllerCreateSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*SecretsControllerCreateSecretResponse, error) {
+	rsp, err := c.SecretsControllerCreateSecret(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecretsControllerCreateSecretResponse(rsp)
+}
+
+// SecretsControllerGetDeploymentSecretsWithResponse Get secrets available for a service deployment
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/secrets/deployment/{serviceId} (the `SecretsControllerGetDeploymentSecrets` operationId).
+func (c *ClientWithResponses) SecretsControllerGetDeploymentSecretsWithResponse(ctx context.Context, serviceId string, params *SecretsControllerGetDeploymentSecretsParams, reqEditors ...RequestEditorFn) (*SecretsControllerGetDeploymentSecretsResponse, error) {
+	rsp, err := c.SecretsControllerGetDeploymentSecrets(ctx, serviceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecretsControllerGetDeploymentSecretsResponse(rsp)
+}
+
+// SecretsControllerDeleteSecretWithResponse Delete a secret
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/v1/secrets/{name} (the `SecretsControllerDeleteSecret` operationId).
+func (c *ClientWithResponses) SecretsControllerDeleteSecretWithResponse(ctx context.Context, name string, params *SecretsControllerDeleteSecretParams, reqEditors ...RequestEditorFn) (*SecretsControllerDeleteSecretResponse, error) {
+	rsp, err := c.SecretsControllerDeleteSecret(ctx, name, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecretsControllerDeleteSecretResponse(rsp)
+}
+
+// SecretsControllerGetSecretWithResponse Get a secret (value masked)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/secrets/{name} (the `SecretsControllerGetSecret` operationId).
+func (c *ClientWithResponses) SecretsControllerGetSecretWithResponse(ctx context.Context, name string, params *SecretsControllerGetSecretParams, reqEditors ...RequestEditorFn) (*SecretsControllerGetSecretResponse, error) {
+	rsp, err := c.SecretsControllerGetSecret(ctx, name, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecretsControllerGetSecretResponse(rsp)
+}
+
+// SecretsControllerUpdateSecretWithBodyWithResponse Update a secret
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/secrets/{name} (the `SecretsControllerUpdateSecret` operationId).
+func (c *ClientWithResponses) SecretsControllerUpdateSecretWithBodyWithResponse(ctx context.Context, name string, params *SecretsControllerUpdateSecretParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SecretsControllerUpdateSecretResponse, error) {
+	rsp, err := c.SecretsControllerUpdateSecretWithBody(ctx, name, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecretsControllerUpdateSecretResponse(rsp)
+}
+
+// SecretsControllerUpdateSecretWithResponse Update a secret
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/v1/secrets/{name} (the `SecretsControllerUpdateSecret` operationId).
+func (c *ClientWithResponses) SecretsControllerUpdateSecretWithResponse(ctx context.Context, name string, params *SecretsControllerUpdateSecretParams, body SecretsControllerUpdateSecretJSONRequestBody, reqEditors ...RequestEditorFn) (*SecretsControllerUpdateSecretResponse, error) {
+	rsp, err := c.SecretsControllerUpdateSecret(ctx, name, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecretsControllerUpdateSecretResponse(rsp)
+}
+
+// SecretsControllerGetSecretValueWithResponse Get secret value (requires elevated permissions)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/secrets/{name}/value (the `SecretsControllerGetSecretValue` operationId).
+func (c *ClientWithResponses) SecretsControllerGetSecretValueWithResponse(ctx context.Context, name string, params *SecretsControllerGetSecretValueParams, reqEditors ...RequestEditorFn) (*SecretsControllerGetSecretValueResponse, error) {
+	rsp, err := c.SecretsControllerGetSecretValue(ctx, name, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecretsControllerGetSecretValueResponse(rsp)
+}
+
+// SecretsControllerGetSecretVersionsWithResponse Get secret version history
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/secrets/{name}/versions (the `SecretsControllerGetSecretVersions` operationId).
+func (c *ClientWithResponses) SecretsControllerGetSecretVersionsWithResponse(ctx context.Context, name string, params *SecretsControllerGetSecretVersionsParams, reqEditors ...RequestEditorFn) (*SecretsControllerGetSecretVersionsResponse, error) {
+	rsp, err := c.SecretsControllerGetSecretVersions(ctx, name, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSecretsControllerGetSecretVersionsResponse(rsp)
 }
 
 // ServicesControllerFindAllWithResponse Get all services
@@ -23184,6 +26554,161 @@ func ParseEnvironmentsControllerUpdateResponse(rsp *http.Response) (*Environment
 	return response, nil
 }
 
+// ParseInfrastructuresControllerGetClustersResponse parses an HTTP response from a InfrastructuresControllerGetClustersWithResponse call
+func ParseInfrastructuresControllerGetClustersResponse(rsp *http.Response) (*InfrastructuresControllerGetClustersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &InfrastructuresControllerGetClustersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ClusterResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseInfrastructuresControllerRegisterLocalClusterResponse parses an HTTP response from a InfrastructuresControllerRegisterLocalClusterWithResponse call
+func ParseInfrastructuresControllerRegisterLocalClusterResponse(rsp *http.Response) (*InfrastructuresControllerRegisterLocalClusterResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &InfrastructuresControllerRegisterLocalClusterResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ClusterResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseInfrastructuresControllerRegisterPrivateClusterResponse parses an HTTP response from a InfrastructuresControllerRegisterPrivateClusterWithResponse call
+func ParseInfrastructuresControllerRegisterPrivateClusterResponse(rsp *http.Response) (*InfrastructuresControllerRegisterPrivateClusterResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &InfrastructuresControllerRegisterPrivateClusterResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ClusterResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseInfrastructuresControllerDeleteClusterResponse parses an HTTP response from a InfrastructuresControllerDeleteClusterWithResponse call
+func ParseInfrastructuresControllerDeleteClusterResponse(rsp *http.Response) (*InfrastructuresControllerDeleteClusterResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &InfrastructuresControllerDeleteClusterResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseInfrastructuresControllerGetClusterResponse parses an HTTP response from a InfrastructuresControllerGetClusterWithResponse call
+func ParseInfrastructuresControllerGetClusterResponse(rsp *http.Response) (*InfrastructuresControllerGetClusterResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &InfrastructuresControllerGetClusterResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClusterResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseInfrastructuresControllerUpdateClusterResponse parses an HTTP response from a InfrastructuresControllerUpdateClusterWithResponse call
+func ParseInfrastructuresControllerUpdateClusterResponse(rsp *http.Response) (*InfrastructuresControllerUpdateClusterResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &InfrastructuresControllerUpdateClusterResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClusterResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
 // ParseOrganizationsControllerFindAllResponse parses an HTTP response from a OrganizationsControllerFindAllWithResponse call
 func ParseOrganizationsControllerFindAllResponse(rsp *http.Response) (*OrganizationsControllerFindAllResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -24212,6 +27737,225 @@ func ParseProjectsControllerAssignTeamResponse(rsp *http.Response) (*ProjectsCon
 	response := &ProjectsControllerAssignTeamResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseSecretsControllerListSecretsResponse parses an HTTP response from a SecretsControllerListSecretsWithResponse call
+func ParseSecretsControllerListSecretsResponse(rsp *http.Response) (*SecretsControllerListSecretsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecretsControllerListSecretsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []SecretListItemDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSecretsControllerCreateSecretResponse parses an HTTP response from a SecretsControllerCreateSecretWithResponse call
+func ParseSecretsControllerCreateSecretResponse(rsp *http.Response) (*SecretsControllerCreateSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecretsControllerCreateSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SecretResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseSecretsControllerGetDeploymentSecretsResponse parses an HTTP response from a SecretsControllerGetDeploymentSecretsWithResponse call
+func ParseSecretsControllerGetDeploymentSecretsResponse(rsp *http.Response) (*SecretsControllerGetDeploymentSecretsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecretsControllerGetDeploymentSecretsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DeploymentSecretsDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSecretsControllerDeleteSecretResponse parses an HTTP response from a SecretsControllerDeleteSecretWithResponse call
+func ParseSecretsControllerDeleteSecretResponse(rsp *http.Response) (*SecretsControllerDeleteSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecretsControllerDeleteSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseSecretsControllerGetSecretResponse parses an HTTP response from a SecretsControllerGetSecretWithResponse call
+func ParseSecretsControllerGetSecretResponse(rsp *http.Response) (*SecretsControllerGetSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecretsControllerGetSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SecretResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseSecretsControllerUpdateSecretResponse parses an HTTP response from a SecretsControllerUpdateSecretWithResponse call
+func ParseSecretsControllerUpdateSecretResponse(rsp *http.Response) (*SecretsControllerUpdateSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecretsControllerUpdateSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SecretResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseSecretsControllerGetSecretValueResponse parses an HTTP response from a SecretsControllerGetSecretValueWithResponse call
+func ParseSecretsControllerGetSecretValueResponse(rsp *http.Response) (*SecretsControllerGetSecretValueResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecretsControllerGetSecretValueResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SecretWithValueDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseSecretsControllerGetSecretVersionsResponse parses an HTTP response from a SecretsControllerGetSecretVersionsWithResponse call
+func ParseSecretsControllerGetSecretVersionsResponse(rsp *http.Response) (*SecretsControllerGetSecretVersionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SecretsControllerGetSecretVersionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []SecretVersionDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
 	}
 
 	return response, nil

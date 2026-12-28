@@ -121,11 +121,16 @@ func (p *WorkshopProvider) Resources(_ context.Context) []func() resource.Resour
 		NewTeamResource,
 		NewTeamMemberResource,
 		NewRoleResource,
+		NewClusterResource,
 	}
 }
 
 func (p *WorkshopProvider) DataSources(_ context.Context) []func() datasource.DataSource {
-	return []func() datasource.DataSource{}
+	return []func() datasource.DataSource{
+		NewOrganizationDataSource,
+		NewProjectDataSource,
+		NewSecretDataSource,
+	}
 }
 
 func New(version string) func() provider.Provider {

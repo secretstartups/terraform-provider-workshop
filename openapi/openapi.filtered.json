@@ -5219,6 +5219,864 @@
           "api-tokens"
         ]
       }
+    },
+    "/api/v1/infrastructures/clusters": {
+      "get": {
+        "description": "Retrieves a list of Kubernetes clusters with optional filtering by organization, status, and provider.",
+        "operationId": "InfrastructuresController_getClusters",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Filter by cluster status",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "provider",
+            "required": false,
+            "in": "query",
+            "description": "Filter by cloud provider (aws, gcp, azure)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of clusters retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ClusterResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all clusters",
+        "tags": [
+          "Infrastructure"
+        ]
+      }
+    },
+    "/api/v1/infrastructures/clusters/register-local": {
+      "post": {
+        "description": "Registers an existing kind cluster running on the local machine with the platform. Credentials are stored directly — no cloud provisioning required.",
+        "operationId": "InfrastructuresController_registerLocalCluster",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterLocalClusterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Local cluster registered successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClusterResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid cluster credentials or validation errors"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Register a local Kubernetes cluster (kind)",
+        "tags": [
+          "Infrastructure"
+        ]
+      }
+    },
+    "/api/v1/infrastructures/clusters/register-private": {
+      "post": {
+        "description": "Registers a cluster that has no publicly reachable API server. No endpoint or certificates are stored; credentials arrive separately once a VPN connector is installed. Add-on bootstrapping is deferred until the tunnel is up — call POST clusters/:id/bootstrap afterwards.",
+        "operationId": "InfrastructuresController_registerPrivateCluster",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterPrivateClusterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Private cluster registered successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClusterResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Register a private cluster reachable only over the VPN",
+        "tags": [
+          "Infrastructure"
+        ]
+      }
+    },
+    "/api/v1/infrastructures/clusters/{id}": {
+      "get": {
+        "description": "Retrieves detailed information about a specific Kubernetes cluster including its executions.",
+        "operationId": "InfrastructuresController_getCluster",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Cluster UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cluster details retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClusterResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Cluster not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get cluster by ID",
+        "tags": [
+          "Infrastructure"
+        ]
+      },
+      "patch": {
+        "operationId": "InfrastructuresController_updateCluster",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Cluster UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateClusterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cluster updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClusterResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Cluster not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update cluster (including lifecycle and scheduled deletion)",
+        "tags": [
+          "Infrastructure"
+        ]
+      },
+      "delete": {
+        "description": "Deletes a specific Kubernetes cluster.",
+        "operationId": "InfrastructuresController_deleteCluster",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Cluster UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "forget",
+            "required": false,
+            "in": "query",
+            "description": "For a cluster created by the retired legacy runner only: remove the Workshop record without destroying anything",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Cluster deleted successfully"
+          },
+          "404": {
+            "description": "Cluster not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete cluster by ID",
+        "tags": [
+          "Infrastructure"
+        ]
+      }
+    },
+    "/api/v1/secrets": {
+      "post": {
+        "operationId": "SecretsController_createSecret",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "query",
+            "description": "Organization ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "query",
+            "description": "Project ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentName",
+            "required": true,
+            "in": "query",
+            "description": "Environment name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "serviceName",
+            "required": false,
+            "in": "query",
+            "description": "Service name (for service-scoped secrets)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSecretDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Secret created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecretResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or secret already exists"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new secret",
+        "tags": [
+          "Secrets"
+        ]
+      },
+      "get": {
+        "operationId": "SecretsController_listSecrets",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "query",
+            "description": "Organization ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "query",
+            "description": "Project ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentName",
+            "required": true,
+            "in": "query",
+            "description": "Environment name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "serviceName",
+            "required": false,
+            "in": "query",
+            "description": "Service name (for service-scoped secrets)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of secrets (values masked)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SecretListItemDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List all secrets for a scope",
+        "tags": [
+          "Secrets"
+        ]
+      }
+    },
+    "/api/v1/secrets/deployment/{serviceId}": {
+      "get": {
+        "operationId": "SecretsController_getDeploymentSecrets",
+        "parameters": [
+          {
+            "name": "serviceId",
+            "required": true,
+            "in": "path",
+            "description": "Service ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentId",
+            "required": true,
+            "in": "query",
+            "description": "Target environment ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deployment secrets info",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeploymentSecretsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get secrets available for a service deployment",
+        "tags": [
+          "Secrets"
+        ]
+      }
+    },
+    "/api/v1/secrets/{name}": {
+      "get": {
+        "operationId": "SecretsController_getSecret",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "description": "Secret name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "query",
+            "description": "Organization ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "query",
+            "description": "Project ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentName",
+            "required": true,
+            "in": "query",
+            "description": "Environment name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "serviceName",
+            "required": false,
+            "in": "query",
+            "description": "Service name (for service-scoped secrets)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Secret details (value masked)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecretResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Secret not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a secret (value masked)",
+        "tags": [
+          "Secrets"
+        ]
+      },
+      "patch": {
+        "operationId": "SecretsController_updateSecret",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "description": "Secret name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "query",
+            "description": "Organization ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "query",
+            "description": "Project ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentName",
+            "required": true,
+            "in": "query",
+            "description": "Environment name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "serviceName",
+            "required": false,
+            "in": "query",
+            "description": "Service name (for service-scoped secrets)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSecretDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Secret updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecretResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Secret not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a secret",
+        "tags": [
+          "Secrets"
+        ]
+      },
+      "delete": {
+        "operationId": "SecretsController_deleteSecret",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "description": "Secret name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "query",
+            "description": "Organization ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "query",
+            "description": "Project ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentName",
+            "required": true,
+            "in": "query",
+            "description": "Environment name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "serviceName",
+            "required": false,
+            "in": "query",
+            "description": "Service name (for service-scoped secrets)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Secret deleted successfully"
+          },
+          "404": {
+            "description": "Secret not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete a secret",
+        "tags": [
+          "Secrets"
+        ]
+      }
+    },
+    "/api/v1/secrets/{name}/value": {
+      "get": {
+        "operationId": "SecretsController_getSecretValue",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "description": "Secret name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "query",
+            "description": "Organization ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "query",
+            "description": "Project ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentName",
+            "required": true,
+            "in": "query",
+            "description": "Environment name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "serviceName",
+            "required": false,
+            "in": "query",
+            "description": "Service name (for service-scoped secrets)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Secret with actual value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecretWithValueDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Secret not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get secret value (requires elevated permissions)",
+        "tags": [
+          "Secrets"
+        ]
+      }
+    },
+    "/api/v1/secrets/{name}/versions": {
+      "get": {
+        "operationId": "SecretsController_getSecretVersions",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "description": "Secret name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "query",
+            "description": "Organization ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "query",
+            "description": "Project ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "environmentName",
+            "required": true,
+            "in": "query",
+            "description": "Environment name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "serviceName",
+            "required": false,
+            "in": "query",
+            "description": "Service name (for service-scoped secrets)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Secret version history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SecretVersionDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Secret not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get secret version history",
+        "tags": [
+          "Secrets"
+        ]
+      }
     }
   },
   "components": {
@@ -10904,6 +11762,947 @@
           "key",
           "label",
           "description"
+        ]
+      },
+      "ClusterResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "provider": {
+            "enum": [
+              "aws",
+              "gcp",
+              "azure",
+              "digitalocean",
+              "local",
+              "other",
+              "self_managed"
+            ],
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending_approval",
+              "creating",
+              "running",
+              "stopped",
+              "stopping",
+              "starting",
+              "error",
+              "deleting"
+            ],
+            "type": "string"
+          },
+          "connectivity": {
+            "$ref": "#/components/schemas/ClusterConnectivityDto"
+          },
+          "deploymentMode": {
+            "enum": [
+              "managed",
+              "iac"
+            ],
+            "type": "string"
+          },
+          "kubernetesVersion": {
+            "type": "string"
+          },
+          "nodeCount": {
+            "type": "number"
+          },
+          "instanceType": {
+            "type": "string"
+          },
+          "nodePool": {
+            "$ref": "#/components/schemas/NodePoolDto"
+          },
+          "networking": {
+            "$ref": "#/components/schemas/NetworkingDto"
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "autoScaling": {
+                "type": "boolean"
+              },
+              "monitoring": {
+                "type": "boolean"
+              },
+              "logging": {
+                "type": "boolean"
+              },
+              "backup": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "autoScaling",
+              "monitoring",
+              "logging",
+              "backup"
+            ]
+          },
+          "resources": {
+            "$ref": "#/components/schemas/ClusterResourcesDto"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/ClusterCostDto"
+          },
+          "iacConfig": {
+            "$ref": "#/components/schemas/IaCConfigurationDto"
+          },
+          "configuration": {
+            "type": "object"
+          },
+          "tags": {
+            "type": "object"
+          },
+          "externalClusterId": {
+            "type": "string"
+          },
+          "apiServerEndpoint": {
+            "type": "string"
+          },
+          "gitOpsConfig": {
+            "type": "object"
+          },
+          "esoConfig": {
+            "type": "object"
+          },
+          "metricsServerConfig": {
+            "type": "object",
+            "properties": {
+              "installed": {
+                "type": "boolean"
+              },
+              "version": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "failed",
+                  "pending",
+                  "ready",
+                  "installing",
+                  "uninstalling",
+                  "removed"
+                ],
+                "type": "string"
+              },
+              "errorMessage": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "installed",
+              "status"
+            ]
+          },
+          "nginxIngressConfig": {
+            "type": "object",
+            "properties": {
+              "installed": {
+                "type": "boolean"
+              },
+              "version": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "failed",
+                  "pending",
+                  "ready",
+                  "installing",
+                  "uninstalling",
+                  "removed",
+                  "skipped"
+                ],
+                "type": "string"
+              },
+              "errorMessage": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "installed",
+              "status"
+            ]
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "lifecycle": {
+            "enum": [
+              "persistent",
+              "ephemeral"
+            ],
+            "type": "string"
+          },
+          "scheduledDeletionAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "currentExecutionId": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastFailedAction": {
+            "type": "string",
+            "nullable": true
+          },
+          "runnerGroupId": {
+            "type": "string",
+            "nullable": true
+          },
+          "driftStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "driftCheckedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "createdBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "origin": {
+            "enum": [
+              "manual",
+              "ai_chat",
+              "app_build",
+              "service_build",
+              "task_agent",
+              "import"
+            ],
+            "type": "string"
+          },
+          "originRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "originModel": {
+            "type": "string",
+            "nullable": true
+          },
+          "management": {
+            "enum": [
+              "workshop",
+              "external"
+            ],
+            "type": "string"
+          },
+          "importMethod": {
+            "nullable": true,
+            "enum": [
+              "cloud",
+              "kubeconfig",
+              "connector",
+              "ssh",
+              "self_registration"
+            ],
+            "type": "string"
+          },
+          "importedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "provisioningStage": {
+            "type": "string",
+            "nullable": true
+          },
+          "selfManaged": {
+            "$ref": "#/components/schemas/SelfManagedStatusDto"
+          },
+          "selfManagedPublicKey": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "provider",
+          "region",
+          "status",
+          "deploymentMode",
+          "kubernetesVersion",
+          "nodeCount",
+          "instanceType",
+          "resources",
+          "cost",
+          "organizationId",
+          "lifecycle",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "RegisterLocalClusterDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "apiServerEndpoint": {
+            "type": "string"
+          },
+          "certificateAuthorityData": {
+            "type": "string"
+          },
+          "clientCertificateData": {
+            "type": "string"
+          },
+          "clientKeyData": {
+            "type": "string"
+          },
+          "kindClusterName": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "organizationId",
+          "apiServerEndpoint",
+          "certificateAuthorityData",
+          "clientCertificateData",
+          "clientKeyData",
+          "kindClusterName"
+        ]
+      },
+      "RegisterPrivateClusterDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "kubernetesVersion": {
+            "type": "string"
+          },
+          "distribution": {
+            "type": "string"
+          },
+          "nodeCount": {
+            "type": "number",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "name",
+          "organizationId"
+        ]
+      },
+      "UpdateClusterDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_approval",
+              "creating",
+              "running",
+              "stopped",
+              "stopping",
+              "starting",
+              "error",
+              "deleting"
+            ]
+          },
+          "nodeCount": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "nodePool": {
+            "$ref": "#/components/schemas/NodePoolDto"
+          },
+          "networking": {
+            "$ref": "#/components/schemas/NetworkingDto"
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "autoScaling": {
+                "type": "boolean"
+              },
+              "monitoring": {
+                "type": "boolean"
+              },
+              "logging": {
+                "type": "boolean"
+              },
+              "backup": {
+                "type": "boolean"
+              }
+            },
+            "required": []
+          },
+          "resources": {
+            "$ref": "#/components/schemas/ClusterResourcesDto"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/ClusterCostDto"
+          },
+          "tags": {
+            "type": "object"
+          },
+          "externalClusterId": {
+            "type": "string"
+          },
+          "apiServerEndpoint": {
+            "type": "string"
+          },
+          "configuration": {
+            "type": "object"
+          },
+          "lifecycle": {
+            "type": "string",
+            "enum": [
+              "persistent",
+              "ephemeral"
+            ]
+          },
+          "scheduledDeletionAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "runnerGroupId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "CreateSecretDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Environment variable name. This is what the workload sees, so it must be a legal variable name: uppercase letters, digits and underscores.",
+            "example": "JWT_SECRET"
+          },
+          "value": {
+            "type": "string",
+            "description": "The value of the environment variable",
+            "example": "super-secret-value"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Description of the secret"
+          },
+          "scope": {
+            "enum": [
+              "environment",
+              "service"
+            ],
+            "type": "string",
+            "description": "Secret scope"
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "scope"
+        ]
+      },
+      "SecretResponseDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Environment variable name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Secret description"
+          },
+          "scope": {
+            "enum": [
+              "environment",
+              "service"
+            ],
+            "type": "string",
+            "description": "Secret scope"
+          },
+          "maskedValue": {
+            "type": "string",
+            "description": "Masked value placeholder"
+          },
+          "version": {
+            "type": "number",
+            "description": "Secret version"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Creation timestamp"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "Last update timestamp"
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "User who created the secret"
+          },
+          "inherited": {
+            "type": "boolean",
+            "description": "True when this secret is inherited (read-only) from a source project the environment was cloned/forked from. Override it by creating a secret of the same name, which writes to this environment’s own path."
+          }
+        },
+        "required": [
+          "name",
+          "scope",
+          "maskedValue",
+          "version",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "SecretListItemDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Environment variable name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Secret description"
+          },
+          "scope": {
+            "enum": [
+              "environment",
+              "service"
+            ],
+            "type": "string",
+            "description": "Secret scope"
+          },
+          "maskedValue": {
+            "type": "string",
+            "description": "Masked value placeholder"
+          },
+          "version": {
+            "type": "number",
+            "description": "Secret version"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Creation timestamp"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "Last update timestamp"
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "User who created the secret"
+          },
+          "inherited": {
+            "type": "boolean",
+            "description": "True when this secret is inherited (read-only) from a source project the environment was cloned/forked from. Override it by creating a secret of the same name, which writes to this environment’s own path."
+          }
+        },
+        "required": [
+          "name",
+          "scope",
+          "maskedValue",
+          "version",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "DeploymentSecretsDto": {
+        "type": "object",
+        "properties": {
+          "secretNames": {
+            "description": "List of secret names available",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "externalSecretManifests": {
+            "type": "array",
+            "description": "Generated ExternalSecret manifests for ESO"
+          }
+        },
+        "required": [
+          "secretNames",
+          "externalSecretManifests"
+        ]
+      },
+      "UpdateSecretDto": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "New value for the environment variable",
+            "example": "super-secret-value"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Updated description"
+          },
+          "changeNote": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Note explaining the change"
+          }
+        }
+      },
+      "SecretWithValueDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Environment variable name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Secret description"
+          },
+          "scope": {
+            "enum": [
+              "environment",
+              "service"
+            ],
+            "type": "string",
+            "description": "Secret scope"
+          },
+          "maskedValue": {
+            "type": "string",
+            "description": "Masked value placeholder"
+          },
+          "version": {
+            "type": "number",
+            "description": "Secret version"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Creation timestamp"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "Last update timestamp"
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "User who created the secret"
+          },
+          "inherited": {
+            "type": "boolean",
+            "description": "True when this secret is inherited (read-only) from a source project the environment was cloned/forked from. Override it by creating a secret of the same name, which writes to this environment’s own path."
+          },
+          "value": {
+            "type": "string",
+            "description": "Actual secret value",
+            "example": "super-secret-value"
+          }
+        },
+        "required": [
+          "name",
+          "scope",
+          "maskedValue",
+          "version",
+          "createdAt",
+          "updatedAt",
+          "value"
+        ]
+      },
+      "SecretVersionDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "description": "Version number"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Creation timestamp"
+          },
+          "deletedAt": {
+            "type": "string",
+            "description": "Deletion timestamp (if deleted)"
+          }
+        },
+        "required": [
+          "version",
+          "createdAt"
+        ]
+      },
+      "ClusterConnectivityDto": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "connected",
+              "disconnected",
+              "unreachable"
+            ]
+          },
+          "viaVpn": {
+            "type": "boolean"
+          },
+          "lastSeenAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "state",
+          "viaVpn"
+        ]
+      },
+      "NodePoolDto": {
+        "type": "object",
+        "properties": {
+          "instanceType": {
+            "type": "string"
+          },
+          "resourceRequirements": {
+            "$ref": "#/components/schemas/ResourceRequirementsDto"
+          },
+          "minNodes": {
+            "type": "number",
+            "minimum": 1
+          },
+          "maxNodes": {
+            "type": "number",
+            "minimum": 1
+          },
+          "diskSize": {
+            "type": "number",
+            "minimum": 5
+          }
+        },
+        "required": [
+          "minNodes",
+          "maxNodes",
+          "diskSize"
+        ]
+      },
+      "NetworkingDto": {
+        "type": "object",
+        "properties": {
+          "vpcId": {
+            "type": "string"
+          },
+          "publicAccess": {
+            "type": "boolean"
+          },
+          "ingressClass": {
+            "type": "string"
+          },
+          "ingressExternalIP": {
+            "type": "string"
+          },
+          "clusterIssuer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "publicAccess"
+        ]
+      },
+      "ClusterResourcesDto": {
+        "type": "object",
+        "properties": {
+          "cpu": {
+            "type": "number",
+            "minimum": 1
+          },
+          "memory": {
+            "type": "number",
+            "minimum": 1
+          },
+          "storage": {
+            "type": "number",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "cpu",
+          "memory",
+          "storage"
+        ]
+      },
+      "ClusterCostDto": {
+        "type": "object",
+        "properties": {
+          "monthly": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "monthly",
+          "currency"
+        ]
+      },
+      "IaCConfigurationDto": {
+        "type": "object",
+        "properties": {
+          "repositoryUrl": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "terraform",
+              "pulumi",
+              "cloudformation"
+            ]
+          }
+        },
+        "required": [
+          "repositoryUrl",
+          "branch",
+          "provider"
+        ]
+      },
+      "SelfManagedStatusDto": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "number"
+          },
+          "username": {
+            "type": "string"
+          },
+          "connectivity": {
+            "type": "string",
+            "enum": [
+              "ssh",
+              "vpn"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "failed",
+              "awaiting_trust",
+              "connected",
+              "probing",
+              "connecting"
+            ]
+          },
+          "offeredHostKeys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "fingerprint": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "fingerprint"
+              ]
+            }
+          },
+          "hostKeyFingerprint": {
+            "type": "string",
+            "nullable": true
+          },
+          "hostKeyType": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastError": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastFailedStage": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "host",
+          "port",
+          "username",
+          "connectivity",
+          "state"
+        ]
+      },
+      "ResourceRequirementsDto": {
+        "type": "object",
+        "properties": {
+          "minCpu": {
+            "type": "number",
+            "minimum": 1
+          },
+          "minRamGB": {
+            "type": "number",
+            "minimum": 1
+          },
+          "minStorageGB": {
+            "type": "number",
+            "minimum": 10
+          }
+        },
+        "required": [
+          "minCpu",
+          "minRamGB"
         ]
       }
     },

@@ -147,13 +147,19 @@ Done:
 - `workshop_service`, `workshop_service_environment`, `workshop_service_variable`
 - `workshop_domain`, `workshop_domain_dns_record`
 - `workshop_api_token`, `workshop_team` (+ `workshop_team_member`), `workshop_role`
+- `workshop_cluster` (register-local and register-private only — see Open
+  items for what's deliberately not covered yet)
+- Data sources: `workshop_organization`, `workshop_project`, `workshop_secret`
+  (metadata/reference only — `workshop_secret` has no `value` attribute and
+  never will)
 
 Planned, roughly in order:
 
-- `workshop_cluster` (register/import existing infrastructure only — not
-  full provisioning orchestration)
-- Data sources: `workshop_organization`, `workshop_project`, `workshop_secret`
-  (metadata/reference only)
+- `workshop_cluster`: `clusters/import` (connect/adopt an existing
+  AWS/DigitalOcean/kubeconfig cluster) and `clusters/self-register`, once
+  their backend response types are proper DTO classes (see Open items);
+  `POST clusters` (real cloud/self-managed provisioning, a genuinely async
+  runner-job pipeline) as a separate, bigger effort
 - Pulumi provider via pulumi-terraform-bridge, with generated
   TypeScript/Python/Go/.NET SDKs
 - Terraform Registry and Pulumi Registry publication
@@ -260,3 +266,53 @@ explicitly out of scope until the above is stable.
   still assigned to a member is rejected by the API (`RoleUsageDto.
   canDelete == false`); `workshop_role`'s `Delete()` surfaces that as a
   normal Terraform error rather than silently ignoring it.
+- **`workshop_cluster`'s `organization_id` only matters on create.** `GET`,
+  `PATCH` and `DELETE /infrastructures/clusters/:id` take no organization
+  parameter at all — no path segment, no query param — unlike every other
+  resource in this provider; they trust the request's `x-organization-id`
+  header alone (infrastructures.controller.ts's
+  `getCluster`/`updateCluster`/`deleteCluster` → `req.organizationId`).
+  This resource's own `organization_id` attribute is only sent in the body
+  on create (both `RegisterLocalClusterDto` and `RegisterPrivateClusterDto`
+  require it there); `Read`/`Update`/`Delete` rely entirely on the
+  provider's own configured `organization_id`/`WORKSHOP_ORGANIZATION_ID`.
+  Managing clusters across more than one organization from a single
+  provider block will not work correctly for this resource type — each
+  organization needs its own provider configuration (Terraform's `alias`
+  mechanism).
+- **`workshop_cluster` v1 covers only `register-local` and
+  `register-private`**, the two synchronous registration routes — both
+  insert the row `status: "running"` immediately (confirmed by reading
+  `infrastructures.service.ts`), so no create-time waiter was needed.
+  Deliberately deferred:
+  - `POST /infrastructures/clusters` (real cloud/self-managed provisioning)
+    is a genuinely async runner-job pipeline
+    (`pending_approval`/`creating`/`running`/`error`, with `retry`/`resync`)
+    — a different kind of resource, not a bigger version of this one.
+  - `clusters/import` (connect/adopt an existing AWS/DigitalOcean/kubeconfig
+    cluster) and `clusters/self-register` (token-exchange, called by the
+    cluster's own agent, not by Terraform) both generate a bare
+    `{"type": "object"}` response in the OpenAPI document — their result
+    types (`ClusterImportResult`, `ClusterSelfRegisterResult`) are plain TS
+    interfaces, not DTO classes, so fixing this needs new backend DTO
+    classes, not just an `@ApiResponse` decorator. Flagged, not fixed.
+  - `clusters/:id/adopt` (bring an imported cluster under Workshop's
+    Terraform state) is its own async drift-check/plan flow.
+- **`workshop_cluster`'s `management` defaults to `workshop`, not
+  `external`, for both v1 registration methods** — neither
+  `registerLocalCluster()` nor `registerPrivateCluster()` sets the
+  `management` column explicitly, so it takes the TypeORM default
+  (`InfrastructureManagement.WORKSHOP`). This does not mean `terraform
+  destroy` runs real infrastructure teardown: `deleteCluster()`
+  special-cases `provider === 'local'` (both methods set this) to skip the
+  Terraform-destroy/runner-webhook path entirely and just delete the row
+  after cleaning up Workshop-side bindings — a different code path than
+  `workshop_domain`/`workshop_team`'s `management: external` semantics, but
+  the same practical result: no real cluster is ever touched.
+- **`workshop_secret` has no `value` attribute, by construction.**
+  `SecretResponseDto` (what `GET /secrets/:name` and `GET /secrets` return)
+  has no `value` field at all — only `GET /secrets/:name/value`
+  (`SecretWithValueDto`, gated behind `Action.Manage` and audited as
+  `READ_SECRET`) does, and this data source never calls that route. A
+  secret's real value cannot end up in Terraform state through this data
+  source.
